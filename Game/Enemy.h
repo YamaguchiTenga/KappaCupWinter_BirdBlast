@@ -24,8 +24,12 @@ public:
 
 	void Rotate(float deltaTime);
 
-
 	virtual void UpdateAnimation();
+
+	virtual bool UseGravity()
+	{
+		return true;
+	}
 
 	void UpdatePlayerInfo();//プレイヤーへの向きと距離を更新するための関数
 

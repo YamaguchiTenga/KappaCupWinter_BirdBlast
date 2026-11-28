@@ -166,16 +166,20 @@ void Enemy::Deactivate()
 void Enemy::Move(float deltaTime)
 {
 	Vector3 velocity = CalculateMoveVelocity();
+	//batはoverrideでfalseにして、重力の影響を受けないようにする
+	if (UseGravity())
+	{
+		if (m_characterController.IsOnGround())
+		{
+			m_verticalSpeed = 0.0f;
+		}
+		else
+		{
+			m_verticalSpeed -= m_gravity * deltaTime;
+		}
 
-	if (m_characterController.IsOnGround())
-	{
-		m_verticalSpeed = 0.0f;
+		velocity.y = m_verticalSpeed;
 	}
-	else
-	{
-		m_verticalSpeed -= m_gravity * deltaTime;
-	}
-	velocity.y = m_verticalSpeed;
 
 	velocity += m_windPullSpeed;
 	m_windPullSpeed = Vector3::Zero;
