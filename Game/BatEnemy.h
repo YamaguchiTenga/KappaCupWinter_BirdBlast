@@ -12,6 +12,7 @@ private:
 	enum class AttackState
 	{
 		Shooting,
+		PreparingDive,
 		Diving,
 		Rising,
 		Waiting
@@ -24,6 +25,10 @@ private:
 	float m_shotTimeRemaining = 0.0f;
 	//ËŒ‚‚ÌŠÔŠu
 	float m_shotInterval = 0.4f;
+	//‹}~‰º‘O‚Ì‘Ò‚¿ŠÔ
+	float m_divePreparationTime = 1.0f;
+	//‹}~‰º‘O‚Ì‘Ò‚¿ŠÔ‚Ìc‚èŠÔ
+	float m_divePreparationTimeRemaining = 0.0f;
 	//’e‚Ì‘¬“x
 	float m_shotSpeed = 700.0f;
 	//‰½”­Œ‚‚Á‚½‚çó‘Ô‚ğØ‚è‘Ö‚¦‚é‚©
@@ -45,7 +50,8 @@ private:
 	float m_riseSpeed = 300.0f;
 	//‹}~‰º‚µ‚Ä‚­‚é•ûŒü
 	Vector3 m_diveDirection = Vector3::Zero;
-	AnimationClip m_batClip;
+	AnimationClip m_batClips[2];
+	int m_currentBatAnimation = 0;
 
 	void InitializeModel() override;
 	Vector3 CalculateMoveVelocity() const override;

@@ -8,9 +8,12 @@ void BatEnemy::InitializeModel()
 	m_hoverHeight = m_transform.m_position.y;
 	m_bulletManager = FindGO<BulletManager>("bulletManager");
 
-	m_batClip.Load("Assets/modelData/Enemy/03/Bat/Bat_Fly.tka");
-	m_batClip.SetLoopFlag(true);
-	m_modelRender.Init("Assets/modelData/Enemy/03/Bat/Bat.tkm", &m_batClip, 1, enModelUpAxisY);
+	m_batClips[0].Load("Assets/modelData/Enemy/03/Bat/Bat_Fly.tka");
+	m_batClips[0].SetLoopFlag(true);
+	// AI§ìF‰H‚ğã‚°‚Ä‘Ì‚ğˆø‚«A“Ëi‚É”õ‚¦‚éê—pƒAƒjƒ[ƒVƒ‡ƒ“B
+	m_batClips[1].Load("Assets/modelData/Enemy/03/Bat/Bat_DiveReady.tka");
+	m_batClips[1].SetLoopFlag(false);
+	m_modelRender.Init("Assets/modelData/Enemy/03/Bat/Bat.tkm", m_batClips, 2, enModelUpAxisY);
 	m_modelRender.PlayAnimation(0);
 }
 
@@ -91,8 +94,25 @@ void BatEnemy::Attack(float deltaTime)
 			//Šù‚ÉŒ‚‚Á‚½”‚ªw’è‚µ‚½”‚æ‚è‘½‚­‚È‚Á‚½‚ç‹}~‰ºUŒ‚
 			if (m_shotsCount >= m_shotsPerAttack)
 			{
-				StartDive();
+				//‹}~‰º‘O‚Ì‘Ò‚¿ŠÔ‚ğ“ü‚ê‚é
+				m_divePreparationTimeRemaining = m_divePreparationTime;
+				//ó‘Ô‚ğ•Ï‚¦‚é
+				m_attackState = AttackState::PreparingDive;
 			}
+		}
+	}
+	//‹}~‰º‘O‚Ì‘Ò‚¿ŠÔ
+	else if (m_attackState == AttackState::PreparingDive)
+	{
+		//c‚èŠÔ‚ğŒ¸‚ç‚·
+		m_divePreparationTimeRemaining -= deltaTime;
+		//c‚èŠÔ‚ª0ˆÈ‰º‚È‚ç
+		if (m_divePreparationTimeRemaining <= 0.0f)
+		{
+			//0‚É‚·‚é
+			m_divePreparationTimeRemaining = 0.0f;
+			//‹}~‰º‚ğŠJn‚·‚é
+			StartDive();
 		}
 	}
 	//‹}~‰ºUŒ‚’†
@@ -125,6 +145,17 @@ void BatEnemy::Attack(float deltaTime)
 
 void BatEnemy::UpdateAnimation()
 {
+	int animation = 0;
+	if (m_attackState == AttackState::PreparingDive)
+	{
+		animation = 1;
+	}
+
+	if (animation != m_currentBatAnimation)
+	{
+		m_modelRender.PlayAnimation(animation, 0.1f);
+		m_currentBatAnimation = animation;
+	}
 }
 
 void BatEnemy::Render(RenderContext& rc)
