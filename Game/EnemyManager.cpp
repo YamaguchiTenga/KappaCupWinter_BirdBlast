@@ -2,12 +2,16 @@
 #include "EnemyManager.h"
 #include "MushroomEnemy.h"
 #include "GoblinArcherEnemy.h"
+#include "BatEnemy.h"
 
 bool EnemyManager::Start()
 {
 	SpawnEnemy(Vector3(300.0f, 0.0f, 300.0f));
 	SpawnEnemy(Vector3(100.0f, 0.0f, 300.0f));
 	SpawnEnemy(Vector3(-300.0f, 0.0f, 300.0f));
+
+	// モデルの描画確認用に、開始地点の前方へコウモリを1体出す。
+	SpawnEnemy(Vector3(0.0f, 200.0f, -150.0f), EnemyType::Bat);
 
 
 	return true;
@@ -37,6 +41,10 @@ Enemy* EnemyManager::SpawnEnemy(const Vector3& position, EnemyType type)
 	if (type == EnemyType::GoblinArcher)
 	{
 		enemy = NewGO<GoblinArcherEnemy>(0, "enemy");
+	}
+	else if (type == EnemyType::Bat)
+	{
+		enemy = NewGO<BatEnemy>(0, "enemy");
 	}
 	else
 	{

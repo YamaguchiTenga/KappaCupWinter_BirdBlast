@@ -8,7 +8,8 @@ class Enemy;
 enum class EnemyType
 {
 	Mushroom,
-	GoblinArcher
+	GoblinArcher,
+	Bat
 };
 
 class EnemyManager : public IGameObject

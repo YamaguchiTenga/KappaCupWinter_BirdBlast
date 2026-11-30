@@ -92,7 +92,7 @@ void GoblinArcherEnemy::Render(RenderContext& rc)
 
 Vector3 GoblinArcherEnemy::GetFirePosition() const
 {
-	return GetPosition() + Vector3(0.0f, 50.0f, 0.0f);
+	return m_transform.m_position + Vector3(0.0f, 50.0f, 0.0f);
 }
 
 void GoblinArcherEnemy::DrawAimLine(RenderContext& rc)
