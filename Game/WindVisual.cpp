@@ -16,10 +16,15 @@ bool WindVisual::Start()
     visual.m_cullMode = D3D12_CULL_MODE_NONE;
     m_modelRender.InitForwardRendering(visual);
     m_modelRender.SetShadowCasterFlag(false);
+
+    visual.m_tkmFilePath = "Assets/modelData/Weapons/Wind/PowerWind.tkm";
+    visual.m_fxFilePath = "Assets/shader/powerWind.fx";
+    m_powerModelRender.InitForwardRendering(visual);
+    m_powerModelRender.SetShadowCasterFlag(false);
     return true;
 }
 
-void WindVisual::Show(const Vector3& position, const Vector3& direction)
+void WindVisual::Show(const Vector3& position, const Vector3& direction, bool isPower)
 {
     if (!m_isVisible)
     {
@@ -27,6 +32,7 @@ void WindVisual::Show(const Vector3& position, const Vector3& direction)
     }
     m_isVisible = true;
     m_position = position;
+    m_isPower = isPower;
     if (direction.x * direction.x + direction.z * direction.z > 0.000001f)
     {
         m_rotation.SetRotationYFromDirectionXZ(direction);
@@ -52,14 +58,29 @@ void WindVisual::Update()
     {
         m_visualParameters.y = 1.0f;
     }
-    m_modelRender.SetTRS(m_position, m_rotation, Vector3::One);
-    m_modelRender.Update();
+    if (m_isPower)
+    {
+        m_powerModelRender.SetTRS(m_position, m_rotation, Vector3::One);
+        m_powerModelRender.Update();
+    }
+    else
+    {
+        m_modelRender.SetTRS(m_position, m_rotation, Vector3::One);
+        m_modelRender.Update();
+    }
 }
 
 void WindVisual::Render(RenderContext& rc)
 {
     if (m_isVisible)
     {
-        m_modelRender.Draw(rc);
+        if (m_isPower)
+        {
+            m_powerModelRender.Draw(rc);
+        }
+        else
+        {
+            m_modelRender.Draw(rc);
+        }
     }
 }

@@ -55,7 +55,7 @@ WeaponAttackResult WindWeapon::HandleAttack(const WeaponAttackContext& context)
     }
     if (m_visual != nullptr)
     {
-        m_visual->Show(context.position, context.direction);
+        m_visual->Show(context.position, context.direction, context.isPower);
     }
     m_collisionObject->SetPosition(context.position);
     m_collisionObject->SetIsEnable(true);
