@@ -57,6 +57,11 @@ public:
 		m_weaponController.SelectWeapon(weaponIndex);
 	}
 
+	bool IsWindActive() const
+	{
+		return m_weaponController.IsWindActive();
+	}
+
 	void TakeDamage(int damage, const Vector3& knockbackDirection = Vector3::Zero);
 
 	int GetHp() const

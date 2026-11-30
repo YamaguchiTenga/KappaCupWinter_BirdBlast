@@ -75,6 +75,11 @@ void Enemy::CheckPlayerContact()
 	}
 
 	m_contactCollision->SetPosition(m_transform.m_position + m_contactOffset);
+	if (m_player->IsWindActive())
+	{
+		return;
+	}
+
 	if (m_contactCollision->IsHit(m_player->GetCharacterController()))
 	{
 		const Vector3 knockbackDirection = m_player->GetPosition() - m_transform.m_position;
