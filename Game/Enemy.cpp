@@ -9,6 +9,10 @@ bool Enemy::Start()
 {
 	InitializeModel();
 	m_characterController.Init(50.0f, 50.0f, m_transform.m_position);
+	m_contactCollision = NewGO<CollisionObject>(0);
+	m_contactCollision->CreateCapsule(m_transform.m_position + m_contactOffset,
+		Quaternion::Identity, m_contactRadius, m_contactHeight);
+	m_contactCollision->SetIsEnableAutoDelete(false);
 	m_player = FindGO<Player>("player");
 
 	m_hp = 3;
@@ -22,7 +26,10 @@ Enemy::Enemy()
 
 Enemy::~Enemy()
 {
-
+	if (m_contactCollision != nullptr)
+	{
+		DeleteGO(m_contactCollision);
+	}
 }
 
 void Enemy::Update()
@@ -52,11 +59,27 @@ void Enemy::Update()
 	}
 
 	Move(deltaTime);
+	CheckPlayerContact();
 	Rotate(deltaTime);
 	Attack(deltaTime);
 	UpdateAnimation();
 	Actor::Update();
 
+}
+
+void Enemy::CheckPlayerContact()
+{
+	if (m_contactCollision == nullptr || m_player == nullptr || !m_player->IsStart() || m_hp <= 0)
+	{
+		return;
+	}
+
+	m_contactCollision->SetPosition(m_transform.m_position + m_contactOffset);
+	if (m_contactCollision->IsHit(m_player->GetCharacterController()))
+	{
+		const Vector3 knockbackDirection = m_player->GetPosition() - m_transform.m_position;
+		m_player->TakeDamage(m_contactDamage, knockbackDirection);
+	}
 }
 
 void Enemy::UpdatePlayerInfo()
@@ -109,6 +132,10 @@ void Enemy::CheckDeath()
 	if (m_hp <= 0 && !m_isDying)
 	{
 		m_isDying = true;
+		if (m_contactCollision != nullptr)
+		{
+			m_contactCollision->SetIsEnable(false);
+		}
 		m_deathTimeRemaining = 0.25f;
 		m_deathVelocity.y = 800.0f;
 	}
@@ -159,6 +186,10 @@ void Enemy::UpdateHitStop(float deltaTime)
 void Enemy::Deactivate()
 {
 	m_isActive = false;
+	if (m_contactCollision != nullptr)
+	{
+		m_contactCollision->SetIsEnable(false);
+	}
 	//死亡した敵の体を物理ワールドから外し、通り抜けられるようにする
     m_characterController.RemoveRigidBoby();
 }

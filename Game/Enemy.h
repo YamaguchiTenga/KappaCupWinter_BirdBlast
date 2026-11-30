@@ -72,6 +72,7 @@ protected:
 	float GetDistanceToPlayer() const { return m_distanceToPlayer; }
 
 private:
+	void CheckPlayerContact();
 	void UpdateDeath(float deltaTime);
 	void UpdateHitStop(float deltaTime);
 
@@ -86,6 +87,11 @@ private:
 
 	CharacterController m_characterController;
 	int m_hp = 0;
+	int m_contactDamage = 10;
+	CollisionObject* m_contactCollision = nullptr;
+	float m_contactRadius = 60.0f;
+	float m_contactHeight = 50.0f;
+	Vector3 m_contactOffset = { 0.0f, 75.0f, 0.0f };
 	bool m_isActive = true;
 	Vector3 m_toPlayer = Vector3::Zero; // プレイヤーへ向かう方向
 	float m_distanceToPlayer = 0.0f;    // 横方向の距離
