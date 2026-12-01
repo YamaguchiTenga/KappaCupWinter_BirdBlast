@@ -1,5 +1,6 @@
 ﻿#include "stdafx.h"
 #include "GameUI.h"
+#include "AbilityScreenUI.h"
 #include "HeatGaugeUI.h"
 #include "WeaponUI.h"
 #include "PlayerHpUI.h"
@@ -7,6 +8,11 @@
 
 GameUI::~GameUI()
 {
+    if (m_abilityScreenUI != nullptr)
+    {
+        DeleteGO(m_abilityScreenUI);
+    }
+
     // このクラスで生成したヒートゲージUIを破棄する。
     if (m_heatGaugeUI != nullptr)
     {
@@ -32,6 +38,8 @@ GameUI::~GameUI()
 bool GameUI::Start()
 {
     // 生成後の更新・描画はエンジンが呼び出す。
+    // 暗転をHPやゲージより先に描くため、最初に生成する。
+    m_abilityScreenUI = NewGO<AbilityScreenUI>(0, "abilityScreenUI");
     m_heatGaugeUI = NewGO<HeatGaugeUI>(0, "heatGaugeUI");
     m_weaponUI = NewGO<WeaponUI>(0, "weaponUI");
     m_playerHpUI = NewGO<PlayerHpUI>(0, "playerHpUI");

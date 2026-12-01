@@ -224,6 +224,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="AbilityController.cpp" />
+    <ClCompile Include="AbilityScreenUI.cpp" />
     <ClCompile Include="Actor.cpp" />
     <ClCompile Include="BatEnemy.cpp" />
     <ClCompile Include="HeatGaugeUI.cpp" />
@@ -271,6 +272,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="AbilityController.h" />
+    <ClInclude Include="AbilityScreenUI.h" />
     <ClInclude Include="Actor.h" />
     <ClInclude Include="BatEnemy.h" />
     <ClInclude Include="HeatGaugeUI.h" />
