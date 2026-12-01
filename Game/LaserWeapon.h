@@ -10,7 +10,7 @@ public:
 
 	WeaponAttackResult HandleAttack(const WeaponAttackContext& context) override;
 	void OnDeselected() override;
-	bool IsMovementLocked() const override;
+	bool IsMovementAndRotationLocked() const override;
 	bool IsMoveInputLocked() const override;
 	void AttackCansel() override;
 

@@ -2,6 +2,7 @@
 #include "Player.h"
 #include"BulletManager.h"
 #include"Bullet.h"
+#include <cmath>
 
 Player::Player()
 {
@@ -167,50 +168,66 @@ void Player::UpdateAnimation()
 
 void Player::Move()
 {
-	if (m_weaponController.IsMovementLocked())
+	//武器による移動制限がかかっていたら
+	if (m_weaponController.IsMovementAndRotationLocked())
 	{
-		m_inputMoveSpeed = Vector3::Zero;//アニメーション再生の関係で入力による移動を0にする
+		//入力による移動を0にする
+		m_inputMoveSpeed = Vector3::Zero;
+		//入力以外による移動があったら
 		if (m_externalMoveSpeed.Length() > 0.0f)
 		{
-			m_transform.m_position = m_characterController.Execute(
-				m_externalMoveSpeed, g_gameTime->GetFrameDeltaTime());
+			//キャラクターコントローラーの位置を更新する
+			m_transform.m_position = m_characterController.Execute(m_externalMoveSpeed, g_gameTime->GetFrameDeltaTime());
 		}
 		return;
 	}
-
+	//左スティック
 	Vector3 stickL = Vector3::Zero;
 	stickL.x = g_pad[0]->GetLStickXF();
 	stickL.y = g_pad[0]->GetLStickYF();
 
+	//カメラが向いている方向
 	Vector3 forward = g_camera3D->GetForward();
+	//カメラから見て右方向
 	Vector3 right = g_camera3D->GetRight();
 
 	//y方向には移動させない。
 	forward.y = 0.0f;
 	right.y = 0.0f;
 
+	//正規化
 	forward.Normalize();
 	right.Normalize();
 
+	//通常時の移動速度
 	constexpr float normalMoveSpeed = 500.0f;
+	//SPEED発動中の移動速度
 	constexpr float boostedMoveSpeed = 650.0f;
+	//普段は移動速度を通常時のものを入れる
 	float moveSpeed = normalMoveSpeed;
+	//SPEEDが発動中なら
 	if (m_abilityController.IsSpeedActive())
 	{
+		//移動速度も専用の数値を入れる
 		moveSpeed = boostedMoveSpeed;
 	}
+
+	//カメラ基準の向きにスティックの入力と移動速度を掛けている
 	right *= stickL.x * moveSpeed;
 	forward *= stickL.y * moveSpeed;
-
+	//それらを足して入力による移動速度を作る
 	m_inputMoveSpeed = right + forward;
 
-	if (m_weaponController.IsMoveInputLocked())//ボムの構え中
+	//武器による移動制限中
+	if (m_weaponController.IsMoveInputLocked())
 	{
+		//入力による移動をゼロに
 		m_inputMoveSpeed = Vector3::Zero;
 	}
-
+	//地面についているなら
 	if (m_characterController.IsOnGround())
 	{
+		//重力をゼロに
 		m_verticalSpeed = 0.0f;
 
 		if (g_pad[0]->IsTrigger(enButtonA))
@@ -220,54 +237,70 @@ void Player::Move()
 	}
 	else
 	{
+		//重力を作る
 		m_verticalSpeed -= m_gravity * g_gameTime->GetFrameDeltaTime();
 	}
-
+	//ダメージを受けた時
 	if (m_TakingDamage)
 	{
+		//重力をゼロに
 		m_verticalSpeed = 0.0f;
+		//入力による移動をゼロに
 		m_inputMoveSpeed = Vector3::Zero;
 	}
-
+	//風の武器の使用中
 	if (m_weaponController.IsWindActive())
 	{
+		//正面の基準になる方向を用意する。
+		//回転が0度のときの正面を＋Z方向と決めているので、Z
 		Vector3 forward = Vector3::AxisZ;
+		//基準方向を現在の回転に合わせて回し、プレイヤーの正面方向を求める。
 		m_transform.m_rotation.Apply(forward);
+		//かつパワーなら
 		if (m_abilityController.IsPowerActive())
 		{
+			//移動速度をそれ専用のものに
 			m_inputMoveSpeed = forward * m_powerWindSpeed;
 		}
+		//パワーじゃないなら
 		else
 		{
+			//移動速度を通常時の風に
 			m_inputMoveSpeed = forward * m_windSpeed;
 		}
 	}
-
+	//合計して最終的な速度を決定する
 	m_moveSpeed = m_inputMoveSpeed + m_externalMoveSpeed;
 	m_moveSpeed.y += m_verticalSpeed;
+	//キャラクターコントローラーにその速度を入れる
 	m_transform.m_position = m_characterController.Execute(m_moveSpeed, g_gameTime->GetFrameDeltaTime());
 }
 
 void Player::Rotation()
 {
-	if (m_weaponController.IsMovementLocked())
+	//武器によって移動も回転もできないならリターン
+	if (m_weaponController.IsMovementAndRotationLocked())
 	{
 		return;
 	}
-
+	//武器によって移動ができないなら
 	if (m_weaponController.IsMoveInputLocked())
 	{
+		//回転の基準となる角度
+		Vector3 forward = Vector3::AxisZ;
+		//現在向いている角度分forwardを回す
+		m_transform.m_rotation.Apply(forward);
+
 		//このフレームで左右に回す角度を求める。
 		float turnAngle = g_pad[0]->GetLStickXF()* m_aimTurnSpeed* g_gameTime->GetFrameDeltaTime();
-	
-		Vector3 forward = Vector3::AxisZ;
-		m_transform.m_rotation.Apply(forward);//現在の正面の角度
-
+		//今回追加で回す(forwardに足す)分だけを入れるローカル変数
 		Quaternion rotation;
-		rotation.SetRotationDegY(turnAngle);//rotationがturnAngle分回すという設定をする
-		rotation.Apply(forward);//rotation分、forwardを変更
-
-		m_transform.m_rotation.SetRotationYFromDirectionXZ(forward);//rotationを変更させる
+		//rotationをturnAngle分回して変更するという設定をする
+		rotation.SetRotationDegY(turnAngle);
+		//変更したrotation分、forwardを回す
+		rotation.Apply(forward);
+		//forwardをm_transform.m_rotationに入れ、プレイヤーに保存する
+		m_transform.m_rotation.SetRotationYFromDirectionXZ(forward);
 		return;
 	}
 
@@ -288,9 +321,33 @@ void Player::Rotation()
 	//xかzの移動速度があったら(スティックの入力があったら)。
 	if (fabsf(m_inputMoveSpeed.x) >= 0.001f || fabsf(m_inputMoveSpeed.z) >= 0.001f)
 	{
-		m_transform.m_rotation.SetRotationYFromDirectionXZ(m_inputMoveSpeed);
-		//移動速度のX・Z成分から向きを求め、プレイヤーを移動方向へ回転させる。
-		//移動速度が{ 500, 0, 100 }の場合、少しだけZ方向を向いたX方向になる
+		Vector3 targetDirection = m_inputMoveSpeed;
+		targetDirection.y = 0.0f;
+		targetDirection.Normalize();
+
+		Vector3 forward = Vector3::AxisZ;
+		m_transform.m_rotation.Apply(forward);
+
+		// 現在の正面から移動方向まで、左右どちらへ何度回るか求める。
+		const float dot = forward.x * targetDirection.x + forward.z * targetDirection.z;
+		const float crossY = forward.z * targetDirection.x - forward.x * targetDirection.z;
+		float turnAngle = atan2f(crossY, dot) * (180.0f / 3.14159265f);
+
+		// このフレームで回れる角度を上限にする。
+		const float maxTurnAngle = m_moveTurnSpeed * g_gameTime->GetFrameDeltaTime();
+		if (turnAngle > maxTurnAngle)
+		{
+			turnAngle = maxTurnAngle;
+		}
+		else if (turnAngle < -maxTurnAngle)
+		{
+			turnAngle = -maxTurnAngle;
+		}
+
+		Quaternion rotation;
+		rotation.SetRotationDegY(turnAngle);
+		rotation.Apply(forward);
+		m_transform.m_rotation.SetRotationYFromDirectionXZ(forward);
 	}
 }
 

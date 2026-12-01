@@ -72,7 +72,7 @@ WeaponAttackResult LaserWeapon::HandleAttack(const WeaponAttackContext& context)
 	return WeaponAttackResult::None;
 }
 
-bool LaserWeapon::IsMovementLocked() const
+bool LaserWeapon::IsMovementAndRotationLocked() const
 {
 	return m_bulletManager->IsPowerLaserFiring();
 }

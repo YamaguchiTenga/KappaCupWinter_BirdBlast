@@ -50,7 +50,7 @@ public:
 
 	//パワーレーザー用の移動制限
 	//通常は移動を制限しない。必要な武器だけ上書きする。
-	virtual bool IsMovementLocked() const
+	virtual bool IsMovementAndRotationLocked() const
 	{
 		return false;
 	}

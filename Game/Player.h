@@ -92,14 +92,21 @@ private:
 	Vector3 m_moveSpeed = Vector3::Zero;
 	Vector3 m_inputMoveSpeed = Vector3::Zero;
 	Vector3 m_externalMoveSpeed = Vector3::Zero;
+	//ノックバックの速度
 	float KnockbackSpeed = 800.0f;
+	//ノックバックの減速
 	float KnockbackDeceleration = 4000.0f;
 	CharacterController m_characterController;
+	//ジャンプの強さ
 	float m_jumpPower = 500.0f;
-	float m_verticalSpeed = 0.0f;//verticalは縦という意味
+	//verticalは縦という意味
+	float m_verticalSpeed = 0.0f;
+	//重力の強さ
 	float m_gravity = 1500.0f; 
-
-	float m_aimTurnSpeed = 200.0f;//構え中に左右入力を最大まで倒したとき、1秒で回転する角度。
+	//構え中に左右入力を最大まで倒したとき、1秒で回転する角度。
+	float m_aimTurnSpeed = 200.0f;
+	//通常移動で1秒間に回転できる角度。
+	float m_moveTurnSpeed = 720.0f;
 
 	float m_windTurnSpeed = 200.0f;
 	float m_windSpeed = 1000.0f;

@@ -22,7 +22,7 @@ public:
 
 	void AttackCansel();
 
-	bool IsMovementLocked() const;
+	bool IsMovementAndRotationLocked() const;
 	bool IsMoveInputLocked() const;
 	bool IsWindActive() const;
 

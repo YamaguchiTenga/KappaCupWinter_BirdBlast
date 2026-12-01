@@ -71,11 +71,11 @@ bool WeaponController::IsWindActive() const
 	return false;
 }
 
-bool WeaponController::IsMovementLocked() const
+bool WeaponController::IsMovementAndRotationLocked() const
 {
 	for (const auto& weapon : m_weapons)
 	{
-		if (weapon && weapon->IsMovementLocked())
+		if (weapon && weapon->IsMovementAndRotationLocked())
 		{
 			return true; //どれか1つでも制限中なら、playerから移動を制限する。
 		}
