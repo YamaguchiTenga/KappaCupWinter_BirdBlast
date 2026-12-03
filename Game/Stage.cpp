@@ -3,71 +3,122 @@
 #include "EnemyManager.h"
 #include "Player.h"
 
-bool Stage::Start()
-{
-	//sky = NewGO<SkyCube>(0, "sky");
-	//sky->SetType(enSkyCubeType_Day);//背景を空にする
-	//g_renderingEngine->SetAmbientByIBLTexture(sky->GetTextureFilePath(), 1.0f);//光の度合い
-
-	PhysicsWorld::GetInstance()->EnableDrawDebugWireFrame();//当たり判定可視化
-	m_modelRender.Init("Assets/modelData/Floor/Forest/Forest.tkm", nullptr, 0, enModelUpAxisY);
-	m_modelRender.Update();
-
-	ModelRender collisionModel;
-	collisionModel.Init("Assets/modelData/Floor/Forest/ForestCollision.tkm", nullptr, 0, enModelUpAxisY);
-	collisionModel.Update();
-	m_physicsStaticObject.CreateFromModel(collisionModel.GetModel(), collisionModel.GetModel().GetWorldMatrix());
-	m_battleArea.Initialize(300.0f, 600.0f, 700.0f,
-		{
-			{ Vector3(-100.0f, 0.0f, 550.0f), EnemyType::Mushroom },
-			{ Vector3(100.0f, 0.0f, 550.0f), EnemyType::Mushroom }
-		});
-	m_archerBattleArea.Initialize(1100.0f, 1350.0f, 2200.0f,
-		{
-			{ Vector3(-820.0f, 144.0f, 1470.0f), EnemyType::GoblinArcher },
-			{ Vector3(830.0f, 144.0f, 1770.0f), EnemyType::GoblinArcher },
-			{ Vector3(-525.0f, 96.0f, 1900.0f), EnemyType::GoblinArcher },
-			{ Vector3(-530.0f, 0.0f, 1240.0f), EnemyType::Mushroom },
-			{ Vector3(550.0f, 0.0f, 1320.0f), EnemyType::Mushroom },
-			{ Vector3(0.0f, 0.0f, 1690.0f), EnemyType::Mushroom },
-			{ Vector3(-1080.0f, 0.0f, 1770.0f), EnemyType::Mushroom },
-			{ Vector3(650.0f, 0.0f, 2040.0f), EnemyType::Mushroom }
-		}, &m_battleArea);
-	return true;
-}
-
 Stage::Stage()
 {
-
 }
 
 Stage::~Stage()
 {
+    if (sky != nullptr)
+    {
+        DeleteGO(sky);
+    }
+}
 
+bool Stage::Start()
+{
+    sky = NewGO<SkyCube>(0, "sky");
+    sky->SetType(enSkyCubeType_DayToon);
+
+    // AI制作の配置。KayKitの木・岩・草と、生成した地面をまとめたモデル。
+    m_modelRender.Init("Assets/modelData/Floor/KayKitForestStage/ForestTrail.tkm", nullptr, 0, enModelUpAxisY);
+    m_modelRender.Update();
+
+    // 装飾の細かい形ではなく、床・地形・岩・幹の簡略化した判定を読み込む。
+    ModelRender collisionModel;
+    collisionModel.Init("Assets/modelData/Floor/KayKitForestStage/ForestTrailCollision.tkm", nullptr, 0, enModelUpAxisY);
+    collisionModel.Update();
+    m_physicsStaticObject.CreateFromModel(collisionModel.GetModel(), collisionModel.GetModel().GetWorldMatrix());
+
+    // 1：最初の広場。地上の敵で武器の使い分けを試す。
+    m_battleAreas[0].Initialize(1100.0f, 1450.0f, 2900.0f,
+        {
+            { Vector3(-350.0f, 0.0f, 1900.0f), EnemyType::Mushroom },
+            { Vector3(350.0f, 0.0f, 2050.0f), EnemyType::Mushroom },
+            { Vector3(-650.0f, 0.0f, 2250.0f), EnemyType::Mushroom },
+            { Vector3(650.0f, 0.0f, 2350.0f), EnemyType::Mushroom },
+            { Vector3(0.0f, 0.0f, 2500.0f), EnemyType::Mushroom }
+        });
+
+    // 2：岩を遮蔽物にしながら、低い足場の弓兵へ近づく。
+    m_battleAreas[1].Initialize(4500.0f, 4800.0f, 6500.0f,
+        {
+            { Vector3(-850.0f, 80.0f, 5620.0f), EnemyType::GoblinArcher },
+            { Vector3(850.0f, 80.0f, 5620.0f), EnemyType::GoblinArcher },
+            { Vector3(-350.0f, 0.0f, 5350.0f), EnemyType::Mushroom },
+            { Vector3(350.0f, 0.0f, 5450.0f), EnemyType::Mushroom },
+            { Vector3(-700.0f, 0.0f, 6000.0f), EnemyType::Mushroom },
+            { Vector3(700.0f, 0.0f, 6100.0f), EnemyType::Mushroom }
+        }, &m_battleAreas[0]);
+
+    // 3：空中の敵と地上の敵。ここを抜けると段差と橋がある。
+    m_battleAreas[2].Initialize(8000.0f, 8300.0f, 10000.0f,
+        {
+            { Vector3(-450.0f, 200.0f, 9000.0f), EnemyType::Bat },
+            { Vector3(450.0f, 200.0f, 9300.0f), EnemyType::Bat },
+            { Vector3(-700.0f, 0.0f, 8700.0f), EnemyType::Mushroom },
+            { Vector3(700.0f, 0.0f, 8850.0f), EnemyType::Mushroom },
+            { Vector3(-300.0f, 0.0f, 9500.0f), EnemyType::Mushroom },
+            { Vector3(300.0f, 0.0f, 9600.0f), EnemyType::Mushroom }
+        }, &m_battleAreas[1]);
+
+    // 4：橋の先の混合戦。正面だけでなく左右の足場にも注意する。
+    m_battleAreas[3].Initialize(12380.0f, 12680.0f, 14000.0f,
+        {
+            { Vector3(-850.0f, 80.0f, 13120.0f), EnemyType::GoblinArcher },
+            { Vector3(850.0f, 80.0f, 13120.0f), EnemyType::GoblinArcher },
+            { Vector3(0.0f, 200.0f, 13500.0f), EnemyType::Bat },
+            { Vector3(-450.0f, 0.0f, 12900.0f), EnemyType::Mushroom },
+            { Vector3(450.0f, 0.0f, 13000.0f), EnemyType::Mushroom },
+            { Vector3(-650.0f, 0.0f, 13600.0f), EnemyType::Mushroom },
+            { Vector3(650.0f, 0.0f, 13700.0f), EnemyType::Mushroom }
+        }, &m_battleAreas[2]);
+
+    // 5：最後の広場。全種類の敵を倒すと、ゴールへ進める。
+    m_battleAreas[4].Initialize(15900.0f, 16200.0f, 18000.0f,
+        {
+            { Vector3(-850.0f, 80.0f, 17120.0f), EnemyType::GoblinArcher },
+            { Vector3(850.0f, 80.0f, 17120.0f), EnemyType::GoblinArcher },
+            { Vector3(-350.0f, 200.0f, 17400.0f), EnemyType::Bat },
+            { Vector3(350.0f, 200.0f, 17600.0f), EnemyType::Bat },
+            { Vector3(-600.0f, 0.0f, 16600.0f), EnemyType::Mushroom },
+            { Vector3(600.0f, 0.0f, 16700.0f), EnemyType::Mushroom },
+            { Vector3(-300.0f, 0.0f, 17200.0f), EnemyType::Mushroom },
+            { Vector3(300.0f, 0.0f, 17300.0f), EnemyType::Mushroom },
+            { Vector3(0.0f, 0.0f, 17700.0f), EnemyType::Mushroom }
+        }, &m_battleAreas[3]);
+    return true;
 }
 
 void Stage::SetBattleDependencies(const Player* player, EnemyManager* enemyManager)
 {
-	m_player = player;
-	m_enemyManager = enemyManager;
+    m_player = player;
+    m_enemyManager = enemyManager;
 }
 
 void Stage::Update()
 {
-	m_modelRender.Update();
-
-	if (m_player != nullptr && m_enemyManager != nullptr)
-	{
-		const Vector3& playerPosition = m_player->GetPosition();
-		const float deltaTime = g_gameTime->GetFrameDeltaTime();
-		m_battleArea.Update(playerPosition, *m_enemyManager, deltaTime);
-		m_archerBattleArea.Update(playerPosition, *m_enemyManager, deltaTime);
-	}
+    if (m_player != nullptr && m_enemyManager != nullptr)
+    {
+        const Vector3& playerPosition = m_player->GetPosition();
+        const float deltaTime = g_gameTime->GetFrameDeltaTime();
+        for (BattleArea& area : m_battleAreas)
+        {
+            area.Update(playerPosition, *m_enemyManager, deltaTime);
+        }
+    }
 }
 
 void Stage::Render(RenderContext& rc)
 {
-	m_modelRender.Draw(rc);
-	m_battleArea.Render(rc);
-	m_archerBattleArea.Render(rc);
+    m_modelRender.Draw(rc);
+    for (BattleArea& area : m_battleAreas)
+    {
+        area.Render(rc);
+    }
+}
+
+bool Stage::AreBattlesCleared() const
+{
+    return m_battleAreas.back().IsCleared();
 }

@@ -6,14 +6,6 @@
 
 bool EnemyManager::Start()
 {
-	SpawnEnemy(Vector3(300.0f, 0.0f, 300.0f));
-	SpawnEnemy(Vector3(100.0f, 0.0f, 300.0f));
-	SpawnEnemy(Vector3(-300.0f, 0.0f, 300.0f));
-
-	// モデルの描画確認用に、開始地点の前方へコウモリを1体出す。
-	SpawnEnemy(Vector3(0.0f, 200.0f, -150.0f), EnemyType::Bat);
-
-
 	return true;
 }
 

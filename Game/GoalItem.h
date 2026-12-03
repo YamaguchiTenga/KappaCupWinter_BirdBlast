@@ -2,6 +2,7 @@
 #include "Actor.h"
 
 class Player;
+class Stage;
 
 class GoalItem : public Actor
 {
@@ -14,5 +15,6 @@ public:
 
 private:
     const Player* m_player = nullptr;
+    const Stage* m_stage = nullptr;
     bool m_isCollected = false;
 };

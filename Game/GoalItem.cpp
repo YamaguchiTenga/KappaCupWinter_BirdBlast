@@ -1,11 +1,13 @@
 #include "stdafx.h"
 #include "GoalItem.h"
 #include "Player.h"
+#include "Stage.h"
 
 bool GoalItem::Start()
 {
     m_player = FindGO<Player>("player");
-    m_transform.m_position.Set(40.0f, 50.0f, 2520.0f);
+    m_stage = FindGO<Stage>("stage");
+    m_transform.m_position.Set(0.0f, 50.0f, 21500.0f);
     m_transform.m_scale.Set(2.0f, 2.0f, 2.0f);
     m_modelRender.Init("Assets/modelData/Bullets/PlayerSphere.tkm");
     Actor::Update();
@@ -14,7 +16,7 @@ bool GoalItem::Start()
 
 void GoalItem::Update()
 {
-    if (m_isCollected || m_player == nullptr)
+    if (m_isCollected || m_player == nullptr || m_stage == nullptr || !m_stage->AreBattlesCleared())
     {
         return;
     }
