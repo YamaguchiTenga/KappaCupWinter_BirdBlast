@@ -18,15 +18,17 @@ bool Player::Start()
 
 	m_weaponController.Initialize(m_bulletManager);
 
-	m_animationClips[0].Load("Assets/modelData/Player/Idle_Player.tka");
+	m_animationClips[0].Load("Assets/modelData/Player/Idle_Stowed_Player.tka");
 	m_animationClips[0].SetLoopFlag(true);
-	m_animationClips[1].Load("Assets/modelData/Player/Walk_Player.tka");
+	m_animationClips[1].Load("Assets/modelData/Player/Walk_Stowed_Player.tka");
 	m_animationClips[1].SetLoopFlag(true);
 	m_animationClips[ShootAnimation].Load("Assets/modelData/Player/Shoot_Player.tka");
 	m_animationClips[ShootAnimation].SetLoopFlag(false);
-	m_animationClips[BombHoldAnimation].Load("Assets/modelData/Player/BombHold_Player.tka");
+	m_animationClips[BombHoldAnimation].Load("Assets/modelData/Player/BombHold_Stowed_Player.tka");
 	m_animationClips[BombHoldAnimation].SetLoopFlag(true);
-	m_modelRender.Init("Assets/modelData/Player/Player_Animated.tkm", m_animationClips, 4);
+	m_animationClips[AimAnimation].Load("Assets/modelData/Player/Aim_Player.tka");
+	m_animationClips[AimAnimation].SetLoopFlag(true);
+	m_modelRender.Init("Assets/modelData/Player/Player_WithGunMount.tkm", m_animationClips, 5);
 	m_heldBombRender.Init("Assets/modelData/Bullets/QuaterniusBomb/Bomb.tkm");
 	m_heldPowerBombRender.Init("Assets/modelData/Bullets/PowerBomb/PowerBomb.tkm");
 	m_modelRender.PlayAnimation(0);
@@ -135,33 +137,68 @@ void Player::UpdateTakingDamage(float deltaTime)
 
 void Player::UpdateAnimation()
 {
+	// ボムを構えておらず、現在のアニメーションが射撃で、まだ再生中なら、
+	// returnでこの関数を終え、射撃が途中で待機や歩行に切り替わるのを防ぐ。
+	// ボムを構えたときはここで止めず、下のボム用アニメーションまで処理を進める。
 	if (!m_isHoldingBomb && m_currentAnimation == ShootAnimation && m_modelRender.IsPlayingAnimation())
 	{
 		return;
 	}
 
+	// 今回再生したいアニメーションの番号を入れるローカル変数。
 	int animation;
 
-	// 横方向に移動する入力があるか調べる。
-	if (fabsf(m_inputMoveSpeed.x) >= 0.001f ||
-		fabsf(m_inputMoveSpeed.z) >= 0.001f)
+	//fabsfは絶対値。XかZの一方でも動いていれば歩行にする
+	//0.001fより小さい値は止まっているものとして扱う。
+	if (fabsf(m_inputMoveSpeed.x) >= 0.001f || fabsf(m_inputMoveSpeed.z) >= 0.001f)
 	{
-		animation = 1; // Walk
+		animation = 1; //歩行アニメーションの番号
 	}
 	else
 	{
-		animation = 0; // Idle
+		animation = 0; //移動入力がなければ待機アニメーション
 	}
 
+	//武器一覧ではレーザーが0番に登録されている
+	const int laserWeaponIndex = 0;
+	//選んでいる武器がレーザーで、移動と向きが固定されてるなら
+	if (GetSelectedWeaponIndex() == laserWeaponIndex && (m_weaponController.IsMoveInputLocked() || m_weaponController.IsMovementAndRotationLocked()))
+	{
+		//待機・歩行の番号を上書きし、構えを優先する。
+		animation = AimAnimation;
+	}
+
+	// ボムを構えているなら。
 	if (m_isHoldingBomb)
 	{
+		//ボム用の姿勢を選ぶ
 		animation = BombHoldAnimation;
 	}
 
-	// 今と違うアニメーションなら切り替える。
+	//animationは今回選んだ番号、m_currentAnimationは現在再生している番号
+	//違うときだけ切り替え、同じアニメーションを毎フレーム先頭から再生し直さない
 	if (animation != m_currentAnimation)
 	{
-		m_modelRender.PlayAnimation(animation, 0.15f);
+		// blendは2つの姿勢を混ぜること。通常は0.15秒かけて滑らかに切り替える。
+		float blendTime = 0.15f;
+
+		// 切り替える前の姿勢で、銃を手に持っているかを調べる。
+		// 構えか射撃ならtrue、それ以外（背中に収納している姿勢）ならfalse。
+		const bool wasGunInHand = m_currentAnimation == AimAnimation || m_currentAnimation == ShootAnimation;
+		// 次に再生する姿勢でも、同じように銃を手に持つか調べる。
+		const bool isGunInHand = animation == AimAnimation || animation == ShootAnimation;
+
+		// bool同士の!=は、片方がtrueでもう片方がfalseのときに成立する。
+		// つまり、背中から手へ持ち替えるか、手から背中へ収納する場合。
+		if (wasGunInHand != isGunInHand)
+		{
+			// 途中の姿勢を混ぜると銃が体を通り抜けて見えるので、瞬時に切り替える。
+			blendTime = 0.0f;
+		}
+
+		// 選んだ番号のアニメーションを、決めた切り替え時間で再生する。
+		m_modelRender.PlayAnimation(animation, blendTime);
+		// 現在の番号を更新し、次のフレームの切り替え判定に使う。
 		m_currentAnimation = animation;
 	}
 }
@@ -413,7 +450,7 @@ void Player::Attack()
 	//撃つかどうかの判断と発射は、武器側へ任せる
 	if (m_weaponController.HandleAttack(context) == WeaponAttackResult::Laser)
 	{
-		m_modelRender.PlayAnimation(ShootAnimation, 0.03f);
+		m_modelRender.PlayAnimation(ShootAnimation, 0.0f);
 		m_currentAnimation = ShootAnimation;
 	}
 

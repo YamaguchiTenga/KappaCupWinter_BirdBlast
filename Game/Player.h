@@ -82,7 +82,8 @@ private:
 private:
 	static constexpr int ShootAnimation = 2;
 	static constexpr int BombHoldAnimation = 3;
-	AnimationClip m_animationClips[4];
+	static constexpr int AimAnimation = 4;
+	AnimationClip m_animationClips[5];
 	ModelRender m_heldBombRender;
 	ModelRender m_heldPowerBombRender;
 	bool m_isHoldingBomb = false;
