@@ -16,7 +16,7 @@ GameCamera::~GameCamera()
 
 bool GameCamera::Start()
 {
-	m_toCameraPosition.Set(0.0f, 300.0f, -1000.0f);
+	m_toCameraPosition.Set(0.0f, 50.0f, -650.0f);
 
 	m_player = FindGO<Player>("player");
 	m_bulletManager = FindGO<BulletManager>("bulletManager");
@@ -78,7 +78,7 @@ void GameCamera::Update()
 	axisX.Normalize();
 
 	//プレイヤの足元からちょっと上を注視点とする。
-	target.y += 150.0f;
+	target.y += 110.0f;
 
 	Vector3 toCameraPosOld = m_toCameraPosition;
 	Quaternion verticalRotation;
@@ -87,7 +87,7 @@ void GameCamera::Update()
 
 	Vector3 toPosDir = m_toCameraPosition;
 	toPosDir.Normalize();
-	if (toPosDir.y < 0.17f) {
+	if (toPosDir.y < 0.03f) {
 		//カメラが上向きすぎ。
 		m_toCameraPosition = toCameraPosOld;
 	}
@@ -102,7 +102,7 @@ void GameCamera::Update()
 	cameraForward.Normalize();
 
 	// 画面の中心を奥へずらし、プレイヤーを手前側に映す。
-	target += cameraForward * 200.0f;
+	target += cameraForward * 100.0f;
 
 		//視点を計算する。
 	Vector3 pos = target + m_toCameraPosition;//m_toCameraPosition分座標をずらして三人称視点に
