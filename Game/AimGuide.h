@@ -46,24 +46,8 @@ public:
         }
     }
 
-    void SetLine(const Vector3& start, const Vector3& end)
-    {
-        m_drawLine = true;
-        m_lineStart = start;
-        m_lineEnd = end;
-
-        Vector3 lineCenter = (start + end) * 0.5f;//始点と終点の中央
-
-        Vector3 lineOffset = end - start;
-        float lineLength = lineOffset.Length();
-
-        Quaternion lineRotation;
-        lineRotation.SetRotationYFromDirectionXZ(lineOffset);
-
-        constexpr float lineWidth = 2.0f;
-        m_lineModelRender.SetTRS(lineCenter, lineRotation, Vector3(lineWidth, lineWidth, lineLength));
-        m_lineModelRender.Update();
-    }
+    // 始点と終点を結ぶ直線ガイドの位置・向き・長さを設定する。
+    void SetLine(const Vector3& start, const Vector3& end);
 
 private:
     bool m_isVisible = false;
