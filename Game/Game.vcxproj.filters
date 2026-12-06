@@ -50,6 +50,7 @@
     <ClCompile Include="WindWeapon.cpp" />
     <ClCompile Include="WindVisual.cpp" />
     <ClCompile Include="BatEnemy.cpp" />
+    <ClCompile Include="FixedCameraController.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="stdafx.h" />
@@ -96,5 +97,6 @@
     <ClInclude Include="WindWeapon.h" />
     <ClInclude Include="WindVisual.h" />
     <ClInclude Include="BatEnemy.h" />
+    <ClInclude Include="FixedCameraController.h" />
   </ItemGroup>
 </Project>

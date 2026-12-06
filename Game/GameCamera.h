@@ -1,5 +1,6 @@
 #pragma once
 #include "camera/CameraCollisionSolver.h"
+#include "FixedCameraController.h"
 
 class Player;
 class BulletManager;
@@ -16,6 +17,9 @@ public:
 private:
 	// 地形との衝突を調べ、安全なカメラ位置を求めるエンジンの機能。
 	CameraCollisionSolver m_cameraCollisionSolver;
+
+	//固定カメラの設定
+	FixedCameraController m_fixedCameraController;
 
 	Player* m_player;
 	BulletManager* m_bulletManager = nullptr;

@@ -29,6 +29,8 @@ bool GameCamera::Start()
 	//カメラのニアクリップとファークリップを設定する。
 	g_camera3D->SetNear(1.0f);
 	g_camera3D->SetFar(30000.0f);
+
+	m_fixedCameraController.Initialize();
 	return true;
 }
 
@@ -63,38 +65,17 @@ void GameCamera::Update()
 	}
 	target.y = m_followY;
 
-	float x = g_pad[0]->GetRStickXF();
-	float y = g_pad[0]->GetRStickYF();
+	//現在の位置から使用するカメラ設定を選ぶ。
+	m_fixedCameraController.Update(m_player->GetPosition(), g_gameTime->GetFrameDeltaTime());
 
-	//Y軸周りの回転
-	Quaternion qRot;//Y軸にはQuaternionを使う。回転を表すクラス。
-	qRot.SetRotationDeg(Vector3::AxisY, 3.0f * x);
-	qRot.Apply(m_toCameraPosition);
+	// 現在使用する固定カメラの設定を取得する。
+	const CameraSetting& setting = m_fixedCameraController.GetCurrentSetting();
 
+	// 注視点からカメラまでの位置を設定する。
+	m_toCameraPosition = setting.cameraOffset;
 
-	//X軸周りの回転。
-	Vector3 axisX;//X軸にはVector3を使う。回転軸を表すクラス。
-	axisX.Cross(Vector3::AxisY, m_toCameraPosition);
-	axisX.Normalize();
-
-	//プレイヤの足元からちょっと上を注視点とする。
-	target.y += 110.0f;
-
-	Vector3 toCameraPosOld = m_toCameraPosition;
-	Quaternion verticalRotation;
-	verticalRotation.SetRotationDeg(axisX, 3.0f * y);
-	verticalRotation.Apply(m_toCameraPosition);
-
-	Vector3 toPosDir = m_toCameraPosition;
-	toPosDir.Normalize();
-	if (toPosDir.y < 0.03f) {
-		//カメラが上向きすぎ。
-		m_toCameraPosition = toCameraPosOld;
-	}
-	else if (toPosDir.y > 0.42f) {
-		//カメラが下向きすぎ。
-		m_toCameraPosition = toCameraPosOld;
-	}//toCameraPosOldで直前のカメラの位置を保存しておいて、カメラが上向きすぎたり下向きすぎたりしたら、直前の位置に戻す。
+	// プレイヤーを基準に、注視点をずらす。
+	target += setting.targetOffset;
 
 // カメラから見た、水平な奥方向を求める。
 	Vector3 cameraForward = m_toCameraPosition * -1.0f;

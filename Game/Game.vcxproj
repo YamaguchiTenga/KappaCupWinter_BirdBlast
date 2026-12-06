@@ -227,6 +227,7 @@
     <ClCompile Include="AbilityScreenUI.cpp" />
     <ClCompile Include="Actor.cpp" />
     <ClCompile Include="BatEnemy.cpp" />
+    <ClCompile Include="FixedCameraController.cpp" />
     <ClCompile Include="HeatGaugeUI.cpp" />
     <ClCompile Include="WeaponUI.cpp" />
     <ClCompile Include="PlayerHpUI.cpp" />
@@ -275,6 +276,7 @@
     <ClInclude Include="AbilityScreenUI.h" />
     <ClInclude Include="Actor.h" />
     <ClInclude Include="BatEnemy.h" />
+    <ClInclude Include="FixedCameraController.h" />
     <ClInclude Include="HeatGaugeUI.h" />
     <ClInclude Include="HitStop.h" />
     <ClInclude Include="WeaponUI.h" />
