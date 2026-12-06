@@ -50,6 +50,21 @@ bool Game::Start()
 
 void Game::Update()
 {
+    //カメラ移動の演出中
+	if (m_gameCamera->IsFocusing())
+	{
+		//Gameだけ更新を続け、プレイヤー・敵・弾などを止める。
+		//SetPaused()は、その対象のみ更新を続ける
+		GameObjectManager::GetInstance()->SetPaused(this);
+
+		//GameCameraは停止対象なので、Gameから注目演出の更新を呼ぶ。。
+		m_gameCamera->UpdateFocus(g_gameTime->GetFrameDeltaTime());
+
+		//武器ホイールによるポーズ解除や、
+		//ゲームオーバー・ゴール判定を演出中は行わない。
+		return;
+	}
+
 	UpdateWeaponWheel();
 	// ホイール操作中は、ゴールやゲームオーバーへの遷移判定を保留する。
 	if (m_wasLtHeld)

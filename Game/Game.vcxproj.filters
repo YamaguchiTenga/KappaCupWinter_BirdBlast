@@ -51,6 +51,7 @@
     <ClCompile Include="WindVisual.cpp" />
     <ClCompile Include="BatEnemy.cpp" />
     <ClCompile Include="FixedCameraController.cpp" />
+    <ClCompile Include="CameraFocusController.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="stdafx.h" />
@@ -98,5 +99,6 @@
     <ClInclude Include="WindVisual.h" />
     <ClInclude Include="BatEnemy.h" />
     <ClInclude Include="FixedCameraController.h" />
+    <ClInclude Include="CameraFocusController.h" />
   </ItemGroup>
 </Project>

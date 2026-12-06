@@ -41,6 +41,13 @@ void GameCamera::StartShake()
 
 void GameCamera::Update()
 {
+	//演出中の更新はGameから呼ぶため、ここでは進めない。
+	//通常のカメラの処理を防ぐため、演出中ならreturnはする
+	if (m_cameraFocusController.IsFocusing())
+	{
+		return;
+	}
+
 	Vector3 target = m_player->GetPosition();
 	if (m_player->IsOnGround())
 	{
@@ -126,5 +133,27 @@ void GameCamera::Update()
 	g_camera3D->SetPosition(correctedPosition);
 
 	//カメラの更新。
+	g_camera3D->Update();
+}
+
+void GameCamera::StartFocus(const Vector3& cameraPosition, const Vector3& targetPosition)
+{
+	//現在の座標を移動の出発点として渡す。
+	//移動先は呼び出した側が指定する
+	m_cameraFocusController.StartFocus(
+		g_camera3D->GetPosition(),
+		g_camera3D->GetTarget(),
+		cameraPosition,
+		targetPosition);
+}
+
+void GameCamera::UpdateFocus(float deltaTime)
+{
+	//演出中の秒数を進める
+	m_cameraFocusController.Update(deltaTime);
+
+	//求めた座標をカメラへ反映する
+	g_camera3D->SetPosition(m_cameraFocusController.GetCameraPosition());
+	g_camera3D->SetTarget(m_cameraFocusController.GetTargetPosition());
 	g_camera3D->Update();
 }
