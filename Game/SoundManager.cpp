@@ -13,6 +13,7 @@ void SoundManager::Initialize()
     g_soundEngine->ResistWaveFileBank(static_cast<int>(Effect::EnemyDeath), "Assets/SE/EnemyDeath.wav");
     g_soundEngine->ResistWaveFileBank(static_cast<int>(Effect::WeaponSelected), "Assets/SE/WeaponSelected.wav");
     g_soundEngine->ResistWaveFileBank(static_cast<int>(Effect::WeaponDecided), "Assets/SE/WeaponDecided.wav");
+    g_soundEngine->ResistWaveFileBank(static_cast<int>(Effect::Notice), "Assets/SE/Notice.wav");
     g_soundEngine->ResistWaveFileBank(StageBgmId, "Assets/BGM/BGM.wav");
 }
 

@@ -24,6 +24,9 @@ public:
 
 	void Rotate(float deltaTime);
 
+	//プレイヤーとの距離を調べ、近づいていれば気づいた状態にする。
+	void UpdateNotice(float deltaTime);
+
 	virtual void UpdateAnimation();
 
 	virtual bool UseGravity()
@@ -62,6 +65,15 @@ public:
 		return m_isActive;
 	}
 protected:
+    // 子クラスが、その敵自身の発見状態と移動状態を見た目へ反映するために使う。
+    bool HasNoticedPlayer() const { return m_hasNoticedPlayer; }
+    bool IsMoving() const { return m_isMoving; }
+    // 発見リアクション中の進み具合。開始が0、終了直前が1。演出していない間は0を返す。
+    float GetNoticeReactionProgress() const;
+    // 当たり判定の座標は変えず、描画位置とアニメーション速度だけを更新する。
+    // 通常時・被弾停止中・撃破中から共通で呼び、子クラスの別表情にも反映する。
+    virtual void UpdateModelRender(const Vector3& renderPosition, float animationSpeed);
+
 	bool IsDying() const { return m_isDying; }
 	const Player& GetPlayer() const { return *m_player; }
 	virtual void InitializeModel() = 0;
@@ -99,6 +111,15 @@ private:
 	float m_verticalSpeed = 0.0f; //現在の上下方向の速度
 	float m_gravity = 1500.0f;//重力
 	float m_deathGravity = 2400.0f;
+
+	//プレイヤーに気づいたか
+	bool m_hasNoticedPlayer = false;
+	//プレイヤーに気づく距離。
+	float m_noticeDistance = 800.0f;
+	//発見リアクションが終わるまでの残り秒数。0になるまでは攻撃と移動を待たせる
+	float m_noticeReactionTimer = 0.0f;
+	// 発見してから移動・攻撃を始めるまでの秒数。
+	float m_noticeReactionDuration = 0.4f;
 
 	//風の武器による引き寄せられる速度
 	Vector3 m_windPullSpeed = Vector3::Zero;

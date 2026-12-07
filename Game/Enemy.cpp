@@ -58,12 +58,27 @@ void Enemy::Update()
 		return;
 	}
 
+	// 被弾停止中と撃破中は、発見リアクションの時間も進めない。
+	UpdateNotice(deltaTime);
+
+	//重力や風による移動は気づく前も処理する。
 	Move(deltaTime);
 	CheckPlayerContact();
-	Rotate(deltaTime);
-	Attack(deltaTime);
+
+	//プレイヤーに気づいている時
+	if (m_hasNoticedPlayer)
+	{
+		//回転
+		Rotate(deltaTime);
+
+		//リアクションが終わったら攻撃を始める
+		if (m_noticeReactionTimer <= 0.0f)
+		{
+			Attack(deltaTime);
+		}
+	}
 	UpdateAnimation();
-	Actor::Update();
+	UpdateModelRender(m_transform.m_position, abilityController.GetSlowTimeScale());
 
 }
 
@@ -160,7 +175,7 @@ void Enemy::UpdateDeath(float deltaTime)
 
 	m_deathVelocity.y -= m_deathGravity * deltaTime;
 	m_transform.m_position += m_deathVelocity * deltaTime;
-	Actor::Update();
+	UpdateModelRender(m_transform.m_position, m_player->GetAbilityController().GetSlowTimeScale());
 }
 
 void Enemy::UpdateHitStop(float deltaTime)
@@ -183,9 +198,7 @@ void Enemy::UpdateHitStop(float deltaTime)
 		m_hitShakeTime = 0.0f;
 	}
 
-	m_modelRender.SetAnimationSpeed(0.0f);
-	m_modelRender.SetTRS(renderPosition, m_transform.m_rotation, m_transform.m_scale);
-	m_modelRender.Update();
+	UpdateModelRender(renderPosition, 0.0f);
 }
 
 void Enemy::Deactivate()
@@ -201,7 +214,16 @@ void Enemy::Deactivate()
 
 void Enemy::Move(float deltaTime)
 {
-	Vector3 velocity = CalculateMoveVelocity();
+	//普段は移動量を0にする
+	Vector3 velocity = Vector3::Zero;
+
+	//プレイヤーに気づいていて、リアクションが終わってるなら
+	if (m_hasNoticedPlayer && m_noticeReactionTimer <= 0.0f)
+	{
+		//敵ごとの移動速度を求める
+		velocity = CalculateMoveVelocity();
+	}
+
 	//batはoverrideでfalseにして、重力の影響を受けないようにする
 	if (UseGravity())
 	{
@@ -298,4 +320,51 @@ void Enemy::Render(RenderContext& rc)
 		return;
 	}
 	Actor::Render(rc);
+}
+
+void Enemy::UpdateNotice(float deltaTime)
+{
+	//プレイヤーに気づいてるなら
+	if (m_hasNoticedPlayer)
+	{
+		//残り時間が0以上なら
+		if (m_noticeReactionTimer > 0.0f)
+		{
+			//リアクションの残り時間を減らす
+			m_noticeReactionTimer -= deltaTime;
+			//0を保たせる
+			if (m_noticeReactionTimer < 0.0f)
+			{
+				m_noticeReactionTimer = 0.0f;
+			}
+		}
+		//これ以上は処理しない
+		return;
+	}
+
+	//プレイヤーとの距離が範囲内なら
+	if (m_distanceToPlayer <= m_noticeDistance)
+	{
+		//敵が気づいたかをtrueに
+		m_hasNoticedPlayer = true;
+		// 未発見から発見へ変わった瞬間に、一度だけ鳴らす。
+		SoundManager::PlaySE(SoundManager::Effect::Notice);
+		//待ち時間を設定する。
+		m_noticeReactionTimer = m_noticeReactionDuration;
+	}
+}
+float Enemy::GetNoticeReactionProgress() const
+{
+    if (!m_hasNoticedPlayer || m_noticeReactionTimer <= 0.0f || m_noticeReactionDuration <= 0.0f)
+    {
+        return 0.0f;
+    }
+    return 1.0f - m_noticeReactionTimer / m_noticeReactionDuration;
+}
+
+void Enemy::UpdateModelRender(const Vector3& renderPosition, float animationSpeed)
+{
+    m_modelRender.SetAnimationSpeed(animationSpeed);
+    m_modelRender.SetTRS(renderPosition, m_transform.m_rotation, m_transform.m_scale);
+    m_modelRender.Update();
 }

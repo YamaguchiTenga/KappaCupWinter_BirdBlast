@@ -19,7 +19,8 @@ public:
         AttackHit = 5,
         EnemyDeath = 6,
         WeaponSelected = 7,
-        WeaponDecided = 8
+        WeaponDecided = 8,
+        Notice = 9
     };
 
     void Initialize();
