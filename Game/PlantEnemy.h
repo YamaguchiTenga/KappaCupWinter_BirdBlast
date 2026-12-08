@@ -1,6 +1,8 @@
 ﻿#pragma once
 #include "Enemy.h"
 
+class BulletManager;
+
 // 地面に根付いた植物の敵。発見すると葉を開き、開いた姿で待機する。
 class PlantEnemy : public Enemy
 {
@@ -37,12 +39,33 @@ private:
     void InitializeModel() override;
     Vector3 CalculateMoveVelocity() const override;
     void Attack(float deltaTime) override;
+    // 弾の出発点として、最後に更新された頭の座標を返す。
+    Vector3 GetFirePosition() const;
     void UpdateAnimation() override;
     void UpdateModelRender(const Vector3& renderPosition, float animationSpeed) override;
 
     //頭付近にある2本の骨の位置を取得し、
     //当たり判定を置くための仮の位置を更新す。
     void UpdateHeadPosition();
+
+    // 自分とプレイヤーの横方向の距離が、この値以内なら狙える。
+    static constexpr float AttackRange = 2000.0f;
+    // 狙い始めてから発射するまでの秒数。
+    static constexpr float AimTime = 0.7f;
+    // 発射に成功してから、再び狙い始めるまでの秒数。
+    static constexpr float ShotCooldown = 1.2f;
+    // 発射した弾が狙った位置に届くまでの秒数。
+    static constexpr float FlightTime = 1.0f;
+    // 弾の発射を依頼する相手。初期化時に取得する。
+    BulletManager* m_bulletManager = nullptr;
+    // 発射時の速度。狙っている間、プレイヤーの位置に合わせて更新する。
+    Vector3 m_aimVelocity = Vector3::Zero;
+    // プレイヤーの足元から狙う位置までの高さ。
+    Vector3 m_targetOffset{ 0.0f, 50.0f, 0.0f };
+    // 発射まで狙い続ける残り秒数。
+    float m_aimTimeRemaining = 0.0f;
+    // 再び狙い始められるまでの残り秒数。
+    float m_cooldownRemaining = 0.0f;
 
     // モデル内で「DEF-eye.L / R」と名付けられている骨の番号。
     // 見た目の目そのものではなく、頭の部分を動かしている骨。

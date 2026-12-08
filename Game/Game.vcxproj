@@ -235,6 +235,8 @@
     <ClCompile Include="UIBase.cpp" />
     <ClCompile Include="AimGuide.cpp" />
     <ClCompile Include="BombBullet.cpp" />
+    <ClCompile Include="PlantBullet.cpp" />
+    <ClCompile Include="SporeArea.cpp" />
     <ClCompile Include="BombWeapon.cpp" />
     <ClCompile Include="Bullet.cpp" />
     <ClCompile Include="BulletManager.cpp" />
@@ -287,6 +289,8 @@
     <ClInclude Include="UIBase.h" />
     <ClInclude Include="AimGuide.h" />
     <ClInclude Include="BombBullet.h" />
+    <ClInclude Include="PlantBullet.h" />
+    <ClInclude Include="SporeArea.h" />
     <ClInclude Include="BombWeapon.h" />
     <ClInclude Include="Bullet.h" />
     <ClInclude Include="BulletManager.h" />

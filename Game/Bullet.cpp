@@ -71,7 +71,7 @@ void Bullet::Update()
 		Vector3 hitPosition = Vector3::Zero;
 		if (CheckStageHit(previousPosition, m_transform.m_position, hitPosition))
 		{
-			Deactivate();
+			OnHitStage(hitPosition);
 		}
 	}
 
@@ -148,8 +148,7 @@ void Bullet::CheckHit()
 		{
 			if (m_collisionObject->IsHit(m_player->GetCharacterController()))
 			{
-				m_player->TakeDamage(10, m_moveSpeed);
-				Deactivate();
+				OnHitPlayer();
 				return;
 			}
 		}
@@ -182,6 +181,17 @@ void Bullet::Configure()
 
 void Bullet::OnLifetimeExpired()
 {
+	Deactivate();
+}
+
+void Bullet::OnHitStage(const Vector3& hitPosition)
+{
+	Deactivate();
+}
+
+void Bullet::OnHitPlayer()
+{
+	m_player->TakeDamage(10, m_moveSpeed);
 	Deactivate();
 }
 

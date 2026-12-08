@@ -1,0 +1,9 @@
+{
+  "name": "SporeMist",
+  "creator": "AI-created original effect and procedural textures",
+  "tool": "Effekseer 1.60",
+  "duration_seconds": 3,
+  "preview": "Actual Effekseer native recording; black background, no post-added particles.",
+  "layers": "12 translucent mist sprites, ground patch, 22 twice-emitted spore nodes",
+  "game_integration": "SporeArea: radius 180, damage 10 with Player invincibility, lifetime 3 seconds; visual scale 72. Replaces instantaneous seed explosion."
+}

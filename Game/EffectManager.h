@@ -9,7 +9,8 @@ public:
         LaserHit = 0,
         BombExplosion = 1,
         EnemyDeathSmoke = 2,
-        WeakpointHit = 3
+        WeakpointHit = 3,
+        SporeMist = 4
     };
 
     void Initialize();

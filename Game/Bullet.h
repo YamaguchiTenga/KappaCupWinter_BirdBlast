@@ -16,6 +16,7 @@ enum BulletType
 	Laser,     // プレイヤーの基本射撃
 	Bomb,      // ボム
 	EnemyShot, // 敵の基本射撃
+	PlantShot, // 植物の山なりの弾
 };
 
 class Bullet : public Actor
@@ -58,6 +59,10 @@ protected:
 
 	//敵に命中したときの処理。
 	virtual void OnHitEnemy(Enemy* enemy);
+	// 地形に当たった位置を受け取る。植物の弾は、着弾後に胞子エリアを残す。
+	virtual void OnHitStage(const Vector3& hitPosition);
+	// プレイヤーに当たったときの処理。植物の弾は直撃の代わりに胞子エリアを残す。
+	virtual void OnHitPlayer();
 	virtual void OnLifetimeExpired();
 
 	float m_limitTime = 0.0f;
@@ -68,11 +73,12 @@ protected:
 
 protected:
 	EnemyManager* m_enemyManager = nullptr;
+	// 親が取得したプレイヤーを、子クラスの命中処理でも使えるようにする。
+	Player* m_player = nullptr;
 	CollisionObject* m_collisionObject = nullptr;//子クラスが敵に当たり判定を渡すのに必要なため、pretectedにした
 private:
 	bool m_isActive = false;
 	float m_activeTimer = 0.0f;//発射して、何秒経過したか記録する
 
-	Player* m_player = nullptr;
 };
 

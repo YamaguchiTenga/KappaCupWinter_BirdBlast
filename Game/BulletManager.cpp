@@ -4,12 +4,15 @@
 #include "LaserBullet.h"
 #include "PowerLaserBullet.h"
 #include"BombBullet.h"
+#include "PlantBullet.h"
+#include "SporeArea.h"
 
 bool BulletManager::Start()
 {
 	for (int i = 0;i < BulletCount;i++)
 	{
 		m_enemyBullets[i] = NewGO<Bullet>(0);
+		m_plantBullets[i] = NewGO<PlantBullet>(0);
 	}
 
 	for (int i = 0;i < BulletCount;i++)
@@ -32,9 +35,18 @@ BulletManager::BulletManager()
 
 BulletManager::~BulletManager()
 {
+	// 弾が残した胞子エリアも破棄し、ゲーム終了後に残さない。
+	GameObjectManager::GetInstance()->QueryGameObjects<SporeArea>("sporeArea",
+		[](SporeArea* area)
+		{
+			DeleteGO(area);
+			return true;
+		});
+
 	for (int i = 0;i < BulletCount;i++)
 	{
 		DeleteGO(m_enemyBullets[i]);
+		DeleteGO(m_plantBullets[i]);
 	}
 
 	for (int i = 0;i < BulletCount;i++)
@@ -60,6 +72,18 @@ bool BulletManager::RequestFire(const Vector3& position, const Vector3& moveSpee
 			if (!m_enemyBullets[i]->isActive())//弾がactiveじゃなければ
 			{
 				m_enemyBullets[i]->Fire(position, moveSpeed, team);//BulletクラスのFireを呼び出す。引数はこの関数とほぼ同じ形にしているので、そのまま渡して大丈夫
+				return true;//一発しか撃たないようにリターンを入れる
+			}
+		}
+	}
+	else if (type == BulletType::PlantShot)
+	{
+		//植物の山なりの弾。敵の攻撃とする
+		for (int i = 0; i < BulletCount; i++)//弾の数だけ調べる
+		{
+			if (m_plantBullets[i]->IsStart() && !m_plantBullets[i]->isActive())//初期化が終わり、弾がactiveじゃなければ
+			{
+				m_plantBullets[i]->Fire(position, moveSpeed, team);//BulletクラスのFireを呼び出す。引数はこの関数とほぼ同じ形にしているので、そのまま渡して大丈夫
 				return true;//一発しか撃たないようにリターンを入れる
 			}
 		}

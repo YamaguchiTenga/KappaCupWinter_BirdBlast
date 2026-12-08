@@ -1,10 +1,15 @@
 ﻿#include "stdafx.h"
 #include "PlantEnemy.h"
+#include "BulletManager.h"
+#include "PlantBullet.h"
+#include "Player.h"
 #include "SoundManager.h"
 #include "EffectManager.h"
 
 void PlantEnemy::InitializeModel()
 {
+    m_bulletManager = FindGO<BulletManager>("bulletManager");
+
     // 砲台らしい大きさにするため、モデルを縦横奥行きとも3倍にする。
     m_transform.m_scale = Vector3(3.0f, 3.0f, 3.0f);
 
@@ -72,6 +77,60 @@ Vector3 PlantEnemy::CalculateMoveVelocity() const
 void PlantEnemy::Attack(float deltaTime)
 {
     // 射撃は見た目を確認してから追加する。
+    if (m_bulletManager == nullptr || !m_bulletManager->IsStart())
+    {
+        return;
+    }
+
+    // 葉が開いて待機する状態になるまでは、狙い始めない。
+    if (m_plantAnimation != OpenIdleAnimation)
+    {
+        m_aimTimeRemaining = 0.0f;
+        return;
+    }
+
+    // プレイヤーの足元から50上の位置へ向かうベクトルと、その長さを求める。
+    const Vector3 target = GetPlayer().GetPosition() + m_targetOffset;
+    const Vector3 toTarget = target - GetFirePosition();
+    const float targetDistance = toTarget.Length();
+    if (GetDistanceToPlayer() > AttackRange || targetDistance <= 0.001f)
+    {
+        m_aimTimeRemaining = 0.0f;
+        return;
+    }
+
+    if (m_cooldownRemaining > 0.0f)
+    {
+        m_cooldownRemaining -= deltaTime;
+        return;
+    }
+
+    // 発射する直前まで、プレイヤーの現在位置へ向きを更新する。
+    // 指定した秒数で狙った位置へ届くよう、横方向と上下方向の速度を求める。
+    m_aimVelocity = toTarget * (1.0f / FlightTime);
+    // 飛んでいる間に重力で落ちる分、上向きの速度を加える。
+    m_aimVelocity.y += 0.5f * PlantBullet::Gravity * FlightTime;
+    if (m_aimTimeRemaining <= 0.0f)
+    {
+        m_aimTimeRemaining = AimTime;
+        return;
+    }
+
+    m_aimTimeRemaining -= deltaTime;
+    if (m_aimTimeRemaining <= 0.0f)
+    {
+        if (m_bulletManager->RequestFire(
+            GetFirePosition(), m_aimVelocity,
+            BulletTeam::Enemy, BulletType::PlantShot))
+        {
+            m_cooldownRemaining = ShotCooldown;
+        }
+    }
+}
+
+Vector3 PlantEnemy::GetFirePosition() const
+{
+    return m_headPosition;
 }
 
 void PlantEnemy::UpdateAnimation()

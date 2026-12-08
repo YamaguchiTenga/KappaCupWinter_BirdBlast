@@ -43,6 +43,8 @@
     <ClCompile Include="PowerLaserVisual.cpp" />
     <ClCompile Include="BombWeapon.cpp" />
     <ClCompile Include="BombBullet.cpp" />
+    <ClCompile Include="PlantBullet.cpp" />
+    <ClCompile Include="SporeArea.cpp" />
     <ClCompile Include="AimGuide.cpp" />
     <ClCompile Include="HeatGaugeUI.cpp" />
     <ClCompile Include="WeaponUI.cpp" />
@@ -91,6 +93,8 @@
     <ClInclude Include="PowerLaserVisual.h" />
     <ClInclude Include="BombWeapon.h" />
     <ClInclude Include="BombBullet.h" />
+    <ClInclude Include="PlantBullet.h" />
+    <ClInclude Include="SporeArea.h" />
     <ClInclude Include="AimGuide.h" />
     <ClInclude Include="HeatGaugeUI.h" />
     <ClInclude Include="WeaponUI.h" />
