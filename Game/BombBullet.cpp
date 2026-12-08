@@ -138,10 +138,11 @@ void BombBullet::Explosion()
 				continue;
 			}
 
-			if (m_explosionCollision->IsHit(enemy->GetCharacterController()))
+			if (enemy->IsHitAttack(m_explosionCollision))
 			{
 				const Vector3 knockbackDirection = enemy->GetPosition() - m_transform.m_position;
-				enemy->TakeDamage(damage, knockbackDirection);
+				//当たり判定をそのまま渡して、どの位置に当たったかは敵側に判断させる
+				enemy->TakeDamageFromAttack(m_explosionCollision, damage, knockbackDirection);
 			}
 		}
 	}

@@ -1,0 +1,10 @@
+{
+  "name": "WeakpointHit",
+  "creator": "AI-created original visual effect",
+  "tool": "Effekseer 1.60",
+  "runtime_binary_version": 1500,
+  "description": "Orange expanding ring, brief center flash, and 18 warm sparks.",
+  "duration_seconds": 0.2833333333333333,
+  "game_scale": 40,
+  "note": "Design preview is separately rendered; in-game appearance requires verification."
+}

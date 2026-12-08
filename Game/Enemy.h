@@ -64,7 +64,49 @@ public:
 	{
 		return m_isActive;
 	}
+
+	//攻撃の当たり判定が、この敵に重なっているかを調べる。
+	//通常の敵はオーバーライドしない。キャラクターコントローラーを使う。
+	virtual bool IsHitAttack(CollisionObject* attackCollision)
+	{
+		if (attackCollision == nullptr || !IsActive() || IsDying())
+		{
+			return false;
+		}
+
+		return attackCollision->IsHit(m_characterController);
+	}
+
+	//命中した攻撃の基本ダメージと、吹き飛ばす方向を受け取る。
+	//通常の敵はオーバーライドをしない。受け取ったダメージをそのまま使う。
+	virtual void TakeDamageFromAttack(
+		CollisionObject* attackCollision,
+		int damage,
+		const Vector3& knockbackDirection)
+	{
+		TakeDamage(damage, knockbackDirection);
+	}
+
 protected:
+    // 胴体のキャラクターコントローラーの半径。変更しない敵は従来の50を使う。
+    virtual float GetBodyCollisionRadius() const
+    {
+        return 50.0f;
+    }
+
+    // 上下の丸みを除いた、カプセル中央部分の高さ。
+    // 全高は「半径×2＋この高さ」。変更しない敵は従来の50を使う。
+    virtual float GetBodyCollisionHeight() const
+    {
+        return 50.0f;
+    }
+
+    // 出現時のHPを返す。子クラスで変更しなければ3を使う。
+    virtual int GetInitialHp() const
+    {
+        return 3;
+    }
+
     // 子クラスが、その敵自身の発見状態と移動状態を見た目へ反映するために使う。
     bool HasNoticedPlayer() const { return m_hasNoticedPlayer; }
     bool IsMoving() const { return m_isMoving; }

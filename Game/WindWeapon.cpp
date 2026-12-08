@@ -110,7 +110,7 @@ void WindWeapon::CheckHit(float deltaTime, const WeaponAttackContext& context)
         }
 
         //当たったら
-        if (!m_collisionObject->IsHit(enemy->GetCharacterController()))
+        if (!enemy->IsHitAttack(m_collisionObject))
         {
             continue;
         }
@@ -135,7 +135,8 @@ void WindWeapon::CheckHit(float deltaTime, const WeaponAttackContext& context)
 
         if (hitRecord == nullptr) //今の敵の命中記録がまだない場合
         {
-            enemy->TakeDamage(damage, knockbackDirection);
+            //最初に当たり判定を渡し基本ダメージ量を教える
+            enemy->TakeDamageFromAttack(m_collisionObject, damage, knockbackDirection);
 
             //この敵と、次にダメージを与えるまでの待ち時間をセットにする。
             HitRecord record;
@@ -147,8 +148,8 @@ void WindWeapon::CheckHit(float deltaTime, const WeaponAttackContext& context)
         }
         else if (hitRecord->cooldown <= 0.0f) //記録があり、待ち時間も終わっている場合
         {
-            //同じ敵に再びダメージを与える。
-            enemy->TakeDamage(damage, knockbackDirection);
+            //同じ敵に再び当たり判定を渡し基本ダメージ量を教える。
+            enemy->TakeDamageFromAttack(m_collisionObject, damage, knockbackDirection);
 
             //一覧内の記録の待ち時間を設定し直す。
             hitRecord->cooldown = damageInterval;

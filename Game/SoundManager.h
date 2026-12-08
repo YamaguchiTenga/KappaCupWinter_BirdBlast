@@ -20,7 +20,8 @@ public:
         EnemyDeath = 6,
         WeaponSelected = 7,
         WeaponDecided = 8,
-        Notice = 9
+        Notice = 9,
+        WeakpointHit = 10
     };
 
     void Initialize();

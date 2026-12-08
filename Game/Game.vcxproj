@@ -240,6 +240,7 @@
     <ClCompile Include="BulletManager.cpp" />
     <ClCompile Include="Enemy.cpp" />
     <ClCompile Include="MushroomEnemy.cpp" />
+    <ClCompile Include="PlantEnemy.cpp" />
     <ClCompile Include="GoblinArcherEnemy.cpp" />
     <ClCompile Include="EnemyManager.cpp" />
     <ClCompile Include="Game.cpp" />
@@ -291,6 +292,7 @@
     <ClInclude Include="BulletManager.h" />
     <ClInclude Include="Enemy.h" />
     <ClInclude Include="MushroomEnemy.h" />
+    <ClInclude Include="PlantEnemy.h" />
     <ClInclude Include="GoblinArcherEnemy.h" />
     <ClInclude Include="EnemyManager.h" />
     <ClInclude Include="Game.h" />

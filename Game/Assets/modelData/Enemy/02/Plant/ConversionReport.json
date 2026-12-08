@@ -1,0 +1,94 @@
+{
+  "vertices": 2974,
+  "triangles": 4448,
+  "bones": 78,
+  "scale": 18.554119136527035,
+  "height": 180,
+  "fps": 24.0,
+  "max_discarded_weight": 0.16635800153017044,
+  "bind_pose_difference": 0.0,
+  "clips": {
+    "Idle": {
+      "frames": 119,
+      "duration": 4.916666666666667,
+      "loop": true
+    },
+    "Attack": {
+      "frames": 100,
+      "duration": 4.125,
+      "loop": false
+    },
+    "Aggro": {
+      "frames": 90,
+      "duration": 3.7083333333333335,
+      "loop": false
+    },
+    "Walk": {
+      "frames": 39,
+      "duration": 1.5833333333333333,
+      "loop": true
+    }
+  },
+  "validation": [
+    {
+      "clip": "Idle",
+      "frame": 1,
+      "max_vertex_error": 1.078748305138177
+    },
+    {
+      "clip": "Idle",
+      "frame": 60,
+      "max_vertex_error": 1.0787403727750522
+    },
+    {
+      "clip": "Idle",
+      "frame": 119,
+      "max_vertex_error": 1.078741816283001
+    },
+    {
+      "clip": "Attack",
+      "frame": 1,
+      "max_vertex_error": 0.7144996148235866
+    },
+    {
+      "clip": "Attack",
+      "frame": 50,
+      "max_vertex_error": 1.621468379211284
+    },
+    {
+      "clip": "Attack",
+      "frame": 100,
+      "max_vertex_error": 0.7144996148235866
+    },
+    {
+      "clip": "Aggro",
+      "frame": 1,
+      "max_vertex_error": 1.078719721421134
+    },
+    {
+      "clip": "Aggro",
+      "frame": 45,
+      "max_vertex_error": 0.9438344172039135
+    },
+    {
+      "clip": "Aggro",
+      "frame": 90,
+      "max_vertex_error": 0.7144856207263597
+    },
+    {
+      "clip": "Walk",
+      "frame": 1,
+      "max_vertex_error": 0.7144996148235866
+    },
+    {
+      "clip": "Walk",
+      "frame": 20,
+      "max_vertex_error": 0.6965776289588591
+    },
+    {
+      "clip": "Walk",
+      "frame": 39,
+      "max_vertex_error": 0.7143659506163714
+    }
+  ]
+}

@@ -68,8 +68,8 @@ protected:
 
 protected:
 	EnemyManager* m_enemyManager = nullptr;
+	CollisionObject* m_collisionObject = nullptr;//子クラスが敵に当たり判定を渡すのに必要なため、pretectedにした
 private:
-	CollisionObject* m_collisionObject = nullptr;
 	bool m_isActive = false;
 	float m_activeTimer = 0.0f;//発射して、何秒経過したか記録する
 

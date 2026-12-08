@@ -28,6 +28,7 @@
     <ClCompile Include="Stage.cpp" />
     <ClCompile Include="Enemy.cpp" />
     <ClCompile Include="MushroomEnemy.cpp" />
+    <ClCompile Include="PlantEnemy.cpp" />
     <ClCompile Include="GoblinArcherEnemy.cpp" />
     <ClCompile Include="Bullet.cpp" />
     <ClCompile Include="BulletManager.cpp" />
@@ -75,6 +76,7 @@
     <ClInclude Include="Stage.h" />
     <ClInclude Include="Enemy.h" />
     <ClInclude Include="MushroomEnemy.h" />
+    <ClInclude Include="PlantEnemy.h" />
     <ClInclude Include="GoblinArcherEnemy.h" />
     <ClInclude Include="Bullet.h" />
     <ClInclude Include="BulletManager.h" />

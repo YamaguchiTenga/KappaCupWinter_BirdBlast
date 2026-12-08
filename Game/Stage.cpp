@@ -33,7 +33,7 @@ bool Stage::Start()
     // 1：最初の広場。地上の敵で武器の使い分けを試す。
     m_battleAreas[0].Initialize(1100.0f, 1450.0f, 2900.0f,
         {
-            { Vector3(-350.0f, 0.0f, 1900.0f), EnemyType::Mushroom },
+            { Vector3(-350.0f, 0.0f, 1900.0f), EnemyType::Plant },
             { Vector3(350.0f, 0.0f, 2050.0f), EnemyType::Mushroom },
             { Vector3(-650.0f, 0.0f, 2250.0f), EnemyType::Mushroom },
             { Vector3(650.0f, 0.0f, 2350.0f), EnemyType::Mushroom },

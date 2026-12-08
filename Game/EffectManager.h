@@ -8,7 +8,8 @@ public:
     {
         LaserHit = 0,
         BombExplosion = 1,
-        EnemyDeathSmoke = 2
+        EnemyDeathSmoke = 2,
+        WeakpointHit = 3
     };
 
     void Initialize();

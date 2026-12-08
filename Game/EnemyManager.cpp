@@ -3,6 +3,7 @@
 #include "MushroomEnemy.h"
 #include "GoblinArcherEnemy.h"
 #include "BatEnemy.h"
+#include "PlantEnemy.h"
 
 bool EnemyManager::Start()
 {
@@ -37,6 +38,10 @@ Enemy* EnemyManager::SpawnEnemy(const Vector3& position, EnemyType type)
 	else if (type == EnemyType::Bat)
 	{
 		enemy = NewGO<BatEnemy>(0, "enemy");
+	}
+	else if (type == EnemyType::Plant)
+	{
+		enemy = NewGO<PlantEnemy>(0, "enemy");
 	}
 	else
 	{

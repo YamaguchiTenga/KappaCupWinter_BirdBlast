@@ -1,0 +1,15 @@
+{
+  "title": "Plant Monster",
+  "creator": "Adam (Sketchfab: shadow798)",
+  "source": "https://sketchfab.com/3d-models/plant-monster-a38d264b77e148679b364543668eb405",
+  "license": "Creative Commons Attribution (see original model download for license details)",
+  "changes": "Converted FBX to TKM/TKS/TKA and color PNG to DDS; aligned front to +Z and normalized bind-pose height to 180. Original model and textures preserved.",
+  "implementation": "PlantEnemy: scale 3 on all axes; bury depth 55 times Y scale (165). Closed idle before detection, 0.4-second leaf opening on detection, then open-leaf idle. First clearing spawn unchanged. No projectile attack yet.",
+  "conversion": "Each vertex uses four normalized bone influences; sampled maximum deviation from original Blender deformation is recorded in ConversionReport.json. No shader or engine changes.",
+  "converter_usage": "blender --background --python ConvertPlant.py -- \"../source/plant monster.fbx\" . report.json (pass paths appropriate to your working directory)",
+  "derived_animations": {
+    "Plant_Open.tka": "Aggro frames 1-45 leaf/jaw/eye local transforms, Idle frame 1 for the other bones; retimed to 0.4 seconds.",
+    "Plant_OpenIdle.tka": "Original Idle sway with leaf/jaw/eye local transforms fixed at Aggro frame 45. Final opening pose exactly matches first open-idle pose.",
+    "created_by": "AI combined/converted original creator animation poses; original FBX and clips retained."
+  }
+}

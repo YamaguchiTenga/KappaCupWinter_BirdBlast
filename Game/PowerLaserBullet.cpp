@@ -128,7 +128,7 @@ void PowerLaserBullet::CheckHit(float deltaTime)
 		}
 
 		//当たったら
-		if (!m_collisionObject->IsHit(enemy->GetCharacterController()))
+		if (!enemy->IsHitAttack(m_collisionObject))//当たり判定を渡してどの位置に当たったかを敵側に判断させる
 		{
 			continue;
 		}
@@ -151,7 +151,8 @@ void PowerLaserBullet::CheckHit(float deltaTime)
 		if (hitRecord == nullptr) //今の敵の命中記録がまだない場合
 		{
 			//初めて当たったので、すぐにダメージを与える。
-			enemy->TakeDamage(m_damage, beamDirection);
+			//当たり判定を渡して、どの位置に当たったか敵側に判断させる
+			enemy->TakeDamageFromAttack(m_collisionObject, m_damage, beamDirection);
 
 			//この敵と、次にダメージを与えるまでの待ち時間をセットにする。
 			HitRecord record;
@@ -164,7 +165,7 @@ void PowerLaserBullet::CheckHit(float deltaTime)
 		else if (hitRecord->cooldown <= 0.0f) //記録があり、待ち時間も終わっている場合
 		{
 			//同じ敵に再びダメージを与える。
-			enemy->TakeDamage(m_damage, beamDirection);
+			enemy->TakeDamageFromAttack(m_collisionObject, m_damage, beamDirection);
 
 			//一覧内の記録の待ち時間を設定し直す。
 			hitRecord->cooldown = m_damageInterval;

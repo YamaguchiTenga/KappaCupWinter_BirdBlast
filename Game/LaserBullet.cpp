@@ -27,6 +27,10 @@ void LaserBullet::Move(float deltaTime)
 void LaserBullet::OnHitEnemy(Enemy* enemy)
 {
 	EffectManager::PlayEffect(EffectManager::Effect::LaserHit, m_transform.m_position,m_collisionSize * 0.1);
-	enemy->TakeDamage(1, m_moveSpeed);//弾の進行方向に敵をノックバックさせる形にするために、速度をそのまま渡した
+	//敵側がどの位置に当たったかを調べるために、当たり判定をそのまま渡す
+	//弱点となる位置に当たったらダメージを敵側が増やしてくれる
+	//弾の進行方向に敵をノックバックさせる形にするために、速度をそのまま渡した
+	enemy->TakeDamageFromAttack(m_collisionObject, 1, m_moveSpeed);
+
 	Deactivate();
 }

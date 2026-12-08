@@ -134,8 +134,8 @@ void Bullet::CheckHit()
 				continue;
 			}
 
-			//敵に当たったら
-			if (m_collisionObject->IsHit(enemy->GetCharacterController()))
+			//当たり判定を渡して、どの部分に当たるかは敵側に判断してもらう。
+			if (enemy->IsHitAttack(m_collisionObject))
 			{
 				OnHitEnemy(enemy);
 				return;

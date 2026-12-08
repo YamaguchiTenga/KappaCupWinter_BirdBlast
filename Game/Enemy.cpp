@@ -8,14 +8,19 @@
 bool Enemy::Start()
 {
 	InitializeModel();
-	m_characterController.Init(50.0f, 50.0f, m_transform.m_position);
+	// 敵の種類に応じた大きさで、足元の座標を基準に胴体の判定を作る。
+	m_characterController.Init(
+		GetBodyCollisionRadius(),
+		GetBodyCollisionHeight(),
+		m_transform.m_position);
 	m_contactCollision = NewGO<CollisionObject>(0);
 	m_contactCollision->CreateCapsule(m_transform.m_position + m_contactOffset,
 		Quaternion::Identity, m_contactRadius, m_contactHeight);
 	m_contactCollision->SetIsEnableAutoDelete(false);
 	m_player = FindGO<Player>("player");
 
-	m_hp = 3;
+	// この敵の種類に応じた初期HPを、現在のHPに設定する。
+	m_hp = GetInitialHp();
 	return true;
 }
 

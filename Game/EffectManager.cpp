@@ -7,6 +7,7 @@ void EffectManager::Initialize()
     EffectEngine::GetInstance()->ResistEffect(static_cast<int>(Effect::LaserHit),u"Assets/Effect/ToonHit/ToonHit.efkefc");
     EffectEngine::GetInstance()->ResistEffect(static_cast<int>(Effect::BombExplosion),u"Assets/Effect/BombExplosion/BombExplosion.efkefc");
     EffectEngine::GetInstance()->ResistEffect(static_cast<int>(Effect::EnemyDeathSmoke),u"Assets/Effect/EnemyDeath/09_02_Sample/EnemyDeathSmoke.efkefc");
+    EffectEngine::GetInstance()->ResistEffect(static_cast<int>(Effect::WeakpointHit),u"Assets/Effect/WeakpointHit/WeakpointHit.efkefc");
 }
 
 void EffectManager::PlayEffect(Effect effect, const Vector3& position,Vector3 scale)
