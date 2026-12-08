@@ -80,7 +80,8 @@ namespace nsK2EngineLow {
 
 		// ポーズ中も描画の準備は行い、エフェクトの再生だけ止める。
 		if (!isPaused) {
-			m_manager->Update();
+			// 経過秒数を、Effekseerが使う60fps基準のフレーム数へ変換する。
+			m_manager->Update(deltaTime * 60.0f);
 		}
 
 		//レンダラーにカメラ行列を設定。

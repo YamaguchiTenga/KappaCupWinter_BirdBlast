@@ -96,6 +96,12 @@ namespace nsK2EngineLow {
 		/// </summary>
 		/// <param name="effectHandle"></param>
 		void Stop(int effectHandle);
+
+		// 指定した再生中のエフェクトだけ、再生速度を変更する。
+		void SetSpeed(int effectHandle, float speed)
+		{
+			m_manager->SetSpeed(effectHandle, speed);
+		}
 		/// <summary>
 		/// エフェクトをロード。
 		/// </summary>

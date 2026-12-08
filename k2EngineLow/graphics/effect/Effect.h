@@ -28,6 +28,12 @@ namespace nsK2EngineLow {
 		/// この関数を呼び出すとエフェクトの再生が開始されます。
 		/// </remark>
 		void Play();
+
+		// このエフェクトの再生速度を変更する。1が通常、0.3が通常の30％。
+		void SetSpeed(float speed)
+		{
+			EffectEngine::GetInstance()->SetSpeed(m_handle, speed);
+		}
 		/// <summary>
 		/// 停止。
 		/// </summary>              
