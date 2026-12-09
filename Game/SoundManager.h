@@ -21,7 +21,8 @@ public:
         WeaponSelected = 7,
         WeaponDecided = 8,
         Notice = 9,
-        WeakpointHit = 10
+        WeakpointHit = 10,
+        Footstep = 11
     };
 
     void Initialize();

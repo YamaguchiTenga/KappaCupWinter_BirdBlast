@@ -10,7 +10,8 @@ public:
         BombExplosion = 1,
         EnemyDeathSmoke = 2,
         WeakpointHit = 3,
-        SporeMist = 4
+        SporeMist = 4,
+        WalkDust = 5
     };
 
     void Initialize();

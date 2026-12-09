@@ -79,6 +79,10 @@ private:
 	void UpdateInvincibility(float deltaTime);
 	void UpdateAnimation();
 	void UpdateWeaponSelection();
+	// 移動前後の位置を比べ、地上を歩いた距離に応じて足元の煙を出す。
+	void UpdateFootDust(const Vector3& previousPosition);
+	// 地上で移動入力がある間、一定時間ごとに足音を鳴らす。
+	void UpdateFootsteps(float deltaTime);
 private:
 	static constexpr int ShootAnimation = 2;
 	static constexpr int BombHoldAnimation = 3;
@@ -89,6 +93,20 @@ private:
 	bool m_isHoldingBomb = false;
 	bool m_isHoldingPowerBomb = false;
 	int m_currentAnimation = 0;
+
+	// 前回煙を出してから地上を歩いた距離。停止・空中・被弾中は0に戻す。
+	float m_footDustDistance = 0.0f;
+	// 横方向へこの距離を歩くごとに、煙を1回出す。
+	float m_footDustSpacing = 120.0f;
+	// 敵出現時と同じ煙を、足元用に小さくするための拡大率。
+	float m_footDustScale = 4.0f;
+	// 足元の座標から煙を出す位置までのずらし量。
+	Vector3 m_footDustOffset{ 0.0f, 3.0f, 0.0f };
+
+	// 歩き始め、または前回の足音からの経過秒数。停止・空中・被弾中は0に戻す。
+	float m_footstepTimer = 0.0f;
+	// 移動入力がある間に足音を鳴らす時間間隔（秒）。
+	float m_footstepInterval = 0.25f;
 
 	Vector3 m_moveSpeed = Vector3::Zero;
 	Vector3 m_inputMoveSpeed = Vector3::Zero;

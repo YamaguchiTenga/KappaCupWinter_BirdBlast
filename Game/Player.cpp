@@ -2,6 +2,8 @@
 #include "Player.h"
 #include"BulletManager.h"
 #include"Bullet.h"
+#include "EffectManager.h"
+#include "SoundManager.h"
 #include <cmath>
 
 Player::Player()
@@ -50,7 +52,10 @@ void Player::Update()
 
 	UpdateWeaponSelection();
 	UpdateAbility();
+	const Vector3 previousPosition = m_transform.m_position;
 	Move();
+	UpdateFootDust(previousPosition);
+	UpdateFootsteps(deltaTime);
 
 	const float externalSpeed = m_externalMoveSpeed.Length();
 	if (externalSpeed > 0.0f)
@@ -75,6 +80,66 @@ void Player::Update()
 	Attack();
 	UpdateAnimation();
 	Actor::Update();
+}
+
+void Player::UpdateFootDust(const Vector3& previousPosition)
+{
+	// 歩いていないとき、ジャンプ中、被弾中には煙を出さない。
+	Vector3 inputMoveSpeed = m_inputMoveSpeed;
+	inputMoveSpeed.y = 0.0f;
+	if (!m_characterController.IsOnGround() || m_verticalSpeed > 0.0f ||
+		m_TakingDamage || m_hp <= 0 || inputMoveSpeed.Length() <= 0.001f)
+	{
+		m_footDustDistance = 0.0f;
+		return;
+	}
+
+	// 高さの変化を除き、このフレームで実際に進んだ距離を求める。
+	Vector3 movement = m_transform.m_position - previousPosition;
+	movement.y = 0.0f;
+	const float movedDistance = movement.Length();
+	if (movedDistance <= 0.001f)
+	{
+		// 壁に押し付けているだけなら、歩行入力があっても煙を出さない。
+		m_footDustDistance = 0.0f;
+		return;
+	}
+
+	m_footDustDistance += movedDistance;
+	if (m_footDustDistance < m_footDustSpacing)
+	{
+		return;
+	}
+	// 今回の煙に使った距離だけ引き、余った距離を次へ持ち越す。
+	m_footDustDistance -= m_footDustSpacing;
+
+	EffectManager::PlayEffect(EffectManager::Effect::WalkDust,
+		m_transform.m_position + m_footDustOffset,
+		Vector3(m_footDustScale, m_footDustScale, m_footDustScale));
+}
+
+void Player::UpdateFootsteps(float deltaTime)
+{
+	// 歩いていないとき、ジャンプ中、被弾中には足音を鳴らさない。
+	Vector3 inputMoveSpeed = m_inputMoveSpeed;
+	inputMoveSpeed.y = 0.0f;
+	if (!m_characterController.IsOnGround() || m_verticalSpeed > 0.0f ||
+		m_TakingDamage || m_hp <= 0 || inputMoveSpeed.Length() <= 0.001f)
+	{
+		m_footstepTimer = 0.0f;
+		return;
+	}
+
+	// 地上で移動入力が続いた時間を数え、設定した間隔に達するまで待つ。
+	m_footstepTimer += deltaTime;
+	if (m_footstepTimer < m_footstepInterval)
+	{
+		return;
+	}
+
+	SoundManager::PlaySE(SoundManager::Effect::Footstep);
+	// 再生したので経過時間を0に戻し、次の足音まで数え直す。
+	m_footstepTimer = 0.0f;
 }
 
 void Player::TakeDamage(int damage, const Vector3& knockbackDirection)
@@ -237,9 +302,9 @@ void Player::Move()
 	right.Normalize();
 
 	//通常時の移動速度
-	constexpr float normalMoveSpeed = 500.0f;
+	constexpr float normalMoveSpeed = 1000.0f;
 	//SPEED発動中の移動速度
-	constexpr float boostedMoveSpeed = 650.0f;
+	constexpr float boostedMoveSpeed = 1500.0f;
 	//普段は移動速度を通常時のものを入れる
 	float moveSpeed = normalMoveSpeed;
 	//SPEEDが発動中なら
@@ -288,6 +353,8 @@ void Player::Move()
 	//風の武器の使用中
 	if (m_weaponController.IsWindActive())
 	{
+		float powerWindSpeed = 300.0f;
+		float windSpeed = 1500.0f;
 		//正面の基準になる方向を用意する。
 		//回転が0度のときの正面を＋Z方向と決めているので、Z
 		Vector3 forward = Vector3::AxisZ;
@@ -297,13 +364,13 @@ void Player::Move()
 		if (m_abilityController.IsPowerActive())
 		{
 			//移動速度をそれ専用のものに
-			m_inputMoveSpeed = forward * m_powerWindSpeed;
+			m_inputMoveSpeed = forward * powerWindSpeed;
 		}
 		//パワーじゃないなら
 		else
 		{
 			//移動速度を通常時の風に
-			m_inputMoveSpeed = forward * m_windSpeed;
+			m_inputMoveSpeed = forward * windSpeed;
 		}
 	}
 	//合計して最終的な速度を決定する

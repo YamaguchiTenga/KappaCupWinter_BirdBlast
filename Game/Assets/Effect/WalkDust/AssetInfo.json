@@ -1,0 +1,22 @@
+{
+  "name": "WalkDust",
+  "derived_from": "Assets/Effect/EnemyDeath/09_02_Sample/EnemyDeathSmoke.efkefc",
+  "source_sha256": "5cbffc9e14cf4abfac1cf40496465a93346eb4bfb1a6a3e6abf29342cac11207",
+  "changes_by": "AI adjusted timing and particle count; existing texture, colors, movement and shape retained.",
+  "life_frames": {
+    "min": 12,
+    "center": 14,
+    "max": 16
+  },
+  "particle_count": 3,
+  "generation_interval_frames": 1,
+  "generation_offset_frames": 0,
+  "fade_in_frames": 1,
+  "fade_out_frames": 6,
+  "texture_animation_frame_length": 3,
+  "maximum_visible_frames": 18,
+  "maximum_visible_seconds": 0.3,
+  "runtime_scale": 4,
+  "walking_spacing": 120,
+  "original_spawn_effect": "Unchanged"
+}

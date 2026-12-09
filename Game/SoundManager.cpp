@@ -15,6 +15,7 @@ void SoundManager::Initialize()
     g_soundEngine->ResistWaveFileBank(static_cast<int>(Effect::WeaponDecided), "Assets/SE/WeaponDecided.wav");
     g_soundEngine->ResistWaveFileBank(static_cast<int>(Effect::Notice), "Assets/SE/Notice.wav");
     g_soundEngine->ResistWaveFileBank(static_cast<int>(Effect::WeakpointHit), "Assets/SE/WeakpointHit.wav");
+    g_soundEngine->ResistWaveFileBank(static_cast<int>(Effect::Footstep), "Assets/SE/Footstep_Audiostock805950_Low.wav");
     g_soundEngine->ResistWaveFileBank(StageBgmId, "Assets/BGM/BGM.wav");
 }
 
