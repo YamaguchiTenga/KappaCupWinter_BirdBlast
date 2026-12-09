@@ -78,6 +78,10 @@ public:
 private:
 	void UpdateInvincibility(float deltaTime);
 	void UpdateAnimation();
+	// 踏み切り・着地を判断し、描画するモデルだけを伸縮させて更新する。
+	void UpdateJumpVisual(float deltaTime);
+	// 演出の経過時間から、現在の縦方向の拡大率を求める。
+	float CalculateJumpVisualScale() const;
 	void UpdateWeaponSelection();
 	// 移動前後の位置を比べ、地上を歩いた距離に応じて足元の煙を出す。
 	void UpdateFootDust(const Vector3& previousPosition);
@@ -120,6 +124,12 @@ private:
 	float m_jumpPower = 500.0f;
 	//verticalは縦という意味
 	float m_verticalSpeed = 0.0f;
+	// 伸縮演出を開始してからの秒数。-1は演出していない状態。
+	float m_jumpVisualElapsed = -1.0f;
+	// falseは踏み切り、trueは着地の伸縮を選ぶために使う。
+	bool m_isLandingVisual = false;
+	// 前のフレームで空中にいたか。空中から接地へ変わったときだけ着地演出を始める。
+	bool m_wasInAir = false;
 	//重力の強さ
 	float m_gravity = 1500.0f; 
 	//構え中に左右入力を最大まで倒したとき、1秒で回転する角度。

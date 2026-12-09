@@ -79,7 +79,94 @@ void Player::Update()
 	m_weaponController.Update(deltaTime, cooldownRate);
 	Attack();
 	UpdateAnimation();
-	Actor::Update();
+	UpdateJumpVisual(deltaTime);
+}
+
+void Player::UpdateJumpVisual(float deltaTime)
+{
+	// ジャンプ開始直後は接地判定が残る場合があるので、上向きの速度も調べる。
+	const bool isInAir = !m_characterController.IsOnGround() || m_verticalSpeed > 0.0f;
+	if (m_wasInAir && !isInAir)
+	{
+		m_isLandingVisual = true;
+		m_jumpVisualElapsed = 0.0f;
+	}
+	m_wasInAir = isInAir;
+
+	// 被弾中や倒れた後には、ジャンプの伸縮を残さない。
+	if (m_TakingDamage || m_hp <= 0)
+	{
+		m_jumpVisualElapsed = -1.0f;
+	}
+
+	const float verticalScale = CalculateJumpVisualScale();
+	// 縦につぶすと横に広がり、縦に伸ばすと横に細くなる。体積をほぼ一定に保つ。
+	const float horizontalScale = 1.0f / sqrtf(verticalScale);
+	const Vector3 renderScale(
+		m_transform.m_scale.x * horizontalScale,
+		m_transform.m_scale.y * verticalScale,
+		m_transform.m_scale.z * horizontalScale);
+
+	// 元の大きさ・位置と当たり判定は変えず、描画する大きさだけを変える。
+	m_modelRender.SetTRS(m_transform.m_position, m_transform.m_rotation, renderScale);
+	m_modelRender.Update();
+
+	if (m_jumpVisualElapsed >= 0.0f)
+	{
+		m_jumpVisualElapsed += deltaTime;
+		if (m_jumpVisualElapsed >= 0.24f)
+		{
+			m_jumpVisualElapsed = -1.0f;
+		}
+	}
+}
+
+float Player::CalculateJumpVisualScale() const
+{
+	if (m_jumpVisualElapsed < 0.0f)
+	{
+		return 1.0f;
+	}
+
+	// timeは演出開始からの秒数、scaleはその時点の縦方向の拡大率。
+	struct ScaleKey
+	{
+		float time;
+		float scale;
+	};
+	const ScaleKey takeoffKeys[] = {
+		{ 0.0f, 0.88f },  // 踏み切りで少しつぶす。
+		{ 0.055f, 1.14f }, // 跳び上がる勢いを表すために伸ばす。
+		{ 0.15f, 1.0f }   // 空中では元の大きさへ戻す。
+	};
+	const ScaleKey landingKeys[] = {
+		{ 0.0f, 1.0f },
+		{ 0.045f, 0.82f }, // 着地の衝撃で沈む。
+		{ 0.14f, 1.04f },  // 少しだけ反動を付けて戻す。
+		{ 0.24f, 1.0f }
+	};
+
+	// 今回使う演出の値の一覧と、その要素数を選ぶ。
+	const ScaleKey* keys = takeoffKeys;
+	int keyCount = 3;
+	if (m_isLandingVisual)
+	{
+		keys = landingKeys;
+		keyCount = 4;
+	}
+
+	for (int i = 1; i < keyCount; ++i)
+	{
+		if (m_jumpVisualElapsed <= keys[i].time)
+		{
+			// 前後の時刻の間を何割進んだかを求め、その割合で拡大率を変える。
+			float ratio = (m_jumpVisualElapsed - keys[i - 1].time) / (keys[i].time - keys[i - 1].time);
+			// 変化の始めと終わりを緩やかにして、急に折れ曲がる動きを避ける。
+			ratio = ratio * ratio * (3.0f - 2.0f * ratio);
+			return keys[i - 1].scale + (keys[i].scale - keys[i - 1].scale) * ratio;
+		}
+	}
+	return 1.0f;
 }
 
 void Player::UpdateFootDust(const Vector3& previousPosition)
@@ -463,6 +550,10 @@ void Player::Jump()
 	{
 		m_verticalSpeed *= speedJumpMultiplier;
 	}
+
+	// 移動はすぐ始め、見た目の踏み切り演出だけをここから再生する。
+	m_isLandingVisual = false;
+	m_jumpVisualElapsed = 0.0f;
 }
 
 void Player::Attack()
