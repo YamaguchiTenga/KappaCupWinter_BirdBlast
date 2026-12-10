@@ -30,7 +30,9 @@ bool Player::Start()
 	m_animationClips[BombHoldAnimation].SetLoopFlag(true);
 	m_animationClips[AimAnimation].Load("Assets/modelData/Player/Aim_Player.tka");
 	m_animationClips[AimAnimation].SetLoopFlag(true);
-	m_modelRender.Init("Assets/modelData/Player/Player_WithGunMount.tkm", m_animationClips, 5);
+	m_animationClips[BombThrowAnimation].Load("Assets/modelData/Player/BombThrow_Player.tka");
+	m_animationClips[BombThrowAnimation].SetLoopFlag(false);
+	m_modelRender.Init("Assets/modelData/Player/Player_WithGunMount.tkm", m_animationClips, 6);
 	m_heldBombRender.Init("Assets/modelData/Bullets/QuaterniusBomb/Bomb.tkm");
 	m_heldPowerBombRender.Init("Assets/modelData/Bullets/PowerBomb/PowerBomb.tkm");
 	m_modelRender.PlayAnimation(0);
@@ -289,6 +291,16 @@ void Player::UpdateTakingDamage(float deltaTime)
 
 void Player::UpdateAnimation()
 {
+	// ボムを投げた後は、腕の振り下ろしが終わるまで待機・歩行に戻さない。
+	// 被弾・持ち替え・次のボムを構えた場合は、投げ動作を中断できる。
+	const int bombWeaponIndex = 1;
+	if (m_currentAnimation == BombThrowAnimation && !m_TakingDamage &&
+		GetSelectedWeaponIndex() == bombWeaponIndex && !m_isHoldingBomb &&
+		m_modelRender.IsPlayingAnimation())
+	{
+		return;
+	}
+
 	// ボムを構えておらず、現在のアニメーションが射撃で、まだ再生中なら、
 	// returnでこの関数を終え、射撃が途中で待機や歩行に切り替わるのを防ぐ。
 	// ボムを構えたときはここで止めず、下のボム用アニメーションまで処理を進める。
@@ -405,13 +417,25 @@ void Player::Move()
 	right *= stickL.x * moveSpeed;
 	forward *= stickL.y * moveSpeed;
 	//それらを足して入力による移動速度を作る
-	m_inputMoveSpeed = right + forward;
+	// ここでは目標の速度を作り、現在の速度にはまだ代入しない。
+	Vector3 targetMoveSpeed = right + forward;
 
 	//武器による移動制限中
 	if (m_weaponController.IsMoveInputLocked())
 	{
 		//入力による移動をゼロに
+		// 目標だけをゼロにすることで、構えた瞬間も少し進みながら減速する。
+		targetMoveSpeed = Vector3::Zero;
+	}
+	// 射撃中とボムを投げる動作中は踏ん張り、入力による横移動と再加速を止める。
+	if ((m_currentAnimation == ShootAnimation || m_currentAnimation == BombThrowAnimation) &&
+		m_modelRender.IsPlayingAnimation())
+	{
 		m_inputMoveSpeed = Vector3::Zero;
+	}
+	else
+	{
+		UpdateMoveInertia(targetMoveSpeed, g_gameTime->GetFrameDeltaTime());
 	}
 	//地面についているなら
 	if (m_characterController.IsOnGround())
@@ -465,6 +489,36 @@ void Player::Move()
 	m_moveSpeed.y += m_verticalSpeed;
 	//キャラクターコントローラーにその速度を入れる
 	m_transform.m_position = m_characterController.Execute(m_moveSpeed, g_gameTime->GetFrameDeltaTime());
+}
+
+void Player::UpdateMoveInertia(const Vector3& targetMoveSpeed, float deltaTime)
+{
+	// 現在の速度を目標へ合わせるために、各方向へどれだけ変える必要があるか。
+	Vector3 speedDifference = targetMoveSpeed - m_inputMoveSpeed;
+	// 目標の速度まで、あとどれだけ変える必要があるか。
+	const float differenceLength = speedDifference.Length();
+
+	// 今回使う、1秒あたりの速度の変化量。
+	float speedChangeRate = m_moveAcceleration;
+	// 入力なし、または照準中で停止を目標にしている場合は、減速用の値を使う。
+	if (targetMoveSpeed.Length() <= 0.001f)
+	{
+		speedChangeRate = m_moveDeceleration;
+	}
+
+	// このフレームで変更できる速度の上限。
+	const float maxSpeedChange = speedChangeRate * deltaTime;
+	if (differenceLength <= maxSpeedChange)
+	{
+		// 目標を通り越したり、いつまでも少し動き続けたりするのを防ぐ。
+		m_inputMoveSpeed = targetMoveSpeed;
+	}
+	else
+	{
+		// 速度を変える方向だけを取り出し、今回変更できる量を掛ける。
+		speedDifference.Normalize();
+		m_inputMoveSpeed += speedDifference * maxSpeedChange;
+	}
 }
 
 void Player::Rotation()
@@ -585,7 +639,8 @@ void Player::Attack()
 
 	constexpr int BombWeaponIndex = 1;
 	const bool isBombSelected = GetSelectedWeaponIndex() == BombWeaponIndex;
-	m_isHoldingBomb = isBombSelected && context.isHeld;
+	// 待ち時間中は、入力があってもボムを持つ見た目にしない。
+	m_isHoldingBomb = isBombSelected && context.isHeld && m_weaponController.CanStartAttack();
 	m_isHoldingPowerBomb = m_isHoldingBomb && context.isPower;
 	if (isBombSelected)
 	{
@@ -606,10 +661,21 @@ void Player::Attack()
 	context.aimInput.y = g_pad[0]->GetLStickYF();
 
 	//撃つかどうかの判断と発射は、武器側へ任せる
-	if (m_weaponController.HandleAttack(context) == WeaponAttackResult::Laser)
+	const WeaponAttackResult attackResult = m_weaponController.HandleAttack(context);
+	if (attackResult == WeaponAttackResult::Laser)
 	{
+		// 発射が成功した瞬間に、慣性で残っている入力由来の速度も止める。
+		m_inputMoveSpeed = Vector3::Zero;
 		m_modelRender.PlayAnimation(ShootAnimation, 0.0f);
 		m_currentAnimation = ShootAnimation;
+	}
+	else if (attackResult == WeaponAttackResult::Bomb)
+	{
+		// ボムの生成に成功した瞬間に、前へ投げる動作を再生する。
+		// 投げた瞬間に、慣性で残っている入力由来の速度も止める。
+		m_inputMoveSpeed = Vector3::Zero;
+		m_modelRender.PlayAnimation(BombThrowAnimation, 0.0f);
+		m_currentAnimation = BombThrowAnimation;
 	}
 
 	//これでPlayer → Controller → LaserWeapon → BulletManagerの流れ

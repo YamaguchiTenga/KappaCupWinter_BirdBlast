@@ -1,0 +1,10 @@
+{
+  "ai_created": true,
+  "file": "Shoot_Player.tka",
+  "base_pose": "Aim_Player.tka",
+  "description": "AI-authored firing recoil: larger muzzle rise and upper-body backward lean, with a fast recovery. Root and leg transforms are unchanged.",
+  "duration_seconds": 0.26666666666666666,
+  "keyframes_per_bone": 9,
+  "bone_count": 48,
+  "sha256": "19ac73e439e255a0ca97e731b23063715387e3d41252526a810625437679dc92"
+}

@@ -37,6 +37,12 @@ public:
 	virtual ~Weapon();
 	virtual void Update(float deltaTime, float cooldownRate = 1.0f);
 
+	// 発射待ち時間が終わり、照準や構えを始められるかを外側へ知らせる。
+	bool CanStartAttack() const
+	{
+		return CanFire();
+	}
+
 	//Windだけでoverrideさせるので、他の武器は親のこの処理が呼ばれる
 	virtual bool IsWindActive() const
 	{

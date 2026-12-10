@@ -78,6 +78,8 @@ public:
 private:
 	void UpdateInvincibility(float deltaTime);
 	void UpdateAnimation();
+	// 現在の移動速度を、目標の移動速度へ少しずつ近づける。
+	void UpdateMoveInertia(const Vector3& targetMoveSpeed, float deltaTime);
 	// 踏み切り・着地を判断し、描画するモデルだけを伸縮させて更新する。
 	void UpdateJumpVisual(float deltaTime);
 	// 演出の経過時間から、現在の縦方向の拡大率を求める。
@@ -91,7 +93,8 @@ private:
 	static constexpr int ShootAnimation = 2;
 	static constexpr int BombHoldAnimation = 3;
 	static constexpr int AimAnimation = 4;
-	AnimationClip m_animationClips[5];
+	static constexpr int BombThrowAnimation = 5;
+	AnimationClip m_animationClips[6];
 	ModelRender m_heldBombRender;
 	ModelRender m_heldPowerBombRender;
 	bool m_isHoldingBomb = false;
@@ -113,7 +116,12 @@ private:
 	float m_footstepInterval = 0.25f;
 
 	Vector3 m_moveSpeed = Vector3::Zero;
+	// 入力に由来する現在の移動速度。前のフレームの値から加速・減速する。
 	Vector3 m_inputMoveSpeed = Vector3::Zero;
+	// 1秒あたり、移動速度をどれだけ増やす・切り替えるか。
+	float m_moveAcceleration = 10000.0f;
+	// 入力を離したときや照準中に、1秒あたり速度をどれだけ減らすか。
+	float m_moveDeceleration = 5000.0f;
 	Vector3 m_externalMoveSpeed = Vector3::Zero;
 	//ノックバックの速度
 	float KnockbackSpeed = 800.0f;

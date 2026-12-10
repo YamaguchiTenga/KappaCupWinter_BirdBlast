@@ -52,10 +52,26 @@ WeaponAttackResult WeaponController::HandleAttack(const WeaponAttackContext& con
 
 	if (weapon)
 	{
+		// 待ち時間中は構え・照準・構え音の処理へ進めず、前の構えも解除する。
+		if (!weapon->CanStartAttack())
+		{
+			weapon->AttackCansel();
+			return WeaponAttackResult::None;
+		}
 		return weapon->HandleAttack(context);
 	}
 
 	return WeaponAttackResult::None;
+}
+
+bool WeaponController::CanStartAttack() const
+{
+	const auto& weapon = m_weapons[m_selectedWeaponIndex];
+	if (weapon)
+	{
+		return weapon->CanStartAttack();
+	}
+	return false;
 }
 
 //風が使われてるかどうか。親クラスの関数がfalseを返すようになっているので、overrideしている風以外はfalseになる

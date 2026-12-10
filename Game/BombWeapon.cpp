@@ -11,6 +11,7 @@
 void BombWeapon::SetBulletManager(BulletManager* bulletManager)
 {
     m_bulletManager = bulletManager;
+    SetFireInterval(0.5f);
 
     InitializeAimGuide();
 

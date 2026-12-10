@@ -1,0 +1,18 @@
+{
+  "ai_created": true,
+  "file": "BombThrow_Player.tka",
+  "description": "Overhead hold to forward/downward arm swing, upper-body forward lean and recovery. Gun stays stowed; root and feet remain fixed.",
+  "base_poses": [
+    "BombHold_Stowed_Player.tka",
+    "Idle_Stowed_Player.tka"
+  ],
+  "duration_seconds": 0.22,
+  "bones": 48,
+  "keyframes_per_bone": 12,
+  "sha256": "14ba4647d92a67d41bf61aa31f1cac472a393f21b0402566a01307e135b15673",
+  "timing_adjustment": {
+    "unchanged_first_seconds": 0.1,
+    "previous_duration_seconds": 0.36666667461395264,
+    "description": "Only recovery timestamps compressed. Pose transforms and initial forward swing unchanged."
+  }
+}

@@ -25,6 +25,8 @@ public:
 	bool IsMovementAndRotationLocked() const;
 	bool IsMoveInputLocked() const;
 	bool IsWindActive() const;
+	// 装備中の武器を構え始められるか。プレイヤーのボム表示にも使う。
+	bool CanStartAttack() const;
 
 	int GetSelectedWeaponIndex() const
 	{
