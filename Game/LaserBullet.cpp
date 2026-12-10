@@ -5,11 +5,31 @@
 #include "Enemy.h"
 void LaserBullet::Configure()
 {
+	// 親の更新で使うモデルは維持し、Renderでは下の見た目専用クラスだけを描く。
 	m_modelRender.Init("Assets/modelData/Bullets/PlayerSphere.tkm");
+	m_visual.Initialize();
 
 	m_collisionSize = { 100.0f, 100.0f, 100.0f };
 
 	m_limitTime = 2.0f;
+}
+
+void LaserBullet::Fire(const Vector3& position, const Vector3& moveSpeed, BulletTeam team)
+{
+	Bullet::Fire(position, moveSpeed, team);
+	m_visual.Fire(position, moveSpeed);
+}
+
+void LaserBullet::Update()
+{
+	Bullet::Update();
+	// 命中して弾が消えた後も、発射した輪の時間は進める。
+	m_visual.Update(g_gameTime->GetFrameDeltaTime(), m_transform.m_position, isActive());
+}
+
+void LaserBullet::Render(RenderContext& rc)
+{
+	m_visual.Draw(rc, isActive());
 }
 
 void LaserBullet::Move(float deltaTime)

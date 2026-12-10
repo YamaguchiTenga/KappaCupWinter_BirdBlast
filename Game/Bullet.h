@@ -39,7 +39,7 @@ public:
 
 	void Render(RenderContext& rc);
 
-	void Fire(const Vector3& position, const Vector3& moveSpeed,BulletTeam team);
+	virtual void Fire(const Vector3& position, const Vector3& moveSpeed,BulletTeam team);
 
 	void Deactivate();//停止させるという意味
 

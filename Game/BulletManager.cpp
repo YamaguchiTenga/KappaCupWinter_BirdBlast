@@ -93,7 +93,7 @@ bool BulletManager::RequestFire(const Vector3& position, const Vector3& moveSpee
 	{
 		for (int i = 0; i < BulletCount; i++)
 		{
-			if (!m_laserBullets[i]->isActive())//継承してるからisActiveもFireも使える
+			if (m_laserBullets[i]->IsStart() && !m_laserBullets[i]->isActive())//継承してるからisActiveもFireも使える
 			{
 				m_laserBullets[i]->Fire(position, moveSpeed, team);
 				return true;

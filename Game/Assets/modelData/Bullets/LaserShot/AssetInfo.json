@@ -1,0 +1,20 @@
+{
+  "ai_created": true,
+  "description": "Original procedural 3D meshes for a white/yellow laser projectile with cyan outline and a stationary expanding muzzle ring. Dedicated HLSL supplies all colours.",
+  "forward_axis": "+Z",
+  "muzzle_lifetime_seconds": 0.16,
+  "models": [
+    {
+      "file": "LightBullet.tkm",
+      "vertices": 1980,
+      "triangles": 3584,
+      "sha256": "61fb50487be3b521d59934e2782ac91d07cb31bc16e9b3a7d64386ef0f3db149"
+    },
+    {
+      "file": "MuzzleRing.tkm",
+      "vertices": 1665,
+      "triangles": 2944,
+      "sha256": "2ba25405792a2348f42f9412c688172ec093eb8cf239d207f571cc23ff613f05"
+    }
+  ]
+}
