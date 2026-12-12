@@ -72,7 +72,7 @@ void GameUI::SetWeaponWheelVisible(bool isVisible, float stickX, float stickY)
     if (isVisible)//表示をtrueにするなら
     {
         m_weaponWheelUI->UpdateSelection(stickX, stickY);//スティックの倒した量を渡す
-        // LT中はGame以外の通常更新が止まるため、開く演出だけここから進める。
+        // 武器選択中はGame以外の通常更新が止まるため、開く演出だけここから進める。
         m_weaponWheelUI->Update();
     }
 }

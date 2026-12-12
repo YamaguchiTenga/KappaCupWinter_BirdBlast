@@ -1,4 +1,5 @@
 #include "stdafx.h"
+#include <cmath>
 #include "Game.h"
 #include"Player.h"
 #include"GameCamera.h"
@@ -78,7 +79,7 @@ void Game::Update()
 
 	UpdateWeaponWheel();
 	// ホイール操作中は、ゴールやゲームオーバーへの遷移判定を保留する。
-	if (m_wasLtHeld)
+	if (m_wasSelectingWeapon)
 	{
 		return;
 	}
@@ -100,8 +101,26 @@ void Game::Update()
 
 void Game::UpdateWeaponWheel()
 {
-	const bool isLtHeld = g_pad[0]->IsPress(enButtonLB2);
-	if (isLtHeld)
+	const float stickX = g_pad[0]->GetRStickXF();
+	const float stickY = g_pad[0]->GetRStickYF();
+	// 右スティックを中心からどれだけ倒したか。斜めも含めた長さで判断する。
+	const float stickLength = std::sqrt(stickX * stickX + stickY * stickY);
+	// 開く量と戻した量を分け、境目で選択画面が開閉を繰り返すのを防ぐ。
+	const float startThreshold = 0.6f;
+	const float releaseThreshold = 0.3f;
+	bool isSelecting = false;
+	if (m_wasSelectingWeapon)
+	{
+		// 選択中は、十分に中央へ戻すまで開いたままにする。
+		isSelecting = stickLength > releaseThreshold;
+	}
+	else
+	{
+		// 閉じているときは、しっかり倒したら開く。
+		isSelecting = stickLength >= startThreshold;
+	}
+
+	if (isSelecting)
 	{
 		// ホイールを操作できるよう、Gameだけ更新を続ける。
 		GameObjectManager::GetInstance()->SetPaused(this);
@@ -113,11 +132,12 @@ void Game::UpdateWeaponWheel()
 	}
 
 	m_gameUI->SetWeaponWheelVisible(
-		isLtHeld,
-		g_pad[0]->GetRStickXF(),
-		g_pad[0]->GetRStickYF());
+		isSelecting,
+		stickX,
+		stickY);
 
-	if (m_wasLtHeld && !isLtHeld)
+	// 中央へ戻した瞬間だけ、選択した武器を確定する。
+	if (m_wasSelectingWeapon && !isSelecting)
 	{
 		if (m_gameUI->GetHighlightedWeaponIndex() != m_player->GetSelectedWeaponIndex())//ホイールで選んでいる武器と今装備している武器が異なった場合
 		{
@@ -126,7 +146,7 @@ void Game::UpdateWeaponWheel()
 		}
 	}
 
-	m_wasLtHeld = isLtHeld;
+	m_wasSelectingWeapon = isSelecting;
 }
 void Game::Render(RenderContext& rc)
 {

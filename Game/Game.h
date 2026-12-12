@@ -39,6 +39,7 @@ private:
 
 	ModelRender m_modelRender;
 
-	bool m_wasLtHeld = false;
+	// 前回、武器選択を開いていたか。閉じた瞬間の確定と、開閉の入力判定に使う。
+	bool m_wasSelectingWeapon = false;
 };
 
