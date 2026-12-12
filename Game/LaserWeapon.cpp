@@ -4,6 +4,9 @@
 #include "SoundManager.h"
 #include"AimGuide.h"
 #include <cmath>
+#include "EnemyManager.h"
+#include "Enemy.h"
+#include "Bullet.h"
 
 LaserWeapon::LaserWeapon()
 {
@@ -51,6 +54,10 @@ WeaponAttackResult LaserWeapon::HandleAttack(const WeaponAttackContext& context)
 		}
 	}
 
+	// 離したフレームで時間を0に戻す前に、照準に入っていたかを覚える。
+	// 照準を出した射撃は、敵へ自動補正せず、表示していた方向へ撃つ。
+	const bool isAiming = !context.isPower && m_aimHoldTime >= m_aimStartDelay;
+
 	// 照準と発射に同じ方向を使う。POWERレーザーは従来の方向を使う。
 	Vector3 shotDirection = context.direction;
 	if (!context.isPower)
@@ -74,7 +81,7 @@ WeaponAttackResult LaserWeapon::HandleAttack(const WeaponAttackContext& context)
 	bool isAimVisible = context.isHeld;
 	if (!context.isPower)
 	{
-		isAimVisible = context.isHeld && m_aimHoldTime >= m_aimStartDelay;
+		isAimVisible = context.isHeld && isAiming;
 	}
 	m_aimGuide->SetVisible(isAimVisible);
 
@@ -112,6 +119,12 @@ WeaponAttackResult LaserWeapon::HandleAttack(const WeaponAttackContext& context)
 		shotSpeed *= speedBulletVelocity;
 	}
 
+	// 短押しの正面射撃だけ、近い方向にいる敵へ補正する。
+	if (!isAiming)
+	{
+		shotDirection = ApplyAimAssist(context.position, shotDirection);
+	}
+
 	Vector3 bulletSpeed = shotDirection * shotSpeed;//発射方向に速さを掛けて、弾の移動速度を求める。
 
 	if (m_bulletManager->RequestFire(context.position, bulletSpeed, BulletTeam::Player,BulletType::Laser))
@@ -122,6 +135,66 @@ WeaponAttackResult LaserWeapon::HandleAttack(const WeaponAttackContext& context)
 	}
 
 	return WeaponAttackResult::None;
+}
+
+Vector3 LaserWeapon::ApplyAimAssist(const Vector3& firePosition, const Vector3& shotDirection) const
+{
+	if (m_enemyManager == nullptr)
+	{
+		return shotDirection;
+	}
+
+	// 補正する範囲の角度を、内積と比べられる値（cos）にする。
+	// 長さ1のベクトルどうしの内積は、2つの向きのなす角のcosになる。
+	// 向きが同じなら1、角度が開くほど小さくなる。例：50度ならcosは約0.643。
+	// 内積がこの値以上なら、敵は発射方向から50度以内（円すいの中）にいる。
+	const float assistAngleRadians = m_aimAssistAngle * (3.14159265f / 180.0f);
+	const float minimumDot = std::cos(assistAngleRadians);
+
+	// これまでに見つけた中で、発射方向とのずれが一番小さい敵への内積と方向。
+	// 最初は円すいの端の値にしておき、それより内側の敵だけを候補にする。
+	float bestDot = minimumDot;
+	Vector3 bestDirection = shotDirection;
+
+	for (Enemy* enemy : m_enemyManager->GetEnemies())
+	{
+		if (enemy == nullptr || !enemy->IsAimTarget())
+		{
+			continue;
+		}
+
+		// 発射位置から敵の胴体の中心へのベクトルと、その長さ（距離）。
+		const Vector3 aimPosition = enemy->GetAimPosition();
+		Vector3 toEnemy = aimPosition - firePosition;
+		const float distance = toEnemy.Length();
+		// 近すぎる（向きが決まらない）敵と、遠すぎる敵は対象にしない。
+		if (distance < 1.0f || distance > m_aimAssistRange)
+		{
+			continue;
+		}
+
+		// 敵への方向を長さ1にして、発射方向との内積でずれの大きさを調べる。
+		toEnemy.Normalize();
+		const float dot = shotDirection.Dot(toEnemy);
+		// 今の候補よりずれが大きい（内積が小さい）なら対象にしない。
+		if (dot <= bestDot)
+		{
+			continue;
+		}
+
+		// 発射位置と敵の間に地形（壁・崖など）があれば、壁越しなので対象にしない。
+		// 角度で候補を絞ってから調べるのは、線の判定が内積より重い処理だから。
+		Vector3 hitPosition;
+		if (Bullet::CheckStageHit(firePosition, aimPosition, hitPosition))
+		{
+			continue;
+		}
+
+		bestDot = dot;
+		bestDirection = toEnemy;
+	}
+
+	return bestDirection;
 }
 
 bool LaserWeapon::IsMovementAndRotationLocked() const

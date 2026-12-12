@@ -20,6 +20,8 @@ void WeaponController::Initialize(BulletManager* bulletManager)
 	//PlayerのStartからInitializeへ渡されたBulletManagerのポインターを、
 	//武器へ渡し、発射の依頼先として覚えさせる。
 	laserWeapon->SetBulletManager(bulletManager);
+	// 短押し射撃で補正先の敵を探せるよう、敵一覧を渡す。
+	laserWeapon->SetEnemyManager(enemyManager);
 
 	//配列の0番へ所有権を移す。管理と削除の責任ごと渡す
 	m_weapons[0] = std::move(laserWeapon);

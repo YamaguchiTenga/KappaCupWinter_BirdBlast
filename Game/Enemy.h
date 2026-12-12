@@ -65,6 +65,22 @@ public:
 		return m_isActive;
 	}
 
+	// 照準の補正（エイムアシスト）で狙う位置。
+	// 足元の位置に、胴体のカプセルの中心までの高さ（半径＋中央部分の高さの半分）を足す。
+	// 例：半径50・中央部分50の敵なら、足元から75上。
+	Vector3 GetAimPosition() const
+	{
+		Vector3 aimPosition = m_transform.m_position;
+		aimPosition.y += GetBodyCollisionRadius() + GetBodyCollisionHeight() * 0.5f;
+		return aimPosition;
+	}
+
+	// 照準の補正の対象にできるか。出現済み・有効・倒れる途中ではない敵だけを対象にする。
+	bool IsAimTarget() const
+	{
+		return IsStart() && m_isActive && !IsDying();
+	}
+
 	//攻撃の当たり判定が、この敵に重なっているかを調べる。
 	//通常の敵はオーバーライドしない。キャラクターコントローラーを使う。
 	virtual bool IsHitAttack(CollisionObject* attackCollision)
