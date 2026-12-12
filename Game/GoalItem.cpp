@@ -7,7 +7,8 @@ bool GoalItem::Start()
 {
     m_player = FindGO<Player>("player");
     m_stage = FindGO<Stage>("stage");
-    m_transform.m_position.Set(0.0f, 50.0f, 21500.0f);
+    if (m_stage == nullptr) return false;
+    m_transform.m_position = m_stage->GetGoalPosition() + Vector3(0.0f, 50.0f, 0.0f);
     m_transform.m_scale.Set(2.0f, 2.0f, 2.0f);
     m_modelRender.Init("Assets/modelData/Bullets/PlayerSphere.tkm");
     Actor::Update();

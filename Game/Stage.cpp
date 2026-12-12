@@ -39,64 +39,124 @@ bool Stage::Start()
     collisionModel.Update();
     m_physicsStaticObject.CreateFromModel(collisionModel.GetModel(), collisionModel.GetModel().GetWorldMatrix());
 
-    // 1：最初の広場。地上の敵で武器の使い分けを試す。
-    m_battleAreas[0].Initialize(1100.0f, 1450.0f, 2900.0f,
-        {
-            { Vector3(-350.0f, 0.0f, 1900.0f), EnemyType::Plant },
-            { Vector3(350.0f, 0.0f, 2050.0f), EnemyType::Mushroom },
-            { Vector3(-650.0f, 0.0f, 2250.0f), EnemyType::Mushroom },
-            { Vector3(650.0f, 0.0f, 2350.0f), EnemyType::Mushroom },
-            { Vector3(0.0f, 0.0f, 2500.0f), EnemyType::Mushroom }
-        });
-
-    // 2：岩を遮蔽物にしながら、低い足場の弓兵へ近づく。
-    m_battleAreas[1].Initialize(4500.0f, 4800.0f, 6500.0f,
-        {
-            { Vector3(-850.0f, 80.0f, 5620.0f), EnemyType::GoblinArcher },
-            { Vector3(850.0f, 80.0f, 5620.0f), EnemyType::GoblinArcher },
-            { Vector3(-350.0f, 0.0f, 5350.0f), EnemyType::Mushroom },
-            { Vector3(350.0f, 0.0f, 5450.0f), EnemyType::Mushroom },
-            { Vector3(-700.0f, 0.0f, 6000.0f), EnemyType::Mushroom },
-            { Vector3(700.0f, 0.0f, 6100.0f), EnemyType::Mushroom }
-        }, &m_battleAreas[0]);
-
-    // 3：空中の敵と地上の敵。ここを抜けると段差と橋がある。
-    m_battleAreas[2].Initialize(8000.0f, 8300.0f, 10000.0f,
-        {
-            { Vector3(-450.0f, 200.0f, 9000.0f), EnemyType::Bat },
-            { Vector3(450.0f, 200.0f, 9300.0f), EnemyType::Bat },
-            { Vector3(-700.0f, 0.0f, 8700.0f), EnemyType::Mushroom },
-            { Vector3(700.0f, 0.0f, 8850.0f), EnemyType::Mushroom },
-            { Vector3(-300.0f, 0.0f, 9500.0f), EnemyType::Mushroom },
-            { Vector3(300.0f, 0.0f, 9600.0f), EnemyType::Mushroom }
-        }, &m_battleAreas[1]);
-
-    // 4：橋の先の混合戦。正面だけでなく左右の足場にも注意する。
-    m_battleAreas[3].Initialize(12380.0f, 12680.0f, 14000.0f,
-        {
-            { Vector3(-850.0f, 80.0f, 13120.0f), EnemyType::GoblinArcher },
-            { Vector3(850.0f, 80.0f, 13120.0f), EnemyType::GoblinArcher },
-            { Vector3(0.0f, 200.0f, 13500.0f), EnemyType::Bat },
-            { Vector3(-450.0f, 0.0f, 12900.0f), EnemyType::Mushroom },
-            { Vector3(450.0f, 0.0f, 13000.0f), EnemyType::Mushroom },
-            { Vector3(-650.0f, 0.0f, 13600.0f), EnemyType::Mushroom },
-            { Vector3(650.0f, 0.0f, 13700.0f), EnemyType::Mushroom }
-        }, &m_battleAreas[2]);
-
-    // 5：最後の広場。全種類の敵を倒すと、ゴールへ進める。
-    m_battleAreas[4].Initialize(15900.0f, 16200.0f, 18000.0f,
-        {
-            { Vector3(-850.0f, 80.0f, 17120.0f), EnemyType::GoblinArcher },
-            { Vector3(850.0f, 80.0f, 17120.0f), EnemyType::GoblinArcher },
-            { Vector3(-350.0f, 200.0f, 17400.0f), EnemyType::Bat },
-            { Vector3(350.0f, 200.0f, 17600.0f), EnemyType::Bat },
-            { Vector3(-600.0f, 0.0f, 16600.0f), EnemyType::Mushroom },
-            { Vector3(600.0f, 0.0f, 16700.0f), EnemyType::Mushroom },
-            { Vector3(-300.0f, 0.0f, 17200.0f), EnemyType::Mushroom },
-            { Vector3(300.0f, 0.0f, 17300.0f), EnemyType::Mushroom },
-            { Vector3(0.0f, 0.0f, 17700.0f), EnemyType::Mushroom }
-        }, &m_battleAreas[3]);
+    InitializeBattles();
     return true;
+}
+
+void Stage::InitializeBattles()
+{
+    // 配置元はValleyStage/Source/PrototypeStage/Layout.json。
+    // 本制作の敵とスポナーを使い、検証用のHP1やスコア処理は持ち込まない。
+    // 1：主ルートの戦闘。
+    // 最初の帰り道が合流する幅全体をふさぎ、寄り道側からの抜け道も防ぐ。
+    m_battleAreas[0].Initialize(Vector3(0.000f, 0.000f, 1500.000f), Vector3(1600.000f, 600.000f, 1700.000f),
+        Vector3(1450.000f, 212.727f, 4200.000f), 6200.000f, 0.000f,
+        {
+            { Vector3(-300.000f, 3.000f, 1000.000f), EnemyType::Plant },
+            { Vector3(0.000f, 3.000f, 1200.000f), EnemyType::Mushroom },
+            { Vector3(260.000f, 3.000f, 1350.000f), EnemyType::Mushroom },
+            { Vector3(-200.000f, 3.000f, 1750.000f), EnemyType::Mushroom },
+            { Vector3(150.000f, 3.000f, 1950.000f), EnemyType::Mushroom },
+            { Vector3(450.000f, 3.000f, 2050.000f), EnemyType::Mushroom },
+            { Vector3(650.000f, 423.000f, 1700.000f), EnemyType::Bat },
+        }, nullptr, true);
+
+    // 2：主ルートの戦闘。
+    m_battleAreas[1].Initialize(Vector3(4200.000f, 360.000f, 6600.000f), Vector3(1700.000f, 600.000f, 1550.000f),
+        Vector3(4200.000f, 478.125f, 8700.000f), 2100.000f, 0.000f,
+        {
+            { Vector3(3445.000f, 483.000f, 6075.000f), EnemyType::GoblinArcher },
+            { Vector3(3545.000f, 483.000f, 6075.000f), EnemyType::GoblinArcher },
+            { Vector3(3645.000f, 483.000f, 6075.000f), EnemyType::GoblinArcher },
+            { Vector3(4950.000f, 543.000f, 6900.000f), EnemyType::GoblinArcher },
+            { Vector3(3450.000f, 543.000f, 7400.000f), EnemyType::GoblinArcher },
+            { Vector3(4100.000f, 363.000f, 6250.000f), EnemyType::Mushroom },
+            { Vector3(4450.000f, 363.000f, 6500.000f), EnemyType::Mushroom },
+            { Vector3(4050.000f, 363.000f, 7000.000f), EnemyType::Mushroom },
+            { Vector3(4400.000f, 783.000f, 7300.000f), EnemyType::Bat },
+        }, &m_battleAreas[0], true);
+
+    // 3：主ルートの戦闘。
+    m_battleAreas[2].Initialize(Vector3(4200.000f, 900.000f, 12600.000f), Vector3(1800.000f, 600.000f, 1550.000f),
+        Vector3(1000.000f, 900.000f, 13800.000f), 2100.000f, 90.000f,
+        {
+            { Vector3(3300.000f, 903.000f, 12300.000f), EnemyType::GoblinArcher },
+            { Vector3(5100.000f, 903.000f, 12900.000f), EnemyType::GoblinArcher },
+            { Vector3(4100.000f, 903.000f, 12400.000f), EnemyType::Mushroom },
+            { Vector3(4400.000f, 903.000f, 12700.000f), EnemyType::Mushroom },
+            { Vector3(4200.000f, 1343.000f, 12500.000f), EnemyType::Bat },
+        }, &m_battleAreas[1], true);
+
+    // 4：主ルートの戦闘。
+    m_battleAreas[3].Initialize(Vector3(-1800.000f, 1500.000f, 18500.000f), Vector3(1900.000f, 600.000f, 1600.000f),
+        Vector3(-400.000f, 1500.000f, 19150.000f), 4800.000f, 90.000f,
+        {
+            { Vector3(-2160.000f, 1503.000f, 18200.000f), EnemyType::Mushroom },
+            { Vector3(-2160.000f, 1503.000f, 18500.000f), EnemyType::Mushroom },
+            { Vector3(-2160.000f, 1503.000f, 18800.000f), EnemyType::Mushroom },
+            { Vector3(-1920.000f, 1503.000f, 18200.000f), EnemyType::Mushroom },
+            { Vector3(-1920.000f, 1503.000f, 18500.000f), EnemyType::Mushroom },
+            { Vector3(-1920.000f, 1503.000f, 18800.000f), EnemyType::Mushroom },
+            { Vector3(-1680.000f, 1503.000f, 18200.000f), EnemyType::Mushroom },
+            { Vector3(-1680.000f, 1503.000f, 18500.000f), EnemyType::Mushroom },
+            { Vector3(-1680.000f, 1503.000f, 18800.000f), EnemyType::Mushroom },
+            { Vector3(-1440.000f, 1503.000f, 18200.000f), EnemyType::Mushroom },
+            { Vector3(-1440.000f, 1503.000f, 18500.000f), EnemyType::Mushroom },
+            { Vector3(-1440.000f, 1503.000f, 18800.000f), EnemyType::Mushroom },
+        }, &m_battleAreas[2], true);
+
+    // 5：主ルートの戦闘。
+    m_battleAreas[4].Initialize(Vector3(4500.000f, 1500.000f, 21600.000f), Vector3(1800.000f, 600.000f, 1650.000f),
+        Vector3(4500.000f, 1258.621f, 24500.000f), 2100.000f, 0.000f,
+        {
+            { Vector3(3600.000f, 1503.000f, 21800.000f), EnemyType::GoblinArcher },
+            { Vector3(5300.000f, 1503.000f, 22200.000f), EnemyType::GoblinArcher },
+            { Vector3(4400.000f, 1503.000f, 21500.000f), EnemyType::Mushroom },
+            { Vector3(4800.000f, 1503.000f, 21900.000f), EnemyType::Mushroom },
+            { Vector3(3800.000f, 1923.000f, 21250.000f), EnemyType::Bat },
+            { Vector3(5000.000f, 1953.000f, 22300.000f), EnemyType::Bat },
+        }, &m_battleAreas[3], true);
+
+    // 6：主ルートの戦闘。
+    m_battleAreas[5].Initialize(Vector3(4500.000f, 1000.000f, 27500.000f), Vector3(1900.000f, 600.000f, 1650.000f),
+        Vector3(4500.000f, 1000.000f, 28800.000f), 3040.000f, 0.000f,
+        {
+            { Vector3(3500.000f, 1003.000f, 27400.000f), EnemyType::GoblinArcher },
+            { Vector3(5345.000f, 1123.000f, 27475.000f), EnemyType::GoblinArcher },
+            { Vector3(5445.000f, 1123.000f, 27475.000f), EnemyType::GoblinArcher },
+            { Vector3(5545.000f, 1123.000f, 27475.000f), EnemyType::GoblinArcher },
+            { Vector3(3900.000f, 1003.000f, 27300.000f), EnemyType::Mushroom },
+            { Vector3(3900.000f, 1003.000f, 27700.000f), EnemyType::Mushroom },
+            { Vector3(4200.000f, 1003.000f, 27300.000f), EnemyType::Mushroom },
+            { Vector3(4200.000f, 1003.000f, 27700.000f), EnemyType::Mushroom },
+            { Vector3(4500.000f, 1003.000f, 27300.000f), EnemyType::Mushroom },
+            { Vector3(4500.000f, 1003.000f, 27700.000f), EnemyType::Mushroom },
+            { Vector3(4500.000f, 1423.000f, 28100.000f), EnemyType::Bat },
+        }, &m_battleAreas[4], true);
+
+    // 7：寄り道の戦闘。ゴール条件には含めない。
+    m_battleAreas[6].Initialize(Vector3(3100.000f, 300.000f, 2300.000f), Vector3(700.000f, 600.000f, 800.000f),
+        Vector3(0.000f, 0.000f, 0.000f), 0.000f, 0.000f,
+        {
+            { Vector3(2950.000f, 303.000f, 2300.000f), EnemyType::Mushroom },
+            { Vector3(3350.000f, 303.000f, 2500.000f), EnemyType::Mushroom },
+        }, nullptr, false);
+
+    // 8：寄り道の戦闘。ゴール条件には含めない。
+    m_battleAreas[7].Initialize(Vector3(7100.000f, 360.000f, 6300.000f), Vector3(700.000f, 600.000f, 950.000f),
+        Vector3(0.000f, 0.000f, 0.000f), 0.000f, 0.000f,
+        {
+            { Vector3(6900.000f, 363.000f, 6100.000f), EnemyType::Mushroom },
+            { Vector3(7300.000f, 363.000f, 6500.000f), EnemyType::Mushroom },
+        }, nullptr, false);
+
+    // 9：寄り道の戦闘。ゴール条件には含めない。
+    m_battleAreas[8].Initialize(Vector3(8050.000f, 1640.000f, 21800.000f), Vector3(650.000f, 600.000f, 750.000f),
+        Vector3(0.000f, 0.000f, 0.000f), 0.000f, 0.000f,
+        {
+            { Vector3(8300.000f, 1643.000f, 22000.000f), EnemyType::GoblinArcher },
+        }, nullptr, false);
+
 }
 
 void Stage::SetBattleDependencies(const Player* player, EnemyManager* enemyManager)
@@ -109,6 +169,10 @@ void Stage::Update()
 {
     if (m_player != nullptr && m_enemyManager != nullptr)
     {
+        // 谷底へ落ちた敵が残り、戦闘の壁が永久に開かなくなることを防ぐ。
+        for (Enemy* enemy : m_enemyManager->GetEnemies())
+            if (enemy != nullptr && enemy->IsStart() && enemy->IsActive() && enemy->GetPosition().y < -800.0f)
+                enemy->Deactivate();
         sky->SetPosition(m_player->GetPosition());
         const Vector3& playerPosition = m_player->GetPosition();
         const float deltaTime = g_gameTime->GetFrameDeltaTime();
@@ -131,5 +195,8 @@ void Stage::Render(RenderContext& rc)
 
 bool Stage::AreBattlesCleared() const
 {
-    return m_battleAreas.back().IsCleared();
+    // 寄り道の敵は任意。主ルート6区間の全滅を確認する。
+    for (int i = 0; i < MainBattleAreaCount; ++i)
+        if (!m_battleAreas[i].IsCleared()) return false;
+    return true;
 }

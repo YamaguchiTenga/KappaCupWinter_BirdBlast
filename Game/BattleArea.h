@@ -7,8 +7,10 @@ class BattleArea
 public:
     void Update(const Vector3& playerPosition, EnemyManager& enemyManager, float deltaTime);
 
-    void Initialize(float entryStartZ, float entryEndZ, float gateZ,
-        const std::vector<EnemySpawn>& spawns, const BattleArea* prerequisite = nullptr);
+    //曲がる道と高低差に合わせ、X・Y・Zの範囲で戦闘を開始する。
+    void Initialize(const Vector3& entryCenter, const Vector3& entryHalfSize,
+        const Vector3& gatePosition, float gateWidth, float gateRotationYDegrees,
+        const std::vector<EnemySpawn>& spawns, const BattleArea* prerequisite = nullptr, bool hasGate = true);
     void Render(RenderContext& rc);
 
     bool BeginBattle();
@@ -24,8 +26,10 @@ public:
     }
 
 private:
-    float m_entryStartZ = 0.0f;
-    float m_entryEndZ = 0.0f;
+    void InitializeGate(const Vector3& position, float width, float height, float rotationYDegrees);
+    bool m_hasGate = true;
+    Vector3 m_entryCenter = Vector3::Zero;
+    Vector3 m_entryHalfSize = Vector3::Zero;
     std::vector<EnemySpawn> m_spawns;
     const BattleArea* m_prerequisite = nullptr;
     EnemySpawner m_enemySpawner;
