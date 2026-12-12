@@ -1,32 +1,60 @@
 ﻿#include "stdafx.h"
 #include "HeatGaugeUI.h"
 #include "Player.h"
+#include <cmath>
+
+namespace
+{
+    const float RingSize = 230.0f;               // 輪の直径。
+    const float BannerWidth = 200.0f;
+    const float BannerHeight = 50.0f;
+    const float BannerOffsetY = 140.0f;          // メダルの中心から旗の中心までの高さ。
+    const float TextScale = 0.6f;
+    // 使っているフォントは、どの文字も幅22・行の高さ約43（大きさ1のとき）。
+    // 文字は「左上」を基準に置かれるので、真ん中に置くときはこの値で幅と高さを求めてずらす。
+    const float FontCharWidth = 22.0f;
+    const float FontLineHeight = 43.0f;
+    const float BlinkSpeed = 10.0f;              // OVERHEATの点滅の速さ（1秒あたりの角度。約1.6回/秒）。
+}
 
 bool HeatGaugeUI::Start()
 {
     m_player = FindGO<Player>("player");
 
-    m_position = Vector3{ 0.0f,450.0f,0.0f };
+    m_trackRender.Init("Assets/UI/Adventure/HeatRingTrack.DDS", RingSize, RingSize);
+    m_trackRender.SetPosition(m_position);//UIBaseの基準位置を画像へ設定する
+    m_trackRender.Update();//表示位置・回転・大きさを描画用に反映する。
 
-    m_backgroundRender.Init("Assets/UI/HeatGaugeUI/Background.DDS", 200.0f, 100.0f);//表示する幅と高さを指定する。
-    m_backgroundRender.SetPosition(m_position);//UIBaseの基準位置を画像へ設定する
-    m_backgroundRender.Update();//表示位置・回転・大きさを描画用に反映する。
-
-    //背景と同じ大きさ・位置で、満タンのゲージ画像を重ねる。
+    //輪の画像を、heatRing.fxで熱の量だけ描く。
     SpriteInitData initData{};//データを入れるためのinitDataというインスタンスを作る。{}中身が空なのではSpriteInitDataに既に入っている初期値をつかうということ
-    initData.m_ddsFilePath[0] = "Assets/UI/HeatGaugeUI/Gauge_Fill.DDS";
-    initData.m_width = 200;
-    initData.m_height = 100;
+    initData.m_ddsFilePath[0] = "Assets/UI/Adventure/HeatRingFill.DDS";
+    initData.m_width = static_cast<UINT>(RingSize);
+    initData.m_height = static_cast<UINT>(RingSize);
     initData.m_alphaBlendMode = AlphaBlendMode_Trans;//上に重ねる画像の透明度を見て、下の背景をどれだけ見せるかを決める
-    initData.m_fxFilePath = "Assets/shader/heatGauge.fx";
-    initData.m_expandConstantBuffer = &m_fillRatio;
+    initData.m_fxFilePath = "Assets/shader/heatRing.fx";
+    initData.m_expandConstantBuffer = &m_fillRatio;//シェーダーのHeatRingParamsに、この値が毎回送られる
     initData.m_expandConstantBufferSize = sizeof(m_fillRatio);
-    m_gaugeFillRender.Init(initData);//オーバーロードによりデータを入れていく方が使われる
-    m_gaugeFillRender.SetPosition(m_position);
-    m_gaugeFillRender.Update();
-    m_statusText.SetPivot(0.5f, 0.5f);
-    m_statusText.SetPosition(m_position + Vector3(-45.0f, 65.0f, 0.0f));
-    m_statusText.SetScale(0.7f);
+    m_fillRender.Init(initData);//オーバーロードによりデータを入れていく方が使われる
+    m_fillRender.SetPosition(m_position);
+    m_fillRender.Update();
+
+    //3色の旗は、同じ位置に重ねておき、状態に合わせて1枚だけ描く。
+    const Vector3 bannerPosition = m_position + Vector3(0.0f, BannerOffsetY, 0.0f);
+    m_speedBannerRender.Init("Assets/UI/Adventure/Banner_Speed.DDS", BannerWidth, BannerHeight);
+    m_powerBannerRender.Init("Assets/UI/Adventure/Banner_Power.DDS", BannerWidth, BannerHeight);
+    m_overheatBannerRender.Init("Assets/UI/Adventure/Banner_Overheat.DDS", BannerWidth, BannerHeight);
+    m_speedBannerRender.SetPosition(bannerPosition);
+    m_powerBannerRender.SetPosition(bannerPosition);
+    m_overheatBannerRender.SetPosition(bannerPosition);
+    m_speedBannerRender.Update();
+    m_powerBannerRender.Update();
+    m_overheatBannerRender.Update();
+
+    //旗の上の文字は白。どんな背景でも読めるよう、濃い茶色のふちを付ける。
+    m_bannerText.SetScale(TextScale);
+    m_bannerText.SetColor(1.0f, 1.0f, 1.0f, 1.0f);
+    m_bannerText.SetShadowParam(true, 2.0f, Vector4(0.25f, 0.14f, 0.05f, 1.0f));
+
     Update();
     return true;
 }
@@ -38,24 +66,48 @@ void HeatGaugeUI::Update()
         return;
     }
 
+    m_time += g_gameTime->GetFrameDeltaTime();
+
     //現在のヒート量を表示割合に反映する。
     const auto& ability = m_player->GetAbilityController();
     m_fillRatio = ability.GetGaugeRatio();
 
-    const wchar_t* state = L"NORMAL";
+    //状態から、出す旗と文字を決める。NORMALのときは何も出さず、画面をすっきりさせる。
+    const wchar_t* text = L"";
+    m_bannerType = BannerType::None;
     if (ability.IsOverheat())
     {
-        state = L"OVERHEAT";
+        m_bannerType = BannerType::Overheat;
+        text = L"OVERHEAT";
     }
     else if (ability.IsSpeedActive())
     {
-        state = L"SPEED";
+        m_bannerType = BannerType::Speed;
+        text = L"SPEED";
     }
     else if (ability.IsPowerActive())
     {
-        state = L"POWER";
+        m_bannerType = BannerType::Power;
+        text = L"POWER";
     }
-    m_statusText.SetText(state);
+
+    //OVERHEATの間は、輪を点滅させて「今は使えない」ことを目立たせる。
+    //sinは-1〜1を行き来するので、0.55〜1.0の間で明るさが揺れる。
+    float brightness = 1.0f;
+    if (m_bannerType == BannerType::Overheat)
+    {
+        brightness = 0.775f + 0.225f * std::sin(m_time * BlinkSpeed);
+    }
+    m_fillRender.SetMulColor(Vector4(brightness, brightness, brightness, 1.0f));
+
+    //文字数から幅を求め、旗の真ん中に来るよう左上の位置を決める。
+    //例：SPEED（5文字）なら幅は 5 × 22 × 0.6 = 66 なので、真ん中から左へ33ずらす。
+    m_bannerText.SetText(text);
+    const float textWidth = static_cast<float>(wcslen(text)) * FontCharWidth * TextScale;
+    const float textHeight = FontLineHeight * TextScale;
+    //旗は布の部分が少し上にあるので、真ん中より4だけ上に合わせる。
+    const Vector3 center = m_position + Vector3(0.0f, BannerOffsetY + 4.0f, 0.0f);
+    m_bannerText.SetPosition(center + Vector3(-textWidth * 0.5f, textHeight * 0.5f, 0.0f));
 }
 
 void HeatGaugeUI::Render(RenderContext& rc)
@@ -66,7 +118,26 @@ void HeatGaugeUI::Render(RenderContext& rc)
         return;
     }
 
-    m_backgroundRender.Draw(rc);
-    m_gaugeFillRender.Draw(rc);//背景の上にゲージ部分を描画する
-    m_statusText.Draw(rc);
+    m_trackRender.Draw(rc);
+    m_fillRender.Draw(rc);//空の輪の上に、熱の色の輪を重ねる
+
+    if (m_isBannerHidden || m_bannerType == BannerType::None)
+    {
+        return;
+    }
+    switch (m_bannerType)
+    {
+    case BannerType::Speed:
+        m_speedBannerRender.Draw(rc);
+        break;
+    case BannerType::Power:
+        m_powerBannerRender.Draw(rc);
+        break;
+    case BannerType::Overheat:
+        m_overheatBannerRender.Draw(rc);
+        break;
+    default:
+        break;
+    }
+    m_bannerText.Draw(rc);
 }

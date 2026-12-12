@@ -3,47 +3,80 @@
 #include "Player.h"
 #include<cmath>//スティックの倒した量の絶対値を見るため
 #include"SoundManager.h"
+
+namespace
+{
+	const float SlotSize = 76.0f;          // 丸の大きさ。
+	const float SlotDistance = 160.0f;     // メダルの中心から丸の中心までの距離。熱の輪（半径115）の外に出る。
+	const float HighlightScale = 1.2f;     // 倒している方向の丸の大きさ（倍）。
+	const float OpenDuration = 0.12f;      // 飛び出し終わるまでの時間（秒）。
+
+	// 丸の向き。右スティックを倒す方向と同じ並び。0:上(レーザー) 1:下(ボム) 2:右(風)。
+	const Vector3 SlotDirections[] = {
+		{ 0.0f, 1.0f, 0.0f },
+		{ 0.0f, -1.0f, 0.0f },
+		{ 1.0f, 0.0f, 0.0f },
+	};
+	// 左は近接武器用の空き枠。
+	const Vector3 EmptySlotDirection{ -1.0f, 0.0f, 0.0f };
+}
+
 bool WeaponWheelUI::Start()
 {
 	m_player = FindGO<Player>("player");
 
-	//アイコンごとの位置を設定する
-	const Vector3 weaponIconOffsets[m_weaponCount] = {
-	{ 0.0f, 350.0f, 0.0f },
-	{ 0.0f, -350.0f, 0.0f },
-	{ 350.0f, 0.0f, 0.0f },
-	};
+	m_emptySlotRender.Init("Assets/UI/Adventure/Slot_Empty.DDS", SlotSize, SlotSize);
 
-	m_ringRender.Init("Assets/UI/WeaponWheelUI/WeaponWheel_Ring.DDS", 1000.0f, 1000.0f);
-	m_ringRender.SetPosition(m_position);
-	m_ringRender.Update();
+	m_weapon[0].Init("Assets/UI/Adventure/Slot_Laser.DDS", SlotSize, SlotSize);//レーザー
+	m_weapon[1].Init("Assets/UI/Adventure/Slot_Bomb.DDS", SlotSize, SlotSize);//ボム
+	m_weapon[2].Init("Assets/UI/Adventure/Slot_Wind.DDS", SlotSize, SlotSize);//風
 
-	m_backgroundRender.Init("Assets/UI/WeaponWheelUI/WeaponWheel_Dim.DDS", 3000.0f, 3000.0f);
-	m_backgroundRender.SetPosition(m_position);
-	m_backgroundRender.Update();
+	m_selectedWeapon[0].Init("Assets/UI/Adventure/Slot_Laser_Selected.DDS", SlotSize, SlotSize);
+	m_selectedWeapon[1].Init("Assets/UI/Adventure/Slot_Bomb_Selected.DDS", SlotSize, SlotSize);
+	m_selectedWeapon[2].Init("Assets/UI/Adventure/Slot_Wind_Selected.DDS", SlotSize, SlotSize);
 
-	m_weapon[0].Init("Assets/UI/WeaponIcons/LaserIcon.DDS", m_weaponIconSize.x, m_weaponIconSize.y);//レーザー
-	m_weapon[1].Init("Assets/UI/WeaponIcons/BombIcon.DDS", m_weaponIconSize.x, m_weaponIconSize.y);//ボム
+	m_openTimer = OpenDuration;
+	UpdateLayout();
+	return true;
+}
 
-	m_weapon[2].Init("Assets/UI/WeaponIcons/WindIcon.DDS", m_weaponIconSize.x, m_weaponIconSize.y);
+void WeaponWheelUI::Update()
+{
+	if (!IsVisible())
+	{
+		return;
+	}
+	m_openTimer += g_gameTime->GetFrameDeltaTime();
+	UpdateLayout();
+}
 
-	m_selectedWeapon[0].Init("Assets/UI/WeaponIcons/LaserIcon_Selected.DDS", m_weaponIconSize.x, m_weaponIconSize.y);
-	m_selectedWeapon[1].Init("Assets/UI/WeaponIcons/BombIcon_Selected.DDS", m_weaponIconSize.x, m_weaponIconSize.y);
-
-	m_selectedWeapon[2].Init("Assets/UI/WeaponIcons/WindIcon_Selected.DDS", m_weaponIconSize.x, m_weaponIconSize.y);
+void WeaponWheelUI::UpdateLayout()
+{
+	// 開いてからの時間を0〜1の割合にする。1になったら飛び出し終わり。
+	float t = m_openTimer / OpenDuration;
+	if (t > 1.0f)
+	{
+		t = 1.0f;
+	}
+	// 最初は速く、最後はゆっくり止まる動きにする。例：t=0.5なら0.75まで進んでいる。
+	const float eased = 1.0f - (1.0f - t) * (1.0f - t);
+	// メダルの近く（距離の半分・大きさ半分）から、決めた位置と大きさまで広がる。
+	const float spread = 0.5f + 0.5f * eased;
 
 	for (int i = 0; i < m_weaponCount; i++)
 	{
-		m_weapon[i].SetPosition(m_position + weaponIconOffsets[i]);
-		m_selectedWeapon[i].SetPosition(m_position + weaponIconOffsets[i]);
-
-		m_selectedWeapon[i].SetScale({ 1.3f, 1.3f, 1.0f });//選択中の武器は少し大きくして強調
-
+		const Vector3 position = m_position + SlotDirections[i] * (SlotDistance * spread);
+		const float scale = spread * (i == m_highlightedWeaponIndex ? HighlightScale : 1.0f);
+		m_weapon[i].SetPosition(position);
+		m_selectedWeapon[i].SetPosition(position);
+		m_weapon[i].SetScale({ scale, scale, 1.0f });
+		m_selectedWeapon[i].SetScale({ scale, scale, 1.0f });
 		m_weapon[i].Update();
 		m_selectedWeapon[i].Update();
 	}
-
-	return true;
+	m_emptySlotRender.SetPosition(m_position + EmptySlotDirection * (SlotDistance * spread));
+	m_emptySlotRender.SetScale({ spread, spread, 1.0f });
+	m_emptySlotRender.Update();
 }
 
 void WeaponWheelUI::Render(RenderContext& rc)
@@ -52,16 +85,17 @@ void WeaponWheelUI::Render(RenderContext& rc)
 	{
 		return;
 	}
-	m_backgroundRender.Draw(rc);
-	m_ringRender.Draw(rc);
+	//右下のメダル周囲にアイコンを出し、全画面を覆う背景は描かない。
+	m_emptySlotRender.Draw(rc);
 	for (int i = 0; i < m_weaponCount; i++)
 	{
 		//選択中なら色付きが表示されて
+		//選択中は羊皮紙の丸を使う。
 		if (i == m_highlightedWeaponIndex)
 		{
 			m_selectedWeapon[i].Draw(rc);
 		}
-		else//それ以外は色なし
+		else//それ以外は木の丸＋白いアイコン
 		{
 			m_weapon[i].Draw(rc);
 		}
@@ -72,6 +106,8 @@ void WeaponWheelUI::Render(RenderContext& rc)
 void WeaponWheelUI::InitSelectionWeapon()
 {
 	m_highlightedWeaponIndex = m_player->GetSelectedWeaponIndex();
+	m_openTimer = 0.0f;
+	UpdateLayout();
 }
 
 void WeaponWheelUI::UpdateSelection(float stickX, float stickY)

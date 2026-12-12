@@ -45,10 +45,14 @@ bool GameUI::Start()
     m_playerHpUI = NewGO<PlayerHpUI>(0, "playerHpUI");
     m_weaponWheelUI = NewGO<WeaponWheelUI>(0, "weaponWheelUI");
 
-    const Vector3 hpPosition{ -916.0f, 480.0f, 0.0f };
-    m_playerHpUI->SetPosition(hpPosition);
-    // HPバーの左端に合わせ、その下に武器アイコンを並べる。
-    m_weaponUI->SetPosition(hpPosition + Vector3(48.0f, -96.0f, 0.0f));
+    // HPは左下、武器は右下にまとめて、画面の上はステージを見やすいように空けておく。
+    // HPの位置は、左端の宝石の中心。
+    m_playerHpUI->SetPosition(Vector3(-880.0f, -465.0f, 0.0f));
+    // 武器のメダル・熱の輪・十字の選択は、同じ中心に重ねる（右スティックと同じ右側）。
+    const Vector3 weaponCenter{ 735.0f, -325.0f, 0.0f };
+    m_weaponUI->SetPosition(weaponCenter);
+    m_heatGaugeUI->SetPosition(weaponCenter);
+    m_weaponWheelUI->SetPosition(weaponCenter);
     return true;
 }
 
@@ -62,10 +66,14 @@ void GameUI::SetWeaponWheelVisible(bool isVisible, float stickX, float stickY)
     }
 
     m_weaponWheelUI->SetVisible(isVisible);//表示状態を変更
+    // 選択アイコンと状態の旗が重ならないよう、選択中だけ旗を隠す。
+    m_heatGaugeUI->SetBannerHidden(isVisible);
 
     if (isVisible)//表示をtrueにするなら
     {
         m_weaponWheelUI->UpdateSelection(stickX, stickY);//スティックの倒した量を渡す
+        // LT中はGame以外の通常更新が止まるため、開く演出だけここから進める。
+        m_weaponWheelUI->Update();
     }
 }
 
