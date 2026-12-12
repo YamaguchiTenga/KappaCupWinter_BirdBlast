@@ -1,50 +1,86 @@
 #include "stdafx.h"
 #include "FixedCameraController.h"
+#include <cmath>
 
 void FixedCameraController::Initialize()
 {
-    // 検証用のRouteCamera.csvに保存された、主ルート全7区間の構図を使う。
-    m_cameraSettings[0].startPosition = Vector3(0.0000f, 0.0000f, -1550.0000f);
-    m_cameraSettings[0].endPosition = Vector3(0.0000f, 360.0000f, 5100.0000f);
-    m_cameraSettings[0].cameraOffset = Vector3(31.4237f, 663.4874f, -1292.7855f);
-    m_cameraSettings[0].targetOffset = Vector3(9.6454f, -488.7041f, 0.0000f);
-    m_cameraSettings[0].lookAhead = 147.2000f;
+    // DiscoveryStageの区間ごとのカメラ。配置元：build_stage.pyのCAMERAS。
+    // プレイヤーに一番近い区間（始点→終点の線分）の設定を使う。
+    // cameraOffset：注視点からカメラへのずらし量。targetOffset：プレイヤーから注視点へのずらし量。
 
-    m_cameraSettings[1].startPosition = Vector3(0.0000f, 360.0000f, 5100.0000f);
-    m_cameraSettings[1].endPosition = Vector3(4200.0000f, 360.0000f, 5100.0000f);
-    m_cameraSettings[1].cameraOffset = Vector3(-900.0000f, 750.0000f, -1100.0000f);
-    m_cameraSettings[1].targetOffset = Vector3(0.0000f, 150.0000f, 0.0000f);
-    m_cameraSettings[1].lookAhead = 200.0000f;
+    // 0：スタート〜森の道
+    m_cameraSettings[0].startPosition = Vector3(0.0f, 0.0f, -1100.0f);
+    m_cameraSettings[0].endPosition = Vector3(0.0f, 0.0f, 3600.0f);
+    m_cameraSettings[0].cameraOffset = Vector3(0.0f, 650.0f, -1300.0f);
+    m_cameraSettings[0].targetOffset = Vector3(0.0f, 150.0f, 0.0f);
 
-    m_cameraSettings[2].startPosition = Vector3(4200.0000f, 360.0000f, 5100.0000f);
-    m_cameraSettings[2].endPosition = Vector3(4200.0000f, 900.0000f, 13800.0000f);
-    m_cameraSettings[2].cameraOffset = Vector3(0.0000f, 650.0000f, -1300.0000f);
-    m_cameraSettings[2].targetOffset = Vector3(0.0000f, 150.0000f, 0.0000f);
-    m_cameraSettings[2].lookAhead = 200.0000f;
+    // 1：右へ曲がる道
+    m_cameraSettings[1].startPosition = Vector3(0.0f, 0.0f, 3600.0f);
+    m_cameraSettings[1].endPosition = Vector3(1600.0f, 0.0f, 5000.0f);
+    m_cameraSettings[1].cameraOffset = Vector3(-300.0f, 700.0f, -1300.0f);
+    m_cameraSettings[1].targetOffset = Vector3(0.0f, 150.0f, 0.0f);
 
-    m_cameraSettings[3].startPosition = Vector3(4200.0000f, 900.0000f, 13800.0000f);
-    m_cameraSettings[3].endPosition = Vector3(-1800.0000f, 900.0000f, 13800.0000f);
-    m_cameraSettings[3].cameraOffset = Vector3(900.0000f, 750.0000f, -1100.0000f);
-    m_cameraSettings[3].targetOffset = Vector3(0.0000f, 150.0000f, 0.0000f);
-    m_cameraSettings[3].lookAhead = 200.0000f;
+    // 2：崖下の広場
+    m_cameraSettings[2].startPosition = Vector3(1800.0f, 0.0f, 5200.0f);
+    m_cameraSettings[2].endPosition = Vector3(1800.0f, 0.0f, 7300.0f);
+    m_cameraSettings[2].cameraOffset = Vector3(0.0f, 1000.0f, -1500.0f);
+    m_cameraSettings[2].targetOffset = Vector3(0.0f, 150.0f, 200.0f);
 
-    m_cameraSettings[4].startPosition = Vector3(-1800.0000f, 900.0000f, 13800.0000f);
-    m_cameraSettings[4].endPosition = Vector3(-1800.0000f, 1500.0000f, 19900.0000f);
-    m_cameraSettings[4].cameraOffset = Vector3(0.0000f, 750.0000f, -1300.0000f);
-    m_cameraSettings[4].targetOffset = Vector3(0.0000f, 150.0000f, 0.0000f);
-    m_cameraSettings[4].lookAhead = 200.0000f;
+    // 3：岩の道
+    m_cameraSettings[3].startPosition = Vector3(1800.0f, 0.0f, 7300.0f);
+    m_cameraSettings[3].endPosition = Vector3(1800.0f, 0.0f, 10350.0f);
+    m_cameraSettings[3].cameraOffset = Vector3(0.0f, 1150.0f, -950.0f);
+    m_cameraSettings[3].targetOffset = Vector3(0.0f, 100.0f, 150.0f);
 
-    m_cameraSettings[5].startPosition = Vector3(-1800.0000f, 1500.0000f, 19900.0000f);
-    m_cameraSettings[5].endPosition = Vector3(4500.0000f, 1500.0000f, 19900.0000f);
-    m_cameraSettings[5].cameraOffset = Vector3(0.0000f, 1100.0000f, -1500.0000f);
-    m_cameraSettings[5].targetOffset = Vector3(0.0000f, 150.0000f, 0.0000f);
-    m_cameraSettings[5].lookAhead = 200.0000f;
+    // 4：橋への道
+    m_cameraSettings[4].startPosition = Vector3(1800.0f, 0.0f, 10400.0f);
+    m_cameraSettings[4].endPosition = Vector3(600.0f, 0.0f, 11350.0f);
+    m_cameraSettings[4].cameraOffset = Vector3(-200.0f, 800.0f, -1200.0f);
+    m_cameraSettings[4].targetOffset = Vector3(0.0f, 150.0f, 0.0f);
 
-    m_cameraSettings[6].startPosition = Vector3(4500.0000f, 1500.0000f, 19900.0000f);
-    m_cameraSettings[6].endPosition = Vector3(4500.0000f, 1000.0000f, 30500.0000f);
-    m_cameraSettings[6].cameraOffset = Vector3(-1387.5818f, 418.4757f, -109.4693f);
-    m_cameraSettings[6].targetOffset = Vector3(1039.1625f, -121.3791f, 0.0000f);
-    m_cameraSettings[6].lookAhead = -280.0385f;
+    // 5：谷の橋（横から）
+    m_cameraSettings[5].startPosition = Vector3(600.0f, 0.0f, 11450.0f);
+    m_cameraSettings[5].endPosition = Vector3(600.0f, 0.0f, 13600.0f);
+    m_cameraSettings[5].cameraOffset = Vector3(1500.0f, 600.0f, -250.0f);
+    m_cameraSettings[5].targetOffset = Vector3(0.0f, 100.0f, 0.0f);
+
+    // 6：胞子の窪地（見下ろし）
+    m_cameraSettings[6].startPosition = Vector3(600.0f, 0.0f, 13700.0f);
+    m_cameraSettings[6].endPosition = Vector3(600.0f, -250.0f, 16250.0f);
+    m_cameraSettings[6].cameraOffset = Vector3(0.0f, 1500.0f, -650.0f);
+    m_cameraSettings[6].targetOffset = Vector3(0.0f, 100.0f, 150.0f);
+
+    // 7：大広場への坂
+    m_cameraSettings[7].startPosition = Vector3(600.0f, -250.0f, 16300.0f);
+    m_cameraSettings[7].endPosition = Vector3(2400.0f, 0.0f, 17650.0f);
+    m_cameraSettings[7].cameraOffset = Vector3(-300.0f, 800.0f, -1200.0f);
+    m_cameraSettings[7].targetOffset = Vector3(0.0f, 150.0f, 0.0f);
+
+    // 8：大広場（高めの引き）
+    m_cameraSettings[8].startPosition = Vector3(2400.0f, 0.0f, 17700.0f);
+    m_cameraSettings[8].endPosition = Vector3(2400.0f, 0.0f, 20150.0f);
+    m_cameraSettings[8].cameraOffset = Vector3(0.0f, 1300.0f, -1600.0f);
+    m_cameraSettings[8].targetOffset = Vector3(0.0f, 150.0f, 200.0f);
+
+    // 9：塔を登る（回り込み）
+    m_cameraSettings[9].startPosition = Vector3(2400.0f, 0.0f, 20200.0f);
+    m_cameraSettings[9].endPosition = Vector3(2400.0f, 0.0f, 22900.0f);
+    m_cameraSettings[9].cameraOffset = Vector3(0.0f, 650.0f, -1300.0f);
+    m_cameraSettings[9].targetOffset = Vector3(0.0f, 150.0f, 0.0f);
+    // 回り込み：塔の中心からプレイヤーへの水平な向きに、距離650・高さ550の位置へカメラを置く
+    m_cameraSettings[9].isOrbit = true;
+    m_cameraSettings[9].orbitCenter = Vector3(2400.0f, 0.0f, 21800.0f);
+    m_cameraSettings[9].orbitDistance = 650.0f;
+    m_cameraSettings[9].orbitHeight = 550.0f;
+    // 屋上（高さ570以上）では回り込まず、通常の向き（cameraOffset）で後ろから映す
+    m_cameraSettings[9].orbitTopHeight = 570.0f;
+    m_cameraSettings[9].orbitBaseOffset = m_cameraSettings[9].cameraOffset;
+
+    // 10：ボスの闘技場
+    m_cameraSettings[10].startPosition = Vector3(2400.0f, 600.0f, 23400.0f);
+    m_cameraSettings[10].endPosition = Vector3(2400.0f, 600.0f, 26300.0f);
+    m_cameraSettings[10].cameraOffset = Vector3(0.0f, 1400.0f, -1700.0f);
+    m_cameraSettings[10].targetOffset = Vector3(0.0f, 150.0f, 250.0f);
 
     m_currentSettingIndex = 0;
 
@@ -58,6 +94,9 @@ void FixedCameraController::Initialize()
 
 void FixedCameraController::Update(const Vector3& playerPosition, float deltaTime)
 {
+    // 塔の区間では、回り込むカメラの目標を先に更新する。
+    UpdateOrbitSettings(playerPosition, deltaTime);
+
     // 今回の判定で区間が変わったか確認するため、変更前の番号を覚える。
     const int previousSettingIndex = m_currentSettingIndex;
 
@@ -71,6 +110,42 @@ void FixedCameraController::Update(const Vector3& playerPosition, float deltaTim
     }
 
     UpdateTransition(deltaTime);
+}
+
+void FixedCameraController::UpdateOrbitSettings(const Vector3& playerPosition, float deltaTime)
+{
+    for (int i = 0; i < CameraSettingCount; ++i)
+    {
+        CameraSetting& setting = m_cameraSettings[i];
+        if (!setting.isOrbit)
+        {
+            continue;
+        }
+
+        // 1. 目標のずらし量を決める。
+        Vector3 desiredOffset = setting.orbitBaseOffset;
+        if (playerPosition.y < setting.orbitTopHeight)
+        {
+            // 中心からプレイヤーへの水平な向き（外向き）。
+            // 例：塔の東側にいれば東向き。カメラはプレイヤーのさらに東に置かれ、西（塔）を向く。
+            Vector3 outward = playerPosition - setting.orbitCenter;
+            outward.y = 0.0f;
+            // 中心のほぼ真上では向きが決まらないので、通常の向きのままにする。
+            if (outward.Length() > 1.0f)
+            {
+                outward.Normalize();
+                desiredOffset = outward * setting.orbitDistance;
+                desiredOffset.y = setting.orbitHeight;
+            }
+        }
+
+        // 2. 今のずらし量を、目標へ少しずつ近づける（急に向きが変わらないように）。
+        //    1 - e^(-速さ×時間)は、フレームの長さが変わっても同じ速さで近づく割合。
+        //    速さ4なら、1秒でおよそ98％近づく。
+        const float followSpeed = 4.0f;
+        const float ratio = 1.0f - std::exp(-followSpeed * deltaTime);
+        setting.cameraOffset = setting.cameraOffset + (desiredOffset - setting.cameraOffset) * ratio;
+    }
 }
 
 void FixedCameraController::SelectSection(const Vector3& playerPosition)

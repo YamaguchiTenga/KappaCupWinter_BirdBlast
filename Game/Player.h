@@ -62,6 +62,9 @@ public:
 		return m_weaponController.IsWindActive();
 	}
 
+	// 谷ステージで落ちた際、移動と構えを止めて安全な地点へ戻す。
+	void ReturnToStagePoint(const Vector3& position);
+
 	void TakeDamage(int damage, const Vector3& knockbackDirection = Vector3::Zero);
 
 	int GetHp() const

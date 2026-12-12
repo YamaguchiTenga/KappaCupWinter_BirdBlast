@@ -50,6 +50,17 @@ bool Game::Start()
 
 void Game::Update()
 {
+    // 演出中でなければ、Stageで発生した全滅演出の依頼を1件受け取る。
+    // プレイヤーが倒れた場合は演出を開始せず、通常のゲームオーバー判定へ進む。
+    if (!m_gameCamera->IsFocusing() && m_player->GetHp() > 0)
+    {
+        CameraFocusRequest request;
+        if (m_stage->TakeClearFocusRequest(request))
+        {
+            m_gameCamera->StartFocus(request.cameraPosition, request.targetPosition);
+        }
+    }
+
     //カメラ移動の演出中
 	if (m_gameCamera->IsFocusing())
 	{

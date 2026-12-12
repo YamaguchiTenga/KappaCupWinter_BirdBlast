@@ -1,0 +1,7058 @@
+{
+ "floors": [
+  {
+   "kind": "ellipse",
+   "name": "start",
+   "center": [
+    0,
+    0,
+    -300
+   ],
+   "rx": 900,
+   "rz": 800
+  },
+  {
+   "kind": "path",
+   "name": "p1",
+   "points": [
+    [
+     0,
+     0,
+     300
+    ],
+    [
+     0,
+     0,
+     2400
+    ]
+   ],
+   "w": 520
+  },
+  {
+   "kind": "ellipse",
+   "name": "forest",
+   "center": [
+    0,
+    0,
+    3000
+   ],
+   "rx": 1000,
+   "rz": 750
+  },
+  {
+   "kind": "path",
+   "name": "p2",
+   "points": [
+    [
+     0,
+     0,
+     3600
+    ],
+    [
+     500,
+     0,
+     4400
+    ],
+    [
+     1600,
+     0,
+     5000
+    ]
+   ],
+   "w": 520
+  },
+  {
+   "kind": "ellipse",
+   "name": "cliff_arena",
+   "center": [
+    1800,
+    0,
+    6200
+   ],
+   "rx": 1400,
+   "rz": 1100
+  },
+  {
+   "kind": "ledge",
+   "name": "cliff_ledge_l",
+   "center": [
+    620,
+    140,
+    6250
+   ],
+   "sx": 380,
+   "sz": 1000,
+   "style": "deck"
+  },
+  {
+   "kind": "ledge",
+   "name": "cliff_ledge_r",
+   "center": [
+    2980,
+    140,
+    6250
+   ],
+   "sx": 380,
+   "sz": 1000,
+   "style": "deck"
+  },
+  {
+   "kind": "ledge",
+   "name": "cliff_step_l",
+   "center": [
+    910,
+    70,
+    6600
+   ],
+   "sx": 200,
+   "sz": 240,
+   "style": "crate"
+  },
+  {
+   "kind": "ledge",
+   "name": "cliff_step_r",
+   "center": [
+    2690,
+    70,
+    5850
+   ],
+   "sx": 200,
+   "sz": 240,
+   "style": "crate"
+  },
+  {
+   "kind": "path",
+   "name": "p3",
+   "points": [
+    [
+     1800,
+     0,
+     7200
+    ],
+    [
+     1800,
+     0,
+     10400
+    ]
+   ],
+   "w": 600
+  },
+  {
+   "kind": "path",
+   "name": "p5",
+   "points": [
+    [
+     1800,
+     0,
+     10400
+    ],
+    [
+     1300,
+     0,
+     11050
+    ],
+    [
+     600,
+     0,
+     11350
+    ]
+   ],
+   "w": 560
+  },
+  {
+   "kind": "path",
+   "name": "bridge_line",
+   "points": [
+    [
+     600,
+     0,
+     11350
+    ],
+    [
+     600,
+     0,
+     13650
+    ]
+   ],
+   "w": 520
+  },
+  {
+   "kind": "path",
+   "name": "p6",
+   "points": [
+    [
+     600,
+     0,
+     13650
+    ],
+    [
+     600,
+     0,
+     14000
+    ],
+    [
+     600,
+     -250,
+     14620
+    ]
+   ],
+   "w": 560
+  },
+  {
+   "kind": "ellipse",
+   "name": "hollow",
+   "center": [
+    600,
+    -250,
+    15500
+   ],
+   "rx": 1150,
+   "rz": 900
+  },
+  {
+   "kind": "path",
+   "name": "p7",
+   "points": [
+    [
+     600,
+     -250,
+     16300
+    ],
+    [
+     900,
+     -250,
+     16650
+    ],
+    [
+     1600,
+     0,
+     17250
+    ],
+    [
+     2400,
+     0,
+     17650
+    ]
+   ],
+   "w": 560
+  },
+  {
+   "kind": "ellipse",
+   "name": "plaza",
+   "center": [
+    2400,
+    0,
+    18900
+   ],
+   "rx": 1700,
+   "rz": 1300
+  },
+  {
+   "kind": "ledge",
+   "name": "plaza_ledge_l",
+   "center": [
+    1050,
+    140,
+    19750
+   ],
+   "sx": 520,
+   "sz": 420,
+   "style": "ruin"
+  },
+  {
+   "kind": "ledge",
+   "name": "plaza_ledge_r",
+   "center": [
+    3750,
+    140,
+    19750
+   ],
+   "sx": 520,
+   "sz": 420,
+   "style": "ruin"
+  },
+  {
+   "kind": "ledge",
+   "name": "plaza_step_l",
+   "center": [
+    1410,
+    70,
+    19850
+   ],
+   "sx": 200,
+   "sz": 220,
+   "style": "block"
+  },
+  {
+   "kind": "ledge",
+   "name": "plaza_step_r",
+   "center": [
+    3390,
+    70,
+    19850
+   ],
+   "sx": 200,
+   "sz": 220,
+   "style": "block"
+  },
+  {
+   "kind": "path",
+   "name": "p8",
+   "points": [
+    [
+     2400,
+     0,
+     20100
+    ],
+    [
+     2550,
+     0,
+     20500
+    ],
+    [
+     2650,
+     0,
+     20800
+    ]
+   ],
+   "w": 560
+  },
+  {
+   "kind": "ellipse",
+   "name": "tower_yard",
+   "center": [
+    2400,
+    0,
+    21800
+   ],
+   "rx": 1350,
+   "rz": 1300
+  },
+  {
+   "kind": "ellipse",
+   "name": "boss_arena",
+   "center": [
+    2400,
+    600,
+    24900
+   ],
+   "rx": 1600,
+   "rz": 1500
+  },
+  {
+   "kind": "ledge",
+   "name": "boss_ledge_l",
+   "center": [
+    1000,
+    1050,
+    25300
+   ],
+   "sx": 460,
+   "sz": 900,
+   "style": "ruin"
+  },
+  {
+   "kind": "ledge",
+   "name": "boss_ledge_b",
+   "center": [
+    2400,
+    1050,
+    26200
+   ],
+   "sx": 1100,
+   "sz": 420,
+   "style": "ruin"
+  },
+  {
+   "kind": "ledge",
+   "name": "boss_ledge_r",
+   "center": [
+    3800,
+    1050,
+    25300
+   ],
+   "sx": 460,
+   "sz": 900,
+   "style": "ruin"
+  }
+ ],
+ "ramps": [],
+ "gorge": {
+  "x0": -900,
+  "x1": 3700,
+  "z0": 11850,
+  "z1": 13150
+ },
+ "bridge": {
+  "x": 600,
+  "z0": 11750,
+  "z1": 13250,
+  "w": 480,
+  "top": 0.0,
+  "thickness": 40.0
+ },
+ "breakable_rocks": [],
+ "battles": [
+  {
+   "name": "forest",
+   "main": false,
+   "entry": [
+    [
+     0,
+     0,
+     3000
+    ],
+    [
+     1000,
+     600,
+     750
+    ]
+   ],
+   "spawns": [
+    [
+     [
+      -300,
+      3,
+      3200
+     ],
+     "Mushroom"
+    ],
+    [
+     [
+      250,
+      3,
+      3350
+     ],
+     "Mushroom"
+    ],
+    [
+     [
+      0,
+      3,
+      3550
+     ],
+     "Mushroom"
+    ]
+   ]
+  },
+  {
+   "name": "cliff_arena",
+   "main": true,
+   "entry": [
+    [
+     1800,
+     0,
+     6300
+    ],
+    [
+     1250,
+     600,
+     950
+    ]
+   ],
+   "gate": [
+    [
+     1800,
+     0,
+     7330
+    ],
+    1100,
+    0
+   ],
+   "focus": [
+    [
+     1800,
+     950,
+     6300
+    ],
+    [
+     1800,
+     250,
+     7400
+    ]
+   ],
+   "spawns": [
+    [
+     [
+      620,
+      143,
+      5950
+     ],
+     "GoblinArcher"
+    ],
+    [
+     [
+      620,
+      143,
+      6550
+     ],
+     "GoblinArcher"
+    ],
+    [
+     [
+      2980,
+      143,
+      6450
+     ],
+     "GoblinArcher"
+    ],
+    [
+     [
+      1500,
+      3,
+      6500
+     ],
+     "Mushroom"
+    ],
+    [
+     [
+      2100,
+      3,
+      6650
+     ],
+     "Mushroom"
+    ],
+    [
+     [
+      1800,
+      3,
+      6850
+     ],
+     "Mushroom"
+    ]
+   ]
+  },
+  {
+   "name": "rock_road",
+   "main": false,
+   "entry": [
+    [
+     1800,
+     0,
+     8400
+    ],
+    [
+     450,
+     600,
+     600
+    ]
+   ],
+   "spawns": [
+    [
+     [
+      1650,
+      3,
+      8800
+     ],
+     "Mushroom"
+    ],
+    [
+     [
+      1950,
+      3,
+      8900
+     ],
+     "Mushroom"
+    ]
+   ]
+  },
+  {
+   "name": "bridge",
+   "main": false,
+   "entry": [
+    [
+     600,
+     0,
+     11700
+    ],
+    [
+     700,
+     800,
+     450
+    ]
+   ],
+   "spawns": [
+    [
+     [
+      300,
+      420,
+      12300
+     ],
+     "Bat"
+    ],
+    [
+     [
+      900,
+      450,
+      12750
+     ],
+     "Bat"
+    ],
+    [
+     [
+      600,
+      400,
+      13200
+     ],
+     "Bat"
+    ]
+   ]
+  },
+  {
+   "name": "hollow",
+   "main": false,
+   "entry": [
+    [
+     600,
+     -250,
+     15400
+    ],
+    [
+     1100,
+     600,
+     850
+    ]
+   ],
+   "spawns": [
+    [
+     [
+      150,
+      -247,
+      15900
+     ],
+     "Plant"
+    ],
+    [
+     [
+      1100,
+      -247,
+      15150
+     ],
+     "Plant"
+    ],
+    [
+     [
+      500,
+      -247,
+      15450
+     ],
+     "Mushroom"
+    ],
+    [
+     [
+      850,
+      -247,
+      15950
+     ],
+     "Mushroom"
+    ]
+   ]
+  },
+  {
+   "name": "plaza",
+   "main": true,
+   "entry": [
+    [
+     2400,
+     0,
+     18900
+    ],
+    [
+     1600,
+     600,
+     1150
+    ]
+   ],
+   "gate": [
+    [
+     2400,
+     0,
+     20230
+    ],
+    1100,
+    0
+   ],
+   "focus": [
+    [
+     2400,
+     1050,
+     19300
+    ],
+    [
+     2400,
+     250,
+     20300
+    ]
+   ],
+   "spawns": [
+    [
+     [
+      1000,
+      143,
+      19700
+     ],
+     "GoblinArcher"
+    ],
+    [
+     [
+      3800,
+      143,
+      19700
+     ],
+     "GoblinArcher"
+    ],
+    [
+     [
+      2000,
+      3,
+      18600
+     ],
+     "Mushroom"
+    ],
+    [
+     [
+      2400,
+      3,
+      18600
+     ],
+     "Mushroom"
+    ],
+    [
+     [
+      2800,
+      3,
+      18600
+     ],
+     "Mushroom"
+    ],
+    [
+     [
+      2000,
+      3,
+      19000
+     ],
+     "Mushroom"
+    ],
+    [
+     [
+      2400,
+      3,
+      19000
+     ],
+     "Mushroom"
+    ],
+    [
+     [
+      2800,
+      3,
+      19000
+     ],
+     "Mushroom"
+    ],
+    [
+     [
+      2200,
+      3,
+      19400
+     ],
+     "Mushroom"
+    ],
+    [
+     [
+      2600,
+      3,
+      19400
+     ],
+     "Mushroom"
+    ],
+    [
+     [
+      1700,
+      3,
+      19300
+     ],
+     "Plant"
+    ],
+    [
+     [
+      2000,
+      420,
+      19500
+     ],
+     "Bat"
+    ],
+    [
+     [
+      2900,
+      420,
+      19500
+     ],
+     "Bat"
+    ]
+   ]
+  },
+  {
+   "name": "boss",
+   "main": true,
+   "entry": [
+    [
+     2400,
+     600,
+     24900
+    ],
+    [
+     1350,
+     600,
+     1000
+    ]
+   ],
+   "gate": [
+    [
+     2400,
+     600,
+     23430
+    ],
+    1100,
+    0
+   ],
+   "focus": [
+    [
+     2400,
+     1800,
+     23900
+    ],
+    [
+     2400,
+     700,
+     25500
+    ]
+   ],
+   "spawns": [
+    [
+     [
+      1000,
+      1053,
+      25100
+     ],
+     "GoblinArcher"
+    ],
+    [
+     [
+      3800,
+      1053,
+      25100
+     ],
+     "GoblinArcher"
+    ],
+    [
+     [
+      2100,
+      1053,
+      26200
+     ],
+     "GoblinArcher"
+    ],
+    [
+     [
+      2700,
+      1053,
+      26200
+     ],
+     "GoblinArcher"
+    ],
+    [
+     [
+      2100,
+      603,
+      24800
+     ],
+     "Mushroom"
+    ],
+    [
+     [
+      2700,
+      603,
+      24800
+     ],
+     "Mushroom"
+    ],
+    [
+     [
+      2400,
+      603,
+      25200
+     ],
+     "Plant"
+    ],
+    [
+     [
+      1900,
+      1050,
+      25400
+     ],
+     "Bat"
+    ],
+    [
+     [
+      2900,
+      1050,
+      25400
+     ],
+     "Bat"
+    ]
+   ]
+  },
+  {
+   "name": "tower",
+   "main": false,
+   "entry": [
+    [
+     2400,
+     0,
+     21800
+    ],
+    [
+     1300,
+     900,
+     1250
+    ]
+   ],
+   "spawns": [
+    [
+     [
+      2920,
+      243,
+      22340
+     ],
+     "Mushroom"
+    ],
+    [
+     [
+      1880,
+      423,
+      22320
+     ],
+     "Mushroom"
+    ],
+    [
+     [
+      2400,
+      603,
+      21650
+     ],
+     "GoblinArcher"
+    ],
+    [
+     [
+      1900,
+      450,
+      21000
+     ],
+     "Bat"
+    ],
+    [
+     [
+      2950,
+      700,
+      21650
+     ],
+     "Bat"
+    ]
+   ]
+  }
+ ],
+ "return_points": [
+  [
+   0,
+   0,
+   -650
+  ],
+  [
+   0,
+   0,
+   3000
+  ],
+  [
+   1800,
+   0,
+   7600
+  ],
+  [
+   1800,
+   0,
+   10700
+  ],
+  [
+   600,
+   0,
+   11400
+  ],
+  [
+   600,
+   -250,
+   14900
+  ],
+  [
+   2400,
+   0,
+   17750
+  ],
+  [
+   2650,
+   0,
+   20800
+  ],
+  [
+   2400,
+   600,
+   21800
+  ],
+  [
+   2400,
+   600,
+   23800
+  ]
+ ],
+ "goal": [
+  2400,
+  600,
+  25500
+ ],
+ "cameras": [
+  {
+   "name": "スタート〜森の道",
+   "start": [
+    0,
+    0,
+    -1100
+   ],
+   "end": [
+    0,
+    0,
+    3600
+   ],
+   "offset": [
+    0,
+    650,
+    -1300
+   ],
+   "target": [
+    0,
+    150,
+    0
+   ]
+  },
+  {
+   "name": "右へ曲がる道",
+   "start": [
+    0,
+    0,
+    3600
+   ],
+   "end": [
+    1600,
+    0,
+    5000
+   ],
+   "offset": [
+    -300,
+    700,
+    -1300
+   ],
+   "target": [
+    0,
+    150,
+    0
+   ]
+  },
+  {
+   "name": "崖下の広場",
+   "start": [
+    1800,
+    0,
+    5200
+   ],
+   "end": [
+    1800,
+    0,
+    7300
+   ],
+   "offset": [
+    0,
+    1000,
+    -1500
+   ],
+   "target": [
+    0,
+    150,
+    200
+   ]
+  },
+  {
+   "name": "岩の道",
+   "start": [
+    1800,
+    0,
+    7300
+   ],
+   "end": [
+    1800,
+    0,
+    10350
+   ],
+   "offset": [
+    0,
+    1150,
+    -950
+   ],
+   "target": [
+    0,
+    100,
+    150
+   ]
+  },
+  {
+   "name": "橋への道",
+   "start": [
+    1800,
+    0,
+    10400
+   ],
+   "end": [
+    600,
+    0,
+    11350
+   ],
+   "offset": [
+    -200,
+    800,
+    -1200
+   ],
+   "target": [
+    0,
+    150,
+    0
+   ]
+  },
+  {
+   "name": "谷の橋（横から）",
+   "start": [
+    600,
+    0,
+    11450
+   ],
+   "end": [
+    600,
+    0,
+    13600
+   ],
+   "offset": [
+    1500,
+    600,
+    -250
+   ],
+   "target": [
+    0,
+    100,
+    0
+   ]
+  },
+  {
+   "name": "胞子の窪地（見下ろし）",
+   "start": [
+    600,
+    0,
+    13700
+   ],
+   "end": [
+    600,
+    -250,
+    16250
+   ],
+   "offset": [
+    0,
+    1500,
+    -650
+   ],
+   "target": [
+    0,
+    100,
+    150
+   ]
+  },
+  {
+   "name": "大広場への坂",
+   "start": [
+    600,
+    -250,
+    16300
+   ],
+   "end": [
+    2400,
+    0,
+    17650
+   ],
+   "offset": [
+    -300,
+    800,
+    -1200
+   ],
+   "target": [
+    0,
+    150,
+    0
+   ]
+  },
+  {
+   "name": "大広場（高めの引き）",
+   "start": [
+    2400,
+    0,
+    17700
+   ],
+   "end": [
+    2400,
+    0,
+    20150
+   ],
+   "offset": [
+    0,
+    1300,
+    -1600
+   ],
+   "target": [
+    0,
+    150,
+    200
+   ]
+  },
+  {
+   "name": "塔を登る（回り込み）",
+   "start": [
+    2400,
+    0,
+    20200
+   ],
+   "end": [
+    2400,
+    0,
+    22900
+   ],
+   "offset": [
+    0,
+    650,
+    -1300
+   ],
+   "target": [
+    0,
+    150,
+    0
+   ],
+   "orbit": {
+    "center": [
+     2400,
+     0,
+     21800
+    ],
+    "distance": 650,
+    "height": 550,
+    "top_height": 570
+   }
+  },
+  {
+   "name": "ボスの闘技場",
+   "start": [
+    2400,
+    600,
+    23400
+   ],
+   "end": [
+    2400,
+    600,
+    26300
+   ],
+   "offset": [
+    0,
+    1400,
+    -1700
+   ],
+   "target": [
+    0,
+    150,
+    250
+   ]
+  }
+ ],
+ "placements": [
+  {
+   "asset": "Pine_5",
+   "position": [
+    1852.2,
+    1089.1,
+    2139.5
+   ],
+   "height": 748.7,
+   "role": "forest"
+  },
+  {
+   "asset": "Pine_5",
+   "position": [
+    954.1,
+    1477.6,
+    23461.1
+   ],
+   "height": 714.0,
+   "role": "forest"
+  },
+  {
+   "asset": "Pine_5",
+   "position": [
+    -1595.2,
+    652.5,
+    15310.6
+   ],
+   "height": 919.5,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_5",
+   "position": [
+    99.7,
+    929.1,
+    21279.3
+   ],
+   "height": 654.1,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_3",
+   "position": [
+    -1597.3,
+    864.0,
+    3009.0
+   ],
+   "height": 950.3,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_5",
+   "position": [
+    599.5,
+    890.9,
+    22133.3
+   ],
+   "height": 710.5,
+   "role": "forest"
+  },
+  {
+   "asset": "Pine_5",
+   "position": [
+    1544.1,
+    1082.6,
+    1903.8
+   ],
+   "height": 939.8,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_5",
+   "position": [
+    -1528.6,
+    899.9,
+    -714.4
+   ],
+   "height": 792.4,
+   "role": "forest"
+  },
+  {
+   "asset": "Pine_5",
+   "position": [
+    344.9,
+    933.7,
+    21045.0
+   ],
+   "height": 706.1,
+   "role": "forest"
+  },
+  {
+   "asset": "Pine_5",
+   "position": [
+    -1607.0,
+    879.7,
+    3309.6
+   ],
+   "height": 912.8,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_5",
+   "position": [
+    404.3,
+    934.5,
+    20961.0
+   ],
+   "height": 878.2,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_5",
+   "position": [
+    2742.8,
+    822.1,
+    7913.2
+   ],
+   "height": 692.8,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_3",
+   "position": [
+    -1496.6,
+    905.2,
+    -959.2
+   ],
+   "height": 847.8,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_5",
+   "position": [
+    2635.1,
+    992.6,
+    16789.6
+   ],
+   "height": 878.9,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_5",
+   "position": [
+    1294.2,
+    973.2,
+    2217.9
+   ],
+   "height": 888.1,
+   "role": "forest"
+  },
+  {
+   "asset": "Pine_5",
+   "position": [
+    4291.4,
+    1107.7,
+    17139.1
+   ],
+   "height": 933.3,
+   "role": "forest"
+  },
+  {
+   "asset": "Pine_5",
+   "position": [
+    1881.5,
+    1500.8,
+    27043.5
+   ],
+   "height": 865.1,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_5",
+   "position": [
+    662.3,
+    945.5,
+    -1733.0
+   ],
+   "height": 927.2,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_5",
+   "position": [
+    -61.0,
+    919.8,
+    7088.9
+   ],
+   "height": 981.1,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_3",
+   "position": [
+    1364.2,
+    982.3,
+    3896.9
+   ],
+   "height": 973.4,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_5",
+   "position": [
+    -352.4,
+    917.8,
+    11588.0
+   ],
+   "height": 821.8,
+   "role": "forest"
+  },
+  {
+   "asset": "Pine_5",
+   "position": [
+    -1414.2,
+    607.8,
+    16385.6
+   ],
+   "height": 939.6,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_5",
+   "position": [
+    5551.5,
+    1029.3,
+    18852.0
+   ],
+   "height": 997.6,
+   "role": "forest"
+  },
+  {
+   "asset": "Pine_5",
+   "position": [
+    -1.9,
+    926.8,
+    7907.1
+   ],
+   "height": 808.1,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_5",
+   "position": [
+    4768.1,
+    1358.6,
+    23454.6
+   ],
+   "height": 836.0,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_5",
+   "position": [
+    -833.0,
+    931.2,
+    1843.3
+   ],
+   "height": 928.3,
+   "role": "forest"
+  },
+  {
+   "asset": "Pine_5",
+   "position": [
+    -219.8,
+    879.5,
+    18582.7
+   ],
+   "height": 881.2,
+   "role": "forest"
+  },
+  {
+   "asset": "Pine_5",
+   "position": [
+    1700.9,
+    892.3,
+    13612.0
+   ],
+   "height": 700.5,
+   "role": "forest"
+  },
+  {
+   "asset": "Pine_5",
+   "position": [
+    -1529.9,
+    922.4,
+    1631.8
+   ],
+   "height": 693.7,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_5",
+   "position": [
+    4181.7,
+    790.5,
+    7534.2
+   ],
+   "height": 989.2,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_3",
+   "position": [
+    3921.5,
+    908.9,
+    20194.5
+   ],
+   "height": 967.4,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_3",
+   "position": [
+    1500.9,
+    928.1,
+    3371.8
+   ],
+   "height": 723.0,
+   "role": "forest"
+  },
+  {
+   "asset": "Pine_5",
+   "position": [
+    1728.2,
+    1026.3,
+    -529.0
+   ],
+   "height": 779.6,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_5",
+   "position": [
+    265.2,
+    871.8,
+    9559.9
+   ],
+   "height": 794.9,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_5",
+   "position": [
+    4431.8,
+    907.0,
+    19653.2
+   ],
+   "height": 791.1,
+   "role": "forest"
+  },
+  {
+   "asset": "Pine_5",
+   "position": [
+    4719.3,
+    1062.7,
+    17727.2
+   ],
+   "height": 850.7,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_5",
+   "position": [
+    924.2,
+    866.8,
+    7998.2
+   ],
+   "height": 919.8,
+   "role": "forest"
+  },
+  {
+   "asset": "Pine_5",
+   "position": [
+    4860.4,
+    1390.3,
+    24746.1
+   ],
+   "height": 652.6,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_5",
+   "position": [
+    4466.7,
+    852.2,
+    6449.0
+   ],
+   "height": 707.9,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_3",
+   "position": [
+    987.5,
+    1515.1,
+    26410.3
+   ],
+   "height": 852.9,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_3",
+   "position": [
+    1435.1,
+    1002.4,
+    2246.3
+   ],
+   "height": 852.6,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_3",
+   "position": [
+    4177.0,
+    1401.3,
+    25973.4
+   ],
+   "height": 821.5,
+   "role": "forest"
+  },
+  {
+   "asset": "Pine_5",
+   "position": [
+    1011.3,
+    831.0,
+    9683.0
+   ],
+   "height": 896.3,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_3",
+   "position": [
+    2392.1,
+    817.8,
+    11481.0
+   ],
+   "height": 902.3,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_3",
+   "position": [
+    285.3,
+    892.9,
+    17945.4
+   ],
+   "height": 933.2,
+   "role": "forest"
+  },
+  {
+   "asset": "Pine_5",
+   "position": [
+    1486.9,
+    1027.4,
+    346.1
+   ],
+   "height": 814.9,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_5",
+   "position": [
+    2730.0,
+    804.6,
+    9106.4
+   ],
+   "height": 738.4,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_5",
+   "position": [
+    3377.1,
+    906.6,
+    5032.3
+   ],
+   "height": 736.7,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_5",
+   "position": [
+    -2188.1,
+    892.2,
+    -882.8
+   ],
+   "height": 884.4,
+   "role": "forest"
+  },
+  {
+   "asset": "Pine_5",
+   "position": [
+    1773.1,
+    999.4,
+    4005.9
+   ],
+   "height": 817.9,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_5",
+   "position": [
+    -1499.4,
+    932.3,
+    4182.6
+   ],
+   "height": 713.7,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_5",
+   "position": [
+    1176.8,
+    1522.1,
+    26619.7
+   ],
+   "height": 978.2,
+   "role": "forest"
+  },
+  {
+   "asset": "Pine_5",
+   "position": [
+    3828.4,
+    839.5,
+    7107.6
+   ],
+   "height": 930.1,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_5",
+   "position": [
+    -285.1,
+    933.1,
+    22055.5
+   ],
+   "height": 756.4,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_5",
+   "position": [
+    31.7,
+    894.4,
+    19624.5
+   ],
+   "height": 726.9,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_5",
+   "position": [
+    1553.8,
+    887.0,
+    13399.1
+   ],
+   "height": 937.1,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_3",
+   "position": [
+    2010.3,
+    1042.9,
+    3645.2
+   ],
+   "height": 816.7,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_5",
+   "position": [
+    4688.2,
+    1041.5,
+    17868.4
+   ],
+   "height": 801.4,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_5",
+   "position": [
+    4481.3,
+    1396.6,
+    24777.5
+   ],
+   "height": 688.6,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_5",
+   "position": [
+    -1412.6,
+    917.4,
+    521.6
+   ],
+   "height": 757.6,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_5",
+   "position": [
+    1478.4,
+    1013.2,
+    2241.5
+   ],
+   "height": 694.4,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_5",
+   "position": [
+    4661.6,
+    1409.3,
+    24520.9
+   ],
+   "height": 820.5,
+   "role": "forest"
+  },
+  {
+   "asset": "Pine_5",
+   "position": [
+    4979.7,
+    999.7,
+    18837.9
+   ],
+   "height": 883.8,
+   "role": "forest"
+  },
+  {
+   "asset": "Pine_5",
+   "position": [
+    -1659.8,
+    900.3,
+    3527.6
+   ],
+   "height": 928.2,
+   "role": "forest"
+  },
+  {
+   "asset": "Pine_5",
+   "position": [
+    3198.8,
+    806.4,
+    7807.9
+   ],
+   "height": 730.8,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_5",
+   "position": [
+    1323.4,
+    836.7,
+    14002.8
+   ],
+   "height": 709.3,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_3",
+   "position": [
+    -291.1,
+    946.6,
+    7244.5
+   ],
+   "height": 941.8,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_5",
+   "position": [
+    4919.8,
+    885.8,
+    21816.4
+   ],
+   "height": 788.4,
+   "role": "forest"
+  },
+  {
+   "asset": "Pine_5",
+   "position": [
+    470.5,
+    939.0,
+    20656.4
+   ],
+   "height": 695.3,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_5",
+   "position": [
+    1219.2,
+    921.6,
+    -955.2
+   ],
+   "height": 686.8,
+   "role": "forest"
+  },
+  {
+   "asset": "Pine_5",
+   "position": [
+    -1075.1,
+    744.3,
+    13900.7
+   ],
+   "height": 991.4,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_5",
+   "position": [
+    -1434.5,
+    896.3,
+    -1838.0
+   ],
+   "height": 732.4,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_5",
+   "position": [
+    -841.5,
+    630.8,
+    14644.7
+   ],
+   "height": 959.2,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_3",
+   "position": [
+    -1464.0,
+    869.6,
+    3476.5
+   ],
+   "height": 853.4,
+   "role": "forest"
+  },
+  {
+   "asset": "Pine_5",
+   "position": [
+    -1174.1,
+    906.1,
+    -1348.3
+   ],
+   "height": 937.7,
+   "role": "forest"
+  },
+  {
+   "asset": "Pine_5",
+   "position": [
+    4009.8,
+    852.9,
+    6712.1
+   ],
+   "height": 998.3,
+   "role": "forest"
+  },
+  {
+   "asset": "Pine_5",
+   "position": [
+    -1402.1,
+    877.2,
+    -7.5
+   ],
+   "height": 709.5,
+   "role": "forest"
+  },
+  {
+   "asset": "Pine_5",
+   "position": [
+    2699.9,
+    957.1,
+    4543.2
+   ],
+   "height": 674.5,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_5",
+   "position": [
+    -21.1,
+    890.4,
+    18109.9
+   ],
+   "height": 800.1,
+   "role": "forest"
+  },
+  {
+   "asset": "Pine_5",
+   "position": [
+    2384.7,
+    725.7,
+    16039.8
+   ],
+   "height": 931.3,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_5",
+   "position": [
+    9.6,
+    920.7,
+    7230.9
+   ],
+   "height": 817.8,
+   "role": "forest"
+  },
+  {
+   "asset": "Pine_5",
+   "position": [
+    362.7,
+    926.0,
+    -2115.7
+   ],
+   "height": 931.7,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_5",
+   "position": [
+    -765.5,
+    908.6,
+    -1630.7
+   ],
+   "height": 886.9,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_3",
+   "position": [
+    1191.4,
+    1568.1,
+    27377.3
+   ],
+   "height": 835.6,
+   "role": "forest"
+  },
+  {
+   "asset": "Pine_5",
+   "position": [
+    4856.6,
+    1390.0,
+    24863.5
+   ],
+   "height": 652.2,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_3",
+   "position": [
+    179.2,
+    645.0,
+    17156.0
+   ],
+   "height": 709.1,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_5",
+   "position": [
+    4678.4,
+    939.3,
+    18652.6
+   ],
+   "height": 796.6,
+   "role": "forest"
+  },
+  {
+   "asset": "Pine_5",
+   "position": [
+    1518.3,
+    932.7,
+    4117.9
+   ],
+   "height": 963.4,
+   "role": "forest"
+  },
+  {
+   "asset": "Pine_5",
+   "position": [
+    -479.8,
+    955.3,
+    5860.5
+   ],
+   "height": 968.4,
+   "role": "forest"
+  },
+  {
+   "asset": "Pine_5",
+   "position": [
+    2074.4,
+    1479.7,
+    26955.8
+   ],
+   "height": 672.3,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_5",
+   "position": [
+    2628.9,
+    819.1,
+    7942.6
+   ],
+   "height": 865.6,
+   "role": "forest"
+  },
+  {
+   "asset": "Pine_5",
+   "position": [
+    -90.6,
+    1598.9,
+    23649.7
+   ],
+   "height": 848.6,
+   "role": "forest"
+  },
+  {
+   "asset": "Pine_5",
+   "position": [
+    2567.5,
+    802.2,
+    8494.0
+   ],
+   "height": 918.8,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_3",
+   "position": [
+    4570.8,
+    1003.3,
+    18001.5
+   ],
+   "height": 681.5,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_5",
+   "position": [
+    4687.4,
+    1402.8,
+    23870.6
+   ],
+   "height": 771.6,
+   "role": "forest"
+  },
+  {
+   "asset": "Pine_5",
+   "position": [
+    -1007.6,
+    605.0,
+    16121.2
+   ],
+   "height": 855.7,
+   "role": "forest"
+  },
+  {
+   "asset": "Pine_5",
+   "position": [
+    3971.3,
+    1048.2,
+    17309.4
+   ],
+   "height": 914.0,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_3",
+   "position": [
+    -462.9,
+    946.8,
+    6142.1
+   ],
+   "height": 751.7,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_3",
+   "position": [
+    1151.4,
+    1000.2,
+    632.5
+   ],
+   "height": 762.2,
+   "role": "forest"
+  },
+  {
+   "asset": "Pine_5",
+   "position": [
+    4799.5,
+    987.5,
+    20396.9
+   ],
+   "height": 683.4,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_5",
+   "position": [
+    3225.9,
+    923.2,
+    4855.2
+   ],
+   "height": 830.4,
+   "role": "forest"
+  },
+  {
+   "asset": "Pine_5",
+   "position": [
+    493.7,
+    889.3,
+    19949.3
+   ],
+   "height": 859.8,
+   "role": "forest"
+  },
+  {
+   "asset": "Pine_5",
+   "position": [
+    95.8,
+    896.2,
+    5421.8
+   ],
+   "height": 925.8,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_5",
+   "position": [
+    -1357.0,
+    663.3,
+    14844.6
+   ],
+   "height": 908.7,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_5",
+   "position": [
+    201.3,
+    886.1,
+    10475.3
+   ],
+   "height": 658.8,
+   "role": "forest"
+  },
+  {
+   "asset": "Pine_5",
+   "position": [
+    -929.2,
+    609.3,
+    16293.2
+   ],
+   "height": 657.4,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_3",
+   "position": [
+    760.6,
+    952.2,
+    -1865.9
+   ],
+   "height": 903.0,
+   "role": "forest"
+  },
+  {
+   "asset": "Pine_5",
+   "position": [
+    2570.7,
+    811.1,
+    7941.5
+   ],
+   "height": 859.9,
+   "role": "forest"
+  },
+  {
+   "asset": "Pine_5",
+   "position": [
+    3573.1,
+    1052.7,
+    17093.6
+   ],
+   "height": 822.6,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_5",
+   "position": [
+    2870.2,
+    754.2,
+    14727.7
+   ],
+   "height": 858.6,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_5",
+   "position": [
+    610.3,
+    1531.6,
+    26012.5
+   ],
+   "height": 770.6,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_5",
+   "position": [
+    3857.2,
+    955.1,
+    20525.1
+   ],
+   "height": 814.7,
+   "role": "forest"
+  },
+  {
+   "asset": "Pine_5",
+   "position": [
+    1802.9,
+    889.6,
+    13500.5
+   ],
+   "height": 821.6,
+   "role": "forest"
+  },
+  {
+   "asset": "Pine_5",
+   "position": [
+    4144.8,
+    857.3,
+    6542.1
+   ],
+   "height": 954.4,
+   "role": "forest"
+  },
+  {
+   "asset": "Pine_5",
+   "position": [
+    -556.1,
+    965.3,
+    7493.2
+   ],
+   "height": 772.0,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_5",
+   "position": [
+    2875.6,
+    802.4,
+    8327.2
+   ],
+   "height": 971.4,
+   "role": "forest"
+  },
+  {
+   "asset": "Pine_5",
+   "position": [
+    -1302.2,
+    698.0,
+    14148.6
+   ],
+   "height": 737.9,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_3",
+   "position": [
+    550.7,
+    912.9,
+    22233.7
+   ],
+   "height": 955.6,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_3",
+   "position": [
+    -65.2,
+    897.0,
+    19910.0
+   ],
+   "height": 771.0,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_5",
+   "position": [
+    4494.6,
+    883.7,
+    5290.4
+   ],
+   "height": 847.4,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_5",
+   "position": [
+    -1913.7,
+    894.2,
+    2337.7
+   ],
+   "height": 889.6,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_5",
+   "position": [
+    744.1,
+    1527.0,
+    26183.3
+   ],
+   "height": 715.2,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_3",
+   "position": [
+    -1507.9,
+    920.6,
+    3904.8
+   ],
+   "height": 950.5,
+   "role": "forest"
+  },
+  {
+   "asset": "Pine_5",
+   "position": [
+    4216.8,
+    910.0,
+    4793.1
+   ],
+   "height": 878.3,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_5",
+   "position": [
+    4581.6,
+    1414.2,
+    23881.5
+   ],
+   "height": 899.3,
+   "role": "forest"
+  },
+  {
+   "asset": "Pine_5",
+   "position": [
+    -1228.3,
+    877.7,
+    3760.9
+   ],
+   "height": 878.4,
+   "role": "forest"
+  },
+  {
+   "asset": "Pine_5",
+   "position": [
+    -2038.1,
+    885.9,
+    2619.6
+   ],
+   "height": 705.4,
+   "role": "forest"
+  },
+  {
+   "asset": "Pine_5",
+   "position": [
+    2504.0,
+    734.1,
+    15875.1
+   ],
+   "height": 690.5,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_3",
+   "position": [
+    -1.2,
+    928.9,
+    21493.0
+   ],
+   "height": 895.1,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_5",
+   "position": [
+    -292.5,
+    944.9,
+    7149.1
+   ],
+   "height": 935.7,
+   "role": "forest"
+  },
+  {
+   "asset": "Pine_5",
+   "position": [
+    2359.6,
+    676.9,
+    15181.5
+   ],
+   "height": 719.5,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_3",
+   "position": [
+    -338.1,
+    872.8,
+    19051.7
+   ],
+   "height": 669.4,
+   "role": "forest"
+  },
+  {
+   "asset": "Pine_5",
+   "position": [
+    1555.2,
+    886.7,
+    13385.0
+   ],
+   "height": 925.7,
+   "role": "forest"
+  },
+  {
+   "asset": "Pine_5",
+   "position": [
+    1371.3,
+    934.4,
+    4040.0
+   ],
+   "height": 800.3,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_5",
+   "position": [
+    -1837.8,
+    903.6,
+    71.0
+   ],
+   "height": 752.9,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_5",
+   "position": [
+    4302.0,
+    1010.7,
+    17698.7
+   ],
+   "height": 674.3,
+   "role": "forest"
+  },
+  {
+   "asset": "Pine_5",
+   "position": [
+    -693.0,
+    888.9,
+    1459.4
+   ],
+   "height": 904.1,
+   "role": "forest"
+  },
+  {
+   "asset": "Pine_5",
+   "position": [
+    2325.5,
+    698.7,
+    14651.3
+   ],
+   "height": 822.5,
+   "role": "forest"
+  },
+  {
+   "asset": "Pine_5",
+   "position": [
+    -830.6,
+    974.6,
+    6972.4
+   ],
+   "height": 754.8,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_5",
+   "position": [
+    -1944.9,
+    632.0,
+    15734.9
+   ],
+   "height": 715.8,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_5",
+   "position": [
+    429.6,
+    1560.1,
+    23557.6
+   ],
+   "height": 716.1,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_3",
+   "position": [
+    -885.5,
+    577.9,
+    17217.8
+   ],
+   "height": 825.3,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_5",
+   "position": [
+    1574.9,
+    1502.1,
+    26817.2
+   ],
+   "height": 955.6,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_3",
+   "position": [
+    -1823.6,
+    893.1,
+    3140.4
+   ],
+   "height": 682.0,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_5",
+   "position": [
+    270.7,
+    1577.2,
+    25659.2
+   ],
+   "height": 781.3,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_5",
+   "position": [
+    3903.6,
+    864.7,
+    6004.5
+   ],
+   "height": 965.2,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_5",
+   "position": [
+    3424.2,
+    980.8,
+    4226.6
+   ],
+   "height": 718.4,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_3",
+   "position": [
+    113.9,
+    1582.4,
+    25165.5
+   ],
+   "height": 694.8,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_5",
+   "position": [
+    4741.6,
+    1395.3,
+    25315.2
+   ],
+   "height": 741.0,
+   "role": "forest"
+  },
+  {
+   "asset": "CommonTree_3",
+   "position": [
+    -17.1,
+    903.3,
+    20360.1
+   ],
+   "height": 688.4,
+   "role": "forest"
+  },
+  {
+   "asset": "Bush_Common_Flowers",
+   "position": [
+    1266.9,
+    234.4,
+    17866.5
+   ],
+   "height": 134.9,
+   "role": "edge_bush"
+  },
+  {
+   "asset": "Bush_Common",
+   "position": [
+    957.5,
+    -5.0,
+    11448.5
+   ],
+   "height": 178.5,
+   "role": "edge_bush"
+  },
+  {
+   "asset": "Grass_Wispy_Short",
+   "position": [
+    648.0,
+    0.0,
+    4223.6
+   ],
+   "height": 82.0,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Grass_Common_Short",
+   "position": [
+    3329.0,
+    105.4,
+    17788.3
+   ],
+   "height": 68.3,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Grass_Common_Tall",
+   "position": [
+    257.3,
+    0.0,
+    -1026.0
+   ],
+   "height": 58.6,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Grass_Common_Short",
+   "position": [
+    -288.5,
+    148.4,
+    566.8
+   ],
+   "height": 66.5,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Fern_1",
+   "position": [
+    923.0,
+    598.0,
+    24430.7
+   ],
+   "height": 111.1,
+   "role": "edge_fern"
+  },
+  {
+   "asset": "Grass_Common_Tall",
+   "position": [
+    791.6,
+    0.0,
+    18542.1
+   ],
+   "height": 61.7,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Flower_3_Group",
+   "position": [
+    311.8,
+    256.1,
+    1181.4
+   ],
+   "height": 49.5,
+   "role": "edge_flower"
+  },
+  {
+   "asset": "Grass_Common_Tall",
+   "position": [
+    -940.8,
+    0.0,
+    3208.9
+   ],
+   "height": 55.2,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Grass_Common_Short",
+   "position": [
+    1195.4,
+    21.4,
+    21204.6
+   ],
+   "height": 64.1,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Grass_Wispy_Short",
+   "position": [
+    -790.9,
+    0.0,
+    3342.5
+   ],
+   "height": 76.6,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Fern_1",
+   "position": [
+    3865.4,
+    598.0,
+    24328.5
+   ],
+   "height": 98.1,
+   "role": "edge_fern"
+  },
+  {
+   "asset": "Grass_Wispy_Short",
+   "position": [
+    1066.3,
+    223.7,
+    21399.5
+   ],
+   "height": 48.5,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Grass_Wispy_Short",
+   "position": [
+    -9.0,
+    90.2,
+    -1116.8
+   ],
+   "height": 54.4,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Bush_Common_Flowers",
+   "position": [
+    3468.1,
+    176.7,
+    17844.3
+   ],
+   "height": 114.5,
+   "role": "edge_bush"
+  },
+  {
+   "asset": "Grass_Common_Short",
+   "position": [
+    1789.2,
+    -81.6,
+    15436.1
+   ],
+   "height": 63.2,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Fern_1",
+   "position": [
+    910.1,
+    160.6,
+    18210.5
+   ],
+   "height": 84.5,
+   "role": "edge_fern"
+  },
+  {
+   "asset": "Fern_1",
+   "position": [
+    -500.8,
+    -252.0,
+    15528.0
+   ],
+   "height": 112.3,
+   "role": "edge_fern"
+  },
+  {
+   "asset": "Flower_3_Group",
+   "position": [
+    424.6,
+    0.0,
+    3896.7
+   ],
+   "height": 52.4,
+   "role": "edge_flower"
+  },
+  {
+   "asset": "Fern_1",
+   "position": [
+    -186.6,
+    -252.0,
+    16090.0
+   ],
+   "height": 73.6,
+   "role": "edge_fern"
+  },
+  {
+   "asset": "Fern_1",
+   "position": [
+    881.0,
+    118.0,
+    18267.0
+   ],
+   "height": 86.1,
+   "role": "edge_fern"
+  },
+  {
+   "asset": "Grass_Common_Tall",
+   "position": [
+    2658.1,
+    0.0,
+    6983.8
+   ],
+   "height": 83.8,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Bush_Common",
+   "position": [
+    1040.6,
+    83.0,
+    7143.9
+   ],
+   "height": 148.0,
+   "role": "edge_bush"
+  },
+  {
+   "asset": "Grass_Common_Short",
+   "position": [
+    1323.8,
+    219.2,
+    11394.3
+   ],
+   "height": 72.2,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Grass_Wispy_Short",
+   "position": [
+    964.7,
+    142.9,
+    4980.7
+   ],
+   "height": 61.3,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Bush_Common_Flowers",
+   "position": [
+    379.7,
+    22.4,
+    3699.1
+   ],
+   "height": 116.6,
+   "role": "edge_bush"
+  },
+  {
+   "asset": "Grass_Common_Tall",
+   "position": [
+    1539.0,
+    0.0,
+    10218.2
+   ],
+   "height": 46.9,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Grass_Wispy_Short",
+   "position": [
+    664.0,
+    157.5,
+    18992.7
+   ],
+   "height": 83.5,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Fern_1",
+   "position": [
+    2633.8,
+    -2.0,
+    17615.2
+   ],
+   "height": 74.4,
+   "role": "edge_fern"
+  },
+  {
+   "asset": "Grass_Common_Short",
+   "position": [
+    1485.1,
+    77.5,
+    9232.2
+   ],
+   "height": 73.8,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Fern_1",
+   "position": [
+    3836.4,
+    -2.0,
+    18268.0
+   ],
+   "height": 116.9,
+   "role": "edge_fern"
+  },
+  {
+   "asset": "Bush_Common",
+   "position": [
+    395.0,
+    -255.0,
+    16385.1
+   ],
+   "height": 173.4,
+   "role": "edge_bush"
+  },
+  {
+   "asset": "Grass_Wispy_Short",
+   "position": [
+    1213.4,
+    187.0,
+    10640.5
+   ],
+   "height": 46.8,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Bush_Common",
+   "position": [
+    -89.9,
+    71.6,
+    -1110.3
+   ],
+   "height": 137.2,
+   "role": "edge_bush"
+  },
+  {
+   "asset": "Fern_1",
+   "position": [
+    685.2,
+    26.6,
+    16911.7
+   ],
+   "height": 82.0,
+   "role": "edge_fern"
+  },
+  {
+   "asset": "Fern_1",
+   "position": [
+    857.8,
+    -245.7,
+    14604.3
+   ],
+   "height": 114.2,
+   "role": "edge_fern"
+  },
+  {
+   "asset": "Grass_Common_Tall",
+   "position": [
+    -772.5,
+    0.0,
+    3406.3
+   ],
+   "height": 50.4,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Flower_3_Group",
+   "position": [
+    -375.8,
+    -110.8,
+    14974.3
+   ],
+   "height": 55.9,
+   "role": "edge_flower"
+  },
+  {
+   "asset": "Bush_Common",
+   "position": [
+    2014.8,
+    -5.0,
+    10550.8
+   ],
+   "height": 171.0,
+   "role": "edge_bush"
+  },
+  {
+   "asset": "Grass_Wispy_Short",
+   "position": [
+    423.9,
+    -37.2,
+    16591.3
+   ],
+   "height": 67.4,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Fern_1",
+   "position": [
+    712.0,
+    222.1,
+    -859.8
+   ],
+   "height": 119.5,
+   "role": "edge_fern"
+  },
+  {
+   "asset": "Grass_Common_Short",
+   "position": [
+    -319.6,
+    285.0,
+    648.8
+   ],
+   "height": 52.3,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Grass_Common_Short",
+   "position": [
+    3928.8,
+    628.5,
+    24439.8
+   ],
+   "height": 77.9,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Fern_1",
+   "position": [
+    1050.5,
+    49.7,
+    21961.1
+   ],
+   "height": 71.9,
+   "role": "edge_fern"
+  },
+  {
+   "asset": "Grass_Common_Short",
+   "position": [
+    1313.3,
+    2.9,
+    17899.6
+   ],
+   "height": 62.9,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Bush_Common",
+   "position": [
+    1110.6,
+    -5.0,
+    7081.2
+   ],
+   "height": 148.5,
+   "role": "edge_bush"
+  },
+  {
+   "asset": "Fern_1",
+   "position": [
+    3182.0,
+    131.8,
+    17717.7
+   ],
+   "height": 81.1,
+   "role": "edge_fern"
+  },
+  {
+   "asset": "Grass_Wispy_Short",
+   "position": [
+    2038.3,
+    0.0,
+    8313.9
+   ],
+   "height": 69.4,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Grass_Common_Tall",
+   "position": [
+    384.4,
+    0.0,
+    13869.9
+   ],
+   "height": 82.5,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Grass_Common_Short",
+   "position": [
+    3703.7,
+    26.8,
+    21444.1
+   ],
+   "height": 75.7,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Flower_3_Group",
+   "position": [
+    3071.6,
+    187.5,
+    20133.9
+   ],
+   "height": 68.5,
+   "role": "edge_flower"
+  },
+  {
+   "asset": "Fern_1",
+   "position": [
+    883.7,
+    -252.0,
+    16305.1
+   ],
+   "height": 110.5,
+   "role": "edge_fern"
+  },
+  {
+   "asset": "Flower_3_Group",
+   "position": [
+    1780.7,
+    -3.6,
+    15277.1
+   ],
+   "height": 53.3,
+   "role": "edge_flower"
+  },
+  {
+   "asset": "Flower_3_Group",
+   "position": [
+    1355.1,
+    0.0,
+    5169.8
+   ],
+   "height": 62.5,
+   "role": "edge_flower"
+  },
+  {
+   "asset": "Bush_Common_Flowers",
+   "position": [
+    692.6,
+    -5.0,
+    -787.0
+   ],
+   "height": 118.8,
+   "role": "edge_bush"
+  },
+  {
+   "asset": "Fern_1",
+   "position": [
+    -249.0,
+    -2.0,
+    1539.6
+   ],
+   "height": 94.3,
+   "role": "edge_fern"
+  },
+  {
+   "asset": "Grass_Common_Short",
+   "position": [
+    2126.8,
+    135.2,
+    7896.5
+   ],
+   "height": 73.3,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Grass_Wispy_Short",
+   "position": [
+    1250.1,
+    689.7,
+    23833.0
+   ],
+   "height": 66.4,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Flower_3_Group",
+   "position": [
+    3044.3,
+    145.2,
+    22972.3
+   ],
+   "height": 64.9,
+   "role": "edge_flower"
+  },
+  {
+   "asset": "Grass_Common_Short",
+   "position": [
+    1430.2,
+    -119.0,
+    16773.8
+   ],
+   "height": 62.6,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Fern_1",
+   "position": [
+    414.5,
+    -252.0,
+    16426.5
+   ],
+   "height": 109.2,
+   "role": "edge_fern"
+  },
+  {
+   "asset": "Fern_1",
+   "position": [
+    1363.1,
+    260.9,
+    10415.2
+   ],
+   "height": 79.0,
+   "role": "edge_fern"
+  },
+  {
+   "asset": "Fern_1",
+   "position": [
+    311.0,
+    250.4,
+    930.4
+   ],
+   "height": 81.8,
+   "role": "edge_fern"
+  },
+  {
+   "asset": "Fern_1",
+   "position": [
+    1272.4,
+    598.0,
+    25930.1
+   ],
+   "height": 108.6,
+   "role": "edge_fern"
+  },
+  {
+   "asset": "Grass_Common_Short",
+   "position": [
+    705.4,
+    45.9,
+    2456.9
+   ],
+   "height": 48.9,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Fern_1",
+   "position": [
+    -12.3,
+    -117.7,
+    14707.6
+   ],
+   "height": 93.5,
+   "role": "edge_fern"
+  },
+  {
+   "asset": "Grass_Common_Short",
+   "position": [
+    -644.5,
+    217.4,
+    -920.0
+   ],
+   "height": 68.3,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Grass_Common_Tall",
+   "position": [
+    -660.3,
+    0.0,
+    3533.1
+   ],
+   "height": 79.0,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Fern_1",
+   "position": [
+    755.7,
+    -2.0,
+    6923.2
+   ],
+   "height": 105.7,
+   "role": "edge_fern"
+  },
+  {
+   "asset": "Fern_1",
+   "position": [
+    -289.6,
+    152.3,
+    1930.2
+   ],
+   "height": 89.7,
+   "role": "edge_fern"
+  },
+  {
+   "asset": "Grass_Wispy_Short",
+   "position": [
+    -226.4,
+    168.8,
+    3790.0
+   ],
+   "height": 56.0,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Flower_3_Group",
+   "position": [
+    554.9,
+    -61.9,
+    16735.3
+   ],
+   "height": 67.3,
+   "role": "edge_flower"
+  },
+  {
+   "asset": "Bush_Common",
+   "position": [
+    1746.5,
+    595.0,
+    23549.2
+   ],
+   "height": 138.0,
+   "role": "edge_bush"
+  },
+  {
+   "asset": "Bush_Common",
+   "position": [
+    352.3,
+    -5.0,
+    3741.6
+   ],
+   "height": 153.8,
+   "role": "edge_bush"
+  },
+  {
+   "asset": "Grass_Wispy_Short",
+   "position": [
+    1453.0,
+    223.0,
+    9052.4
+   ],
+   "height": 66.8,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Fern_1",
+   "position": [
+    2918.9,
+    -2.0,
+    17714.6
+   ],
+   "height": 75.8,
+   "role": "edge_fern"
+  },
+  {
+   "asset": "Fern_1",
+   "position": [
+    -734.7,
+    -2.0,
+    -737.1
+   ],
+   "height": 70.2,
+   "role": "edge_fern"
+  },
+  {
+   "asset": "Fern_1",
+   "position": [
+    1257.4,
+    814.8,
+    23788.3
+   ],
+   "height": 89.9,
+   "role": "edge_fern"
+  },
+  {
+   "asset": "Flower_3_Group",
+   "position": [
+    775.4,
+    788.7,
+    24692.2
+   ],
+   "height": 46.7,
+   "role": "edge_flower"
+  },
+  {
+   "asset": "Grass_Common_Tall",
+   "position": [
+    897.3,
+    0.0,
+    2798.5
+   ],
+   "height": 84.7,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Fern_1",
+   "position": [
+    -872.4,
+    -2.0,
+    2723.2
+   ],
+   "height": 119.4,
+   "role": "edge_fern"
+  },
+  {
+   "asset": "Grass_Common_Tall",
+   "position": [
+    310.7,
+    251.3,
+    1532.6
+   ],
+   "height": 55.7,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Fern_1",
+   "position": [
+    816.6,
+    -49.1,
+    16988.6
+   ],
+   "height": 98.5,
+   "role": "edge_fern"
+  },
+  {
+   "asset": "Grass_Wispy_Short",
+   "position": [
+    845.8,
+    0.0,
+    19359.7
+   ],
+   "height": 54.6,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Fern_1",
+   "position": [
+    990.4,
+    -2.0,
+    11461.2
+   ],
+   "height": 91.3,
+   "role": "edge_fern"
+  },
+  {
+   "asset": "Bush_Common",
+   "position": [
+    936.6,
+    26.5,
+    14559.9
+   ],
+   "height": 142.8,
+   "role": "edge_bush"
+  },
+  {
+   "asset": "Flower_3_Group",
+   "position": [
+    3720.6,
+    0.0,
+    21757.4
+   ],
+   "height": 65.1,
+   "role": "edge_flower"
+  },
+  {
+   "asset": "Flower_3_Group",
+   "position": [
+    2886.0,
+    0.0,
+    5587.9
+   ],
+   "height": 63.5,
+   "role": "edge_flower"
+  },
+  {
+   "asset": "Fern_1",
+   "position": [
+    291.7,
+    163.4,
+    1065.1
+   ],
+   "height": 107.6,
+   "role": "edge_fern"
+  },
+  {
+   "asset": "Fern_1",
+   "position": [
+    1247.8,
+    -2.0,
+    18021.9
+   ],
+   "height": 108.4,
+   "role": "edge_fern"
+  },
+  {
+   "asset": "Bush_Common",
+   "position": [
+    -206.2,
+    24.1,
+    -1084.1
+   ],
+   "height": 178.2,
+   "role": "edge_bush"
+  },
+  {
+   "asset": "Grass_Common_Short",
+   "position": [
+    3016.7,
+    0.0,
+    20678.0
+   ],
+   "height": 45.8,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Fern_1",
+   "position": [
+    3712.8,
+    598.0,
+    24103.5
+   ],
+   "height": 112.8,
+   "role": "edge_fern"
+  },
+  {
+   "asset": "Flower_3_Group",
+   "position": [
+    1231.5,
+    0.0,
+    21247.0
+   ],
+   "height": 53.4,
+   "role": "edge_flower"
+  },
+  {
+   "asset": "Flower_3_Group",
+   "position": [
+    942.0,
+    0.0,
+    2907.4
+   ],
+   "height": 54.4,
+   "role": "edge_flower"
+  },
+  {
+   "asset": "Grass_Wispy_Short",
+   "position": [
+    -429.6,
+    -250.0,
+    15279.3
+   ],
+   "height": 70.2,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Grass_Common_Short",
+   "position": [
+    -439.3,
+    -250.0,
+    15707.5
+   ],
+   "height": 82.8,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Bush_Common",
+   "position": [
+    261.4,
+    2.7,
+    889.9
+   ],
+   "height": 157.5,
+   "role": "edge_bush"
+  },
+  {
+   "asset": "Bush_Common",
+   "position": [
+    1225.9,
+    -25.3,
+    16509.7
+   ],
+   "height": 125.8,
+   "role": "edge_bush"
+  },
+  {
+   "asset": "Fern_1",
+   "position": [
+    805.4,
+    251.0,
+    3526.1
+   ],
+   "height": 74.1,
+   "role": "edge_fern"
+  },
+  {
+   "asset": "Grass_Common_Short",
+   "position": [
+    836.6,
+    127.7,
+    -655.1
+   ],
+   "height": 64.3,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Bush_Common",
+   "position": [
+    358.4,
+    -188.8,
+    14455.8
+   ],
+   "height": 128.9,
+   "role": "edge_bush"
+  },
+  {
+   "asset": "Grass_Common_Short",
+   "position": [
+    3067.5,
+    0.0,
+    20078.5
+   ],
+   "height": 68.2,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Grass_Wispy_Short",
+   "position": [
+    1786.9,
+    232.3,
+    10957.3
+   ],
+   "height": 81.1,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Flower_3_Group",
+   "position": [
+    3641.6,
+    79.2,
+    22347.2
+   ],
+   "height": 49.2,
+   "role": "edge_flower"
+  },
+  {
+   "asset": "Grass_Wispy_Short",
+   "position": [
+    1018.3,
+    0.0,
+    11449.3
+   ],
+   "height": 75.7,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Fern_1",
+   "position": [
+    3800.9,
+    -2.0,
+    18237.2
+   ],
+   "height": 104.8,
+   "role": "edge_fern"
+  },
+  {
+   "asset": "Grass_Wispy_Short",
+   "position": [
+    66.8,
+    0.0,
+    -1059.2
+   ],
+   "height": 74.3,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Bush_Common_Flowers",
+   "position": [
+    -527.0,
+    -251.5,
+    15682.3
+   ],
+   "height": 130.6,
+   "role": "edge_bush"
+  },
+  {
+   "asset": "Grass_Common_Tall",
+   "position": [
+    951.1,
+    0.0,
+    3210.0
+   ],
+   "height": 65.2,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Fern_1",
+   "position": [
+    1377.9,
+    -2.0,
+    10574.8
+   ],
+   "height": 88.2,
+   "role": "edge_fern"
+  },
+  {
+   "asset": "Grass_Common_Tall",
+   "position": [
+    1283.9,
+    0.0,
+    10677.7
+   ],
+   "height": 69.1,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Bush_Common",
+   "position": [
+    854.7,
+    73.7,
+    2583.8
+   ],
+   "height": 149.5,
+   "role": "edge_bush"
+  },
+  {
+   "asset": "Grass_Common_Tall",
+   "position": [
+    2703.1,
+    255.7,
+    5290.8
+   ],
+   "height": 69.6,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Flower_3_Group",
+   "position": [
+    1561.6,
+    0.0,
+    10312.7
+   ],
+   "height": 56.9,
+   "role": "edge_flower"
+  },
+  {
+   "asset": "Fern_1",
+   "position": [
+    1445.6,
+    197.5,
+    11336.3
+   ],
+   "height": 83.0,
+   "role": "edge_fern"
+  },
+  {
+   "asset": "Bush_Common",
+   "position": [
+    -442.9,
+    -110.3,
+    15942.5
+   ],
+   "height": 112.6,
+   "role": "edge_bush"
+  },
+  {
+   "asset": "Fern_1",
+   "position": [
+    339.7,
+    -2.0,
+    13669.1
+   ],
+   "height": 73.1,
+   "role": "edge_fern"
+  },
+  {
+   "asset": "Grass_Common_Tall",
+   "position": [
+    968.3,
+    0.0,
+    2954.2
+   ],
+   "height": 68.6,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Grass_Common_Short",
+   "position": [
+    266.6,
+    37.0,
+    1516.5
+   ],
+   "height": 70.3,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Fern_1",
+   "position": [
+    3472.7,
+    -2.0,
+    21129.2
+   ],
+   "height": 106.8,
+   "role": "edge_fern"
+  },
+  {
+   "asset": "Grass_Wispy_Short",
+   "position": [
+    608.0,
+    223.1,
+    3998.5
+   ],
+   "height": 64.9,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Grass_Wispy_Short",
+   "position": [
+    340.2,
+    -244.2,
+    14605.7
+   ],
+   "height": 62.2,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Flower_3_Group",
+   "position": [
+    935.9,
+    600.0,
+    24431.9
+   ],
+   "height": 68.9,
+   "role": "edge_flower"
+  },
+  {
+   "asset": "Fern_1",
+   "position": [
+    3987.3,
+    647.6,
+    24647.0
+   ],
+   "height": 78.5,
+   "role": "edge_fern"
+  },
+  {
+   "asset": "Grass_Common_Short",
+   "position": [
+    3295.3,
+    125.6,
+    20795.5
+   ],
+   "height": 69.6,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Bush_Common",
+   "position": [
+    313.1,
+    256.1,
+    899.7
+   ],
+   "height": 171.1,
+   "role": "edge_bush"
+  },
+  {
+   "asset": "Bush_Common",
+   "position": [
+    3252.9,
+    202.3,
+    6249.7
+   ],
+   "height": 180.0,
+   "role": "edge_bush"
+  },
+  {
+   "asset": "Flower_3_Group",
+   "position": [
+    1464.0,
+    177.0,
+    8325.5
+   ],
+   "height": 45.5,
+   "role": "edge_flower"
+  },
+  {
+   "asset": "Grass_Common_Short",
+   "position": [
+    -103.3,
+    -250.0,
+    16190.3
+   ],
+   "height": 58.2,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Bush_Common",
+   "position": [
+    1473.0,
+    130.6,
+    9749.0
+   ],
+   "height": 153.2,
+   "role": "edge_bush"
+  },
+  {
+   "asset": "Grass_Common_Tall",
+   "position": [
+    1818.8,
+    177.9,
+    23008.5
+   ],
+   "height": 67.9,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Grass_Common_Tall",
+   "position": [
+    3621.5,
+    205.3,
+    17939.5
+   ],
+   "height": 56.8,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Fern_1",
+   "position": [
+    502.3,
+    274.1,
+    11022.5
+   ],
+   "height": 108.7,
+   "role": "edge_fern"
+  },
+  {
+   "asset": "Flower_3_Group",
+   "position": [
+    823.0,
+    0.0,
+    5443.3
+   ],
+   "height": 45.9,
+   "role": "edge_flower"
+  },
+  {
+   "asset": "Bush_Common",
+   "position": [
+    -469.2,
+    -11.6,
+    15048.5
+   ],
+   "height": 178.5,
+   "role": "edge_bush"
+  },
+  {
+   "asset": "Flower_3_Group",
+   "position": [
+    861.4,
+    -168.0,
+    14416.5
+   ],
+   "height": 66.1,
+   "role": "edge_flower"
+  },
+  {
+   "asset": "Grass_Common_Short",
+   "position": [
+    -832.1,
+    0.0,
+    2633.0
+   ],
+   "height": 74.3,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Bush_Common",
+   "position": [
+    -593.5,
+    235.6,
+    365.4
+   ],
+   "height": 155.8,
+   "role": "edge_bush"
+  },
+  {
+   "asset": "Fern_1",
+   "position": [
+    2206.3,
+    -2.0,
+    5192.3
+   ],
+   "height": 77.0,
+   "role": "edge_fern"
+  },
+  {
+   "asset": "Bush_Common",
+   "position": [
+    549.9,
+    256.4,
+    11006.1
+   ],
+   "height": 185.1,
+   "role": "edge_bush"
+  },
+  {
+   "asset": "Bush_Common",
+   "position": [
+    268.8,
+    261.0,
+    11410.1
+   ],
+   "height": 143.0,
+   "role": "edge_bush"
+  },
+  {
+   "asset": "Grass_Wispy_Short",
+   "position": [
+    -436.3,
+    -250.0,
+    15137.0
+   ],
+   "height": 73.3,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Bush_Common",
+   "position": [
+    3720.5,
+    -5.0,
+    21822.8
+   ],
+   "height": 131.8,
+   "role": "edge_bush"
+  },
+  {
+   "asset": "Grass_Common_Short",
+   "position": [
+    284.2,
+    -250.0,
+    14707.3
+   ],
+   "height": 69.0,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Fern_1",
+   "position": [
+    3839.1,
+    598.0,
+    24371.4
+   ],
+   "height": 79.7,
+   "role": "edge_fern"
+  },
+  {
+   "asset": "Bush_Common",
+   "position": [
+    337.5,
+    -5.0,
+    11287.4
+   ],
+   "height": 112.6,
+   "role": "edge_bush"
+  },
+  {
+   "asset": "Grass_Common_Short",
+   "position": [
+    -739.2,
+    230.5,
+    2428.0
+   ],
+   "height": 45.4,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Grass_Wispy_Short",
+   "position": [
+    854.8,
+    0.0,
+    13275.1
+   ],
+   "height": 47.5,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Fern_1",
+   "position": [
+    2810.4,
+    171.0,
+    5389.8
+   ],
+   "height": 110.3,
+   "role": "edge_fern"
+  },
+  {
+   "asset": "Grass_Common_Short",
+   "position": [
+    1636.3,
+    0.0,
+    17772.5
+   ],
+   "height": 63.8,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Bush_Common",
+   "position": [
+    3162.4,
+    -5.0,
+    22870.2
+   ],
+   "height": 181.0,
+   "role": "edge_bush"
+  },
+  {
+   "asset": "Flower_3_Group",
+   "position": [
+    983.0,
+    723.8,
+    24154.0
+   ],
+   "height": 48.6,
+   "role": "edge_flower"
+  },
+  {
+   "asset": "Grass_Common_Tall",
+   "position": [
+    -208.2,
+    0.0,
+    534.0
+   ],
+   "height": 45.9,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Bush_Common",
+   "position": [
+    -329.5,
+    169.7,
+    3744.0
+   ],
+   "height": 133.4,
+   "role": "edge_bush"
+  },
+  {
+   "asset": "Bush_Common_Flowers",
+   "position": [
+    -512.4,
+    -255.0,
+    15308.1
+   ],
+   "height": 136.2,
+   "role": "edge_bush"
+  },
+  {
+   "asset": "Flower_3_Group",
+   "position": [
+    3775.1,
+    127.3,
+    21828.7
+   ],
+   "height": 55.9,
+   "role": "edge_flower"
+  },
+  {
+   "asset": "Flower_3_Group",
+   "position": [
+    853.1,
+    110.4,
+    7038.7
+   ],
+   "height": 51.8,
+   "role": "edge_flower"
+  },
+  {
+   "asset": "Flower_3_Group",
+   "position": [
+    -255.1,
+    0.0,
+    2116.3
+   ],
+   "height": 58.5,
+   "role": "edge_flower"
+  },
+  {
+   "asset": "Grass_Common_Tall",
+   "position": [
+    602.6,
+    0.0,
+    5644.7
+   ],
+   "height": 54.8,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Fern_1",
+   "position": [
+    3953.5,
+    598.0,
+    24697.8
+   ],
+   "height": 103.5,
+   "role": "edge_fern"
+  },
+  {
+   "asset": "Grass_Wispy_Short",
+   "position": [
+    2648.8,
+    143.2,
+    5290.5
+   ],
+   "height": 73.8,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Fern_1",
+   "position": [
+    1160.1,
+    -2.0,
+    5011.6
+   ],
+   "height": 83.0,
+   "role": "edge_fern"
+  },
+  {
+   "asset": "Fern_1",
+   "position": [
+    1654.3,
+    -2.0,
+    20038.5
+   ],
+   "height": 100.1,
+   "role": "edge_fern"
+  },
+  {
+   "asset": "Bush_Common",
+   "position": [
+    791.3,
+    -5.0,
+    13448.1
+   ],
+   "height": 131.9,
+   "role": "edge_bush"
+  },
+  {
+   "asset": "Grass_Common_Tall",
+   "position": [
+    961.8,
+    163.5,
+    4319.9
+   ],
+   "height": 78.0,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Bush_Common",
+   "position": [
+    1312.0,
+    61.1,
+    5152.9
+   ],
+   "height": 119.9,
+   "role": "edge_bush"
+  },
+  {
+   "asset": "Bush_Common",
+   "position": [
+    1512.2,
+    -5.0,
+    8314.9
+   ],
+   "height": 153.4,
+   "role": "edge_bush"
+  },
+  {
+   "asset": "Grass_Common_Short",
+   "position": [
+    1886.0,
+    160.3,
+    4946.1
+   ],
+   "height": 65.5,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Bush_Common",
+   "position": [
+    3661.0,
+    5.9,
+    21330.4
+   ],
+   "height": 167.7,
+   "role": "edge_bush"
+  },
+  {
+   "asset": "Bush_Common",
+   "position": [
+    255.7,
+    -5.0,
+    612.2
+   ],
+   "height": 111.4,
+   "role": "edge_bush"
+  },
+  {
+   "asset": "Bush_Common",
+   "position": [
+    -327.4,
+    -255.0,
+    14970.1
+   ],
+   "height": 118.3,
+   "role": "edge_bush"
+  },
+  {
+   "asset": "Fern_1",
+   "position": [
+    3105.2,
+    128.6,
+    20109.9
+   ],
+   "height": 87.2,
+   "role": "edge_fern"
+  },
+  {
+   "asset": "Grass_Common_Tall",
+   "position": [
+    3932.9,
+    0.0,
+    18348.4
+   ],
+   "height": 71.3,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Flower_3_Group",
+   "position": [
+    2697.5,
+    0.0,
+    17655.7
+   ],
+   "height": 68.5,
+   "role": "edge_flower"
+  },
+  {
+   "asset": "Flower_3_Group",
+   "position": [
+    243.1,
+    0.0,
+    686.1
+   ],
+   "height": 56.8,
+   "role": "edge_flower"
+  },
+  {
+   "asset": "Fern_1",
+   "position": [
+    951.8,
+    -2.0,
+    2838.3
+   ],
+   "height": 110.3,
+   "role": "edge_fern"
+  },
+  {
+   "asset": "Fern_1",
+   "position": [
+    3814.5,
+    -2.0,
+    18220.1
+   ],
+   "height": 117.4,
+   "role": "edge_fern"
+  },
+  {
+   "asset": "Bush_Common_Flowers",
+   "position": [
+    916.6,
+    156.2,
+    14055.7
+   ],
+   "height": 162.2,
+   "role": "edge_bush"
+  },
+  {
+   "asset": "Grass_Common_Short",
+   "position": [
+    1475.3,
+    -250.0,
+    14947.6
+   ],
+   "height": 66.8,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Grass_Common_Tall",
+   "position": [
+    1267.2,
+    154.5,
+    5150.6
+   ],
+   "height": 75.1,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Fern_1",
+   "position": [
+    3625.1,
+    -2.0,
+    22194.1
+   ],
+   "height": 100.9,
+   "role": "edge_fern"
+  },
+  {
+   "asset": "Flower_3_Group",
+   "position": [
+    798.8,
+    0.0,
+    18467.1
+   ],
+   "height": 64.2,
+   "role": "edge_flower"
+  },
+  {
+   "asset": "Fern_1",
+   "position": [
+    906.7,
+    -2.0,
+    4867.5
+   ],
+   "height": 110.2,
+   "role": "edge_fern"
+  },
+  {
+   "asset": "Grass_Wispy_Short",
+   "position": [
+    -208.3,
+    0.0,
+    1950.3
+   ],
+   "height": 56.7,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Grass_Common_Tall",
+   "position": [
+    562.8,
+    -46.8,
+    16749.8
+   ],
+   "height": 55.3,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Grass_Wispy_Short",
+   "position": [
+    1658.2,
+    -181.3,
+    15116.4
+   ],
+   "height": 60.6,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Bush_Common",
+   "position": [
+    -1001.6,
+    6.3,
+    2964.4
+   ],
+   "height": 181.5,
+   "role": "edge_bush"
+  },
+  {
+   "asset": "Grass_Common_Short",
+   "position": [
+    1745.1,
+    0.0,
+    22932.6
+   ],
+   "height": 52.1,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Grass_Common_Tall",
+   "position": [
+    2031.2,
+    0.0,
+    9523.7
+   ],
+   "height": 79.1,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Grass_Common_Short",
+   "position": [
+    193.7,
+    0.0,
+    937.6
+   ],
+   "height": 76.3,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Grass_Common_Tall",
+   "position": [
+    1603.1,
+    -0.7,
+    16036.8
+   ],
+   "height": 61.2,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Grass_Common_Tall",
+   "position": [
+    1302.1,
+    53.3,
+    5161.5
+   ],
+   "height": 80.4,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Grass_Common_Tall",
+   "position": [
+    3095.2,
+    614.8,
+    23544.9
+   ],
+   "height": 77.7,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Fern_1",
+   "position": [
+    3335.3,
+    -2.0,
+    20959.3
+   ],
+   "height": 74.9,
+   "role": "edge_fern"
+  },
+  {
+   "asset": "Grass_Wispy_Short",
+   "position": [
+    1282.6,
+    200.1,
+    22598.5
+   ],
+   "height": 81.4,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Bush_Common",
+   "position": [
+    273.9,
+    -5.0,
+    -1052.7
+   ],
+   "height": 172.0,
+   "role": "edge_bush"
+  },
+  {
+   "asset": "Bush_Common_Flowers",
+   "position": [
+    1020.9,
+    115.1,
+    3100.9
+   ],
+   "height": 133.6,
+   "role": "edge_bush"
+  },
+  {
+   "asset": "Fern_1",
+   "position": [
+    913.5,
+    258.1,
+    2582.3
+   ],
+   "height": 109.4,
+   "role": "edge_fern"
+  },
+  {
+   "asset": "Fern_1",
+   "position": [
+    824.6,
+    -2.0,
+    -103.5
+   ],
+   "height": 73.4,
+   "role": "edge_fern"
+  },
+  {
+   "asset": "Grass_Wispy_Short",
+   "position": [
+    1435.3,
+    684.3,
+    26116.4
+   ],
+   "height": 60.4,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Grass_Common_Short",
+   "position": [
+    -832.7,
+    0.0,
+    3368.4
+   ],
+   "height": 66.3,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Flower_3_Group",
+   "position": [
+    1550.4,
+    0.0,
+    9544.3
+   ],
+   "height": 52.1,
+   "role": "edge_flower"
+  },
+  {
+   "asset": "Flower_3_Group",
+   "position": [
+    1119.8,
+    140.9,
+    21308.8
+   ],
+   "height": 49.0,
+   "role": "edge_flower"
+  },
+  {
+   "asset": "Grass_Wispy_Short",
+   "position": [
+    442.0,
+    0.0,
+    3878.6
+   ],
+   "height": 84.7,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Grass_Common_Short",
+   "position": [
+    3494.6,
+    659.0,
+    26009.4
+   ],
+   "height": 67.3,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Grass_Common_Short",
+   "position": [
+    1438.9,
+    122.4,
+    16672.0
+   ],
+   "height": 66.1,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Grass_Wispy_Short",
+   "position": [
+    1753.2,
+    -32.2,
+    15223.6
+   ],
+   "height": 45.9,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Grass_Common_Tall",
+   "position": [
+    1125.3,
+    -222.4,
+    16543.3
+   ],
+   "height": 46.2,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Flower_3_Group",
+   "position": [
+    3200.2,
+    280.0,
+    20112.1
+   ],
+   "height": 54.3,
+   "role": "edge_flower"
+  },
+  {
+   "asset": "Fern_1",
+   "position": [
+    1262.0,
+    743.8,
+    25994.1
+   ],
+   "height": 72.6,
+   "role": "edge_fern"
+  },
+  {
+   "asset": "Grass_Common_Tall",
+   "position": [
+    666.6,
+    223.0,
+    19129.9
+   ],
+   "height": 74.0,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Grass_Wispy_Short",
+   "position": [
+    867.2,
+    238.1,
+    4951.4
+   ],
+   "height": 79.0,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Fern_1",
+   "position": [
+    1416.4,
+    250.5,
+    22764.7
+   ],
+   "height": 83.7,
+   "role": "edge_fern"
+  },
+  {
+   "asset": "Flower_3_Group",
+   "position": [
+    789.7,
+    0.0,
+    5455.6
+   ],
+   "height": 51.7,
+   "role": "edge_flower"
+  },
+  {
+   "asset": "Bush_Common",
+   "position": [
+    480.5,
+    238.2,
+    11040.9
+   ],
+   "height": 138.6,
+   "role": "edge_bush"
+  },
+  {
+   "asset": "Grass_Common_Short",
+   "position": [
+    1468.0,
+    158.4,
+    10023.0
+   ],
+   "height": 83.1,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Grass_Wispy_Short",
+   "position": [
+    307.3,
+    201.7,
+    493.9
+   ],
+   "height": 60.6,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Flower_3_Group",
+   "position": [
+    548.4,
+    212.0,
+    4770.6
+   ],
+   "height": 56.3,
+   "role": "edge_flower"
+  },
+  {
+   "asset": "Grass_Common_Short",
+   "position": [
+    1427.8,
+    -250.0,
+    16093.2
+   ],
+   "height": 58.5,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Grass_Wispy_Short",
+   "position": [
+    3784.4,
+    278.7,
+    22065.9
+   ],
+   "height": 72.6,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Fern_1",
+   "position": [
+    2067.5,
+    -2.0,
+    9672.9
+   ],
+   "height": 98.1,
+   "role": "edge_fern"
+  },
+  {
+   "asset": "Fern_1",
+   "position": [
+    1025.0,
+    -153.7,
+    17061.4
+   ],
+   "height": 73.5,
+   "role": "edge_fern"
+  },
+  {
+   "asset": "Flower_3_Group",
+   "position": [
+    2096.2,
+    0.0,
+    9692.2
+   ],
+   "height": 68.6,
+   "role": "edge_flower"
+  },
+  {
+   "asset": "Grass_Wispy_Short",
+   "position": [
+    1410.4,
+    117.6,
+    4575.3
+   ],
+   "height": 65.0,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Fern_1",
+   "position": [
+    -701.9,
+    115.4,
+    235.6
+   ],
+   "height": 79.0,
+   "role": "edge_fern"
+  },
+  {
+   "asset": "Fern_1",
+   "position": [
+    1140.3,
+    -2.0,
+    5301.8
+   ],
+   "height": 119.8,
+   "role": "edge_fern"
+  },
+  {
+   "asset": "Bush_Common_Flowers",
+   "position": [
+    356.7,
+    -5.0,
+    13621.4
+   ],
+   "height": 169.9,
+   "role": "edge_bush"
+  },
+  {
+   "asset": "Grass_Wispy_Short",
+   "position": [
+    2374.2,
+    158.9,
+    17290.3
+   ],
+   "height": 73.8,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Flower_3_Group",
+   "position": [
+    3675.2,
+    0.0,
+    21608.0
+   ],
+   "height": 49.8,
+   "role": "edge_flower"
+  },
+  {
+   "asset": "Flower_3_Group",
+   "position": [
+    1117.5,
+    73.4,
+    7176.2
+   ],
+   "height": 57.3,
+   "role": "edge_flower"
+  },
+  {
+   "asset": "Grass_Common_Short",
+   "position": [
+    207.3,
+    0.0,
+    2088.2
+   ],
+   "height": 50.0,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Bush_Common_Flowers",
+   "position": [
+    1253.5,
+    162.3,
+    17896.6
+   ],
+   "height": 122.3,
+   "role": "edge_bush"
+  },
+  {
+   "asset": "Grass_Wispy_Short",
+   "position": [
+    4154.3,
+    218.4,
+    18838.9
+   ],
+   "height": 57.4,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Bush_Common_Flowers",
+   "position": [
+    848.9,
+    191.0,
+    5340.7
+   ],
+   "height": 184.5,
+   "role": "edge_bush"
+  },
+  {
+   "asset": "Grass_Common_Tall",
+   "position": [
+    -910.6,
+    95.0,
+    3350.8
+   ],
+   "height": 77.5,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Grass_Common_Tall",
+   "position": [
+    2078.7,
+    0.0,
+    10332.7
+   ],
+   "height": 57.1,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Grass_Wispy_Short",
+   "position": [
+    4122.8,
+    140.5,
+    18746.5
+   ],
+   "height": 76.3,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Fern_1",
+   "position": [
+    3324.2,
+    598.0,
+    26086.5
+   ],
+   "height": 116.2,
+   "role": "edge_fern"
+  },
+  {
+   "asset": "Fern_1",
+   "position": [
+    -258.8,
+    -2.0,
+    1015.0
+   ],
+   "height": 79.6,
+   "role": "edge_fern"
+  },
+  {
+   "asset": "Fern_1",
+   "position": [
+    -902.7,
+    -2.0,
+    2728.9
+   ],
+   "height": 102.3,
+   "role": "edge_fern"
+  },
+  {
+   "asset": "Fern_1",
+   "position": [
+    1360.0,
+    598.0,
+    23820.4
+   ],
+   "height": 104.1,
+   "role": "edge_fern"
+  },
+  {
+   "asset": "Grass_Wispy_Short",
+   "position": [
+    3621.5,
+    94.1,
+    21206.3
+   ],
+   "height": 56.8,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Fern_1",
+   "position": [
+    951.3,
+    158.7,
+    10859.7
+   ],
+   "height": 102.1,
+   "role": "edge_fern"
+  },
+  {
+   "asset": "Bush_Common",
+   "position": [
+    816.8,
+    -5.0,
+    13638.9
+   ],
+   "height": 118.6,
+   "role": "edge_bush"
+  },
+  {
+   "asset": "Grass_Common_Tall",
+   "position": [
+    219.0,
+    0.0,
+    1860.1
+   ],
+   "height": 84.5,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Grass_Wispy_Short",
+   "position": [
+    697.8,
+    21.6,
+    18975.9
+   ],
+   "height": 64.0,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Grass_Wispy_Short",
+   "position": [
+    1423.1,
+    -5.7,
+    17424.1
+   ],
+   "height": 69.8,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Grass_Common_Tall",
+   "position": [
+    318.1,
+    282.2,
+    1027.0
+   ],
+   "height": 61.6,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Grass_Wispy_Short",
+   "position": [
+    316.5,
+    276.0,
+    1725.8
+   ],
+   "height": 59.8,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Grass_Common_Tall",
+   "position": [
+    2116.8,
+    86.9,
+    8457.8
+   ],
+   "height": 70.8,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Grass_Common_Short",
+   "position": [
+    2082.8,
+    0.0,
+    8427.3
+   ],
+   "height": 69.6,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Bush_Common_Flowers",
+   "position": [
+    1821.7,
+    24.4,
+    15432.6
+   ],
+   "height": 167.0,
+   "role": "edge_bush"
+  },
+  {
+   "asset": "Grass_Common_Short",
+   "position": [
+    -896.0,
+    0.0,
+    2678.1
+   ],
+   "height": 81.8,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Grass_Wispy_Short",
+   "position": [
+    1658.2,
+    16.6,
+    22889.0
+   ],
+   "height": 78.7,
+   "role": "edge_grass"
+  },
+  {
+   "asset": "Flower_3_Group",
+   "position": [
+    962.7,
+    0.0,
+    4904.3
+   ],
+   "height": 69.0,
+   "role": "edge_flower"
+  },
+  {
+   "asset": "Fern_1",
+   "position": [
+    62.1,
+    -2.0,
+    4188.1
+   ],
+   "height": 114.2,
+   "role": "edge_fern"
+  },
+  {
+   "asset": "Flower_3_Group",
+   "position": [
+    1079.0,
+    0.0,
+    21859.3
+   ],
+   "height": 65.8,
+   "role": "edge_flower"
+  },
+  {
+   "asset": "Bush_Common",
+   "position": [
+    353.8,
+    -5.0,
+    4600.8
+   ],
+   "height": 177.0,
+   "role": "edge_bush"
+  },
+  {
+   "asset": "Clover_1",
+   "position": [
+    810.1,
+    0.0,
+    -407.9
+   ],
+   "height": 34.5,
+   "role": "clearing_clover"
+  },
+  {
+   "asset": "Grass_Wispy_Short",
+   "position": [
+    -63.0,
+    0.0,
+    316.4
+   ],
+   "height": 55.2,
+   "role": "clearing_grass"
+  },
+  {
+   "asset": "Grass_Common_Short",
+   "position": [
+    445.2,
+    0.0,
+    -22.7
+   ],
+   "height": 42.2,
+   "role": "clearing_grass"
+  },
+  {
+   "asset": "Grass_Common_Short",
+   "position": [
+    259.1,
+    0.0,
+    -821.0
+   ],
+   "height": 53.0,
+   "role": "clearing_grass"
+  },
+  {
+   "asset": "Grass_Wispy_Short",
+   "position": [
+    593.5,
+    0.0,
+    -759.1
+   ],
+   "height": 36.0,
+   "role": "clearing_grass"
+  },
+  {
+   "asset": "Clover_1",
+   "position": [
+    -397.1,
+    0.0,
+    -66.3
+   ],
+   "height": 24.2,
+   "role": "clearing_clover"
+  },
+  {
+   "asset": "Flower_3_Group",
+   "position": [
+    -435.4,
+    0.0,
+    270.3
+   ],
+   "height": 45.9,
+   "role": "clearing_flower"
+  },
+  {
+   "asset": "Grass_Wispy_Short",
+   "position": [
+    -568.8,
+    0.0,
+    -349.4
+   ],
+   "height": 48.5,
+   "role": "clearing_grass"
+  },
+  {
+   "asset": "Grass_Common_Short",
+   "position": [
+    -424.8,
+    0.0,
+    2588.6
+   ],
+   "height": 59.3,
+   "role": "clearing_grass"
+  },
+  {
+   "asset": "Grass_Wispy_Short",
+   "position": [
+    -304.5,
+    0.0,
+    2473.8
+   ],
+   "height": 52.2,
+   "role": "clearing_grass"
+  },
+  {
+   "asset": "Clover_1",
+   "position": [
+    -523.6,
+    0.0,
+    2564.5
+   ],
+   "height": 21.8,
+   "role": "clearing_clover"
+  },
+  {
+   "asset": "Flower_3_Group",
+   "position": [
+    -35.0,
+    0.0,
+    2541.2
+   ],
+   "height": 54.1,
+   "role": "clearing_flower"
+  },
+  {
+   "asset": "Flower_3_Group",
+   "position": [
+    -567.8,
+    0.0,
+    3281.3
+   ],
+   "height": 53.1,
+   "role": "clearing_flower"
+  },
+  {
+   "asset": "Grass_Wispy_Short",
+   "position": [
+    905.6,
+    0.0,
+    2939.6
+   ],
+   "height": 38.5,
+   "role": "clearing_grass"
+  },
+  {
+   "asset": "Flower_3_Group",
+   "position": [
+    1644.1,
+    0.0,
+    5550.7
+   ],
+   "height": 36.5,
+   "role": "clearing_flower"
+  },
+  {
+   "asset": "Flower_3_Group",
+   "position": [
+    2595.5,
+    0.0,
+    5473.3
+   ],
+   "height": 36.9,
+   "role": "clearing_flower"
+  },
+  {
+   "asset": "Flower_3_Group",
+   "position": [
+    1474.0,
+    0.0,
+    5415.1
+   ],
+   "height": 40.3,
+   "role": "clearing_flower"
+  },
+  {
+   "asset": "Flower_3_Group",
+   "position": [
+    2411.3,
+    0.0,
+    6706.7
+   ],
+   "height": 53.7,
+   "role": "clearing_flower"
+  },
+  {
+   "asset": "Grass_Common_Short",
+   "position": [
+    1611.6,
+    0.0,
+    5318.9
+   ],
+   "height": 52.7,
+   "role": "clearing_grass"
+  },
+  {
+   "asset": "Clover_1",
+   "position": [
+    1067.7,
+    0.0,
+    5744.1
+   ],
+   "height": 34.7,
+   "role": "clearing_clover"
+  },
+  {
+   "asset": "Grass_Wispy_Short",
+   "position": [
+    1749.9,
+    0.0,
+    5604.5
+   ],
+   "height": 35.5,
+   "role": "clearing_grass"
+  },
+  {
+   "asset": "Clover_1",
+   "position": [
+    1221.8,
+    0.0,
+    6416.3
+   ],
+   "height": 30.1,
+   "role": "clearing_clover"
+  },
+  {
+   "asset": "Clover_1",
+   "position": [
+    987.6,
+    0.0,
+    6979.1
+   ],
+   "height": 29.7,
+   "role": "clearing_clover"
+  },
+  {
+   "asset": "Grass_Wispy_Short",
+   "position": [
+    12.4,
+    -250.0,
+    16181.5
+   ],
+   "height": 44.8,
+   "role": "clearing_grass"
+  },
+  {
+   "asset": "Flower_3_Group",
+   "position": [
+    459.6,
+    -250.0,
+    15946.1
+   ],
+   "height": 53.5,
+   "role": "clearing_flower"
+  },
+  {
+   "asset": "Flower_3_Group",
+   "position": [
+    -318.0,
+    -250.0,
+    15592.2
+   ],
+   "height": 50.1,
+   "role": "clearing_flower"
+  },
+  {
+   "asset": "Flower_3_Group",
+   "position": [
+    -160.7,
+    -250.0,
+    15283.7
+   ],
+   "height": 42.7,
+   "role": "clearing_flower"
+  },
+  {
+   "asset": "Clover_1",
+   "position": [
+    1068.5,
+    -250.0,
+    15605.5
+   ],
+   "height": 26.5,
+   "role": "clearing_clover"
+  },
+  {
+   "asset": "Grass_Wispy_Short",
+   "position": [
+    120.7,
+    -250.0,
+    15130.7
+   ],
+   "height": 52.2,
+   "role": "clearing_grass"
+  },
+  {
+   "asset": "Grass_Common_Short",
+   "position": [
+    43.0,
+    -250.0,
+    15268.8
+   ],
+   "height": 49.6,
+   "role": "clearing_grass"
+  },
+  {
+   "asset": "Grass_Common_Short",
+   "position": [
+    1653.5,
+    -250.0,
+    15481.6
+   ],
+   "height": 37.7,
+   "role": "clearing_grass"
+  },
+  {
+   "asset": "Grass_Common_Short",
+   "position": [
+    1448.5,
+    -250.0,
+    15829.2
+   ],
+   "height": 51.0,
+   "role": "clearing_grass"
+  },
+  {
+   "asset": "Grass_Wispy_Short",
+   "position": [
+    1148.5,
+    -250.0,
+    15659.5
+   ],
+   "height": 50.8,
+   "role": "clearing_grass"
+  },
+  {
+   "asset": "Clover_1",
+   "position": [
+    1158.7,
+    -250.0,
+    16091.3
+   ],
+   "height": 21.7,
+   "role": "clearing_clover"
+  },
+  {
+   "asset": "Flower_3_Group",
+   "position": [
+    1666.2,
+    0.0,
+    18342.7
+   ],
+   "height": 51.4,
+   "role": "clearing_flower"
+  },
+  {
+   "asset": "Flower_3_Group",
+   "position": [
+    1081.5,
+    0.0,
+    18879.1
+   ],
+   "height": 44.0,
+   "role": "clearing_flower"
+  },
+  {
+   "asset": "Grass_Common_Short",
+   "position": [
+    1527.4,
+    0.0,
+    18377.4
+   ],
+   "height": 41.7,
+   "role": "clearing_grass"
+  },
+  {
+   "asset": "Grass_Common_Short",
+   "position": [
+    3243.3,
+    0.0,
+    18564.3
+   ],
+   "height": 54.6,
+   "role": "clearing_grass"
+  },
+  {
+   "asset": "Grass_Wispy_Short",
+   "position": [
+    3424.7,
+    0.0,
+    18241.9
+   ],
+   "height": 42.6,
+   "role": "clearing_grass"
+  },
+  {
+   "asset": "Grass_Common_Short",
+   "position": [
+    3409.4,
+    0.0,
+    18545.8
+   ],
+   "height": 59.6,
+   "role": "clearing_grass"
+  },
+  {
+   "asset": "Grass_Wispy_Short",
+   "position": [
+    964.5,
+    0.0,
+    18924.7
+   ],
+   "height": 36.2,
+   "role": "clearing_grass"
+  },
+  {
+   "asset": "Flower_3_Group",
+   "position": [
+    1455.0,
+    0.0,
+    18745.1
+   ],
+   "height": 46.0,
+   "role": "clearing_flower"
+  },
+  {
+   "asset": "Grass_Wispy_Short",
+   "position": [
+    3341.4,
+    0.0,
+    19048.7
+   ],
+   "height": 56.6,
+   "role": "clearing_grass"
+  },
+  {
+   "asset": "Grass_Wispy_Short",
+   "position": [
+    2388.5,
+    0.0,
+    18239.3
+   ],
+   "height": 40.8,
+   "role": "clearing_grass"
+  },
+  {
+   "asset": "Grass_Common_Short",
+   "position": [
+    2069.2,
+    0.0,
+    19931.7
+   ],
+   "height": 43.7,
+   "role": "clearing_grass"
+  },
+  {
+   "asset": "Clover_1",
+   "position": [
+    3576.7,
+    0.0,
+    18139.3
+   ],
+   "height": 29.1,
+   "role": "clearing_clover"
+  },
+  {
+   "asset": "Grass_Common_Short",
+   "position": [
+    3245.8,
+    0.0,
+    18563.3
+   ],
+   "height": 46.4,
+   "role": "clearing_grass"
+  },
+  {
+   "asset": "Clover_1",
+   "position": [
+    3311.1,
+    0.0,
+    18837.3
+   ],
+   "height": 30.7,
+   "role": "clearing_clover"
+  },
+  {
+   "asset": "Grass_Common_Short",
+   "position": [
+    1938.8,
+    0.0,
+    18124.4
+   ],
+   "height": 45.9,
+   "role": "clearing_grass"
+  },
+  {
+   "asset": "Clover_1",
+   "position": [
+    1096.2,
+    0.0,
+    19194.4
+   ],
+   "height": 30.1,
+   "role": "clearing_clover"
+  },
+  {
+   "asset": "Grass_Wispy_Short",
+   "position": [
+    2611.1,
+    0.0,
+    18294.9
+   ],
+   "height": 55.5,
+   "role": "clearing_grass"
+  },
+  {
+   "asset": "Grass_Wispy_Short",
+   "position": [
+    2950.0,
+    0.0,
+    17974.7
+   ],
+   "height": 50.1,
+   "role": "clearing_grass"
+  },
+  {
+   "asset": "Clover_1",
+   "position": [
+    1738.9,
+    0.0,
+    17961.5
+   ],
+   "height": 23.7,
+   "role": "clearing_clover"
+  },
+  {
+   "asset": "Grass_Common_Short",
+   "position": [
+    2356.1,
+    0.0,
+    20759.7
+   ],
+   "height": 42.4,
+   "role": "clearing_grass"
+  },
+  {
+   "asset": "Flower_3_Group",
+   "position": [
+    3423.4,
+    0.0,
+    21648.1
+   ],
+   "height": 35.3,
+   "role": "clearing_flower"
+  },
+  {
+   "asset": "Grass_Wispy_Short",
+   "position": [
+    1563.2,
+    0.0,
+    21788.8
+   ],
+   "height": 52.7,
+   "role": "clearing_grass"
+  },
+  {
+   "asset": "Grass_Wispy_Short",
+   "position": [
+    2016.4,
+    0.0,
+    22753.9
+   ],
+   "height": 45.7,
+   "role": "clearing_grass"
+  },
+  {
+   "asset": "Grass_Common_Short",
+   "position": [
+    1295.5,
+    0.0,
+    21617.2
+   ],
+   "height": 58.9,
+   "role": "clearing_grass"
+  },
+  {
+   "asset": "Grass_Wispy_Short",
+   "position": [
+    1906.6,
+    0.0,
+    22835.5
+   ],
+   "height": 54.2,
+   "role": "clearing_grass"
+  },
+  {
+   "asset": "Grass_Wispy_Short",
+   "position": [
+    1640.5,
+    0.0,
+    20877.1
+   ],
+   "height": 52.7,
+   "role": "clearing_grass"
+  },
+  {
+   "asset": "Grass_Common_Short",
+   "position": [
+    3527.3,
+    0.0,
+    21909.4
+   ],
+   "height": 38.4,
+   "role": "clearing_grass"
+  },
+  {
+   "asset": "Grass_Wispy_Short",
+   "position": [
+    3440.4,
+    0.0,
+    21540.4
+   ],
+   "height": 56.5,
+   "role": "clearing_grass"
+  },
+  {
+   "asset": "Grass_Common_Short",
+   "position": [
+    2516.0,
+    0.0,
+    22310.6
+   ],
+   "height": 35.4,
+   "role": "clearing_grass"
+  },
+  {
+   "asset": "Grass_Wispy_Short",
+   "position": [
+    3178.8,
+    0.0,
+    21982.0
+   ],
+   "height": 54.8,
+   "role": "clearing_grass"
+  },
+  {
+   "asset": "Grass_Wispy_Short",
+   "position": [
+    2712.9,
+    0.0,
+    22651.2
+   ],
+   "height": 42.2,
+   "role": "clearing_grass"
+  },
+  {
+   "asset": "Clover_1",
+   "position": [
+    2331.7,
+    0.0,
+    22471.1
+   ],
+   "height": 30.1,
+   "role": "clearing_clover"
+  },
+  {
+   "asset": "Flower_3_Group",
+   "position": [
+    1613.3,
+    0.0,
+    22219.5
+   ],
+   "height": 39.9,
+   "role": "clearing_flower"
+  },
+  {
+   "asset": "Grass_Common_Short",
+   "position": [
+    3119.2,
+    0.0,
+    21956.8
+   ],
+   "height": 51.7,
+   "role": "clearing_grass"
+  },
+  {
+   "asset": "Flower_3_Group",
+   "position": [
+    1520.2,
+    600.0,
+    23838.9
+   ],
+   "height": 46.7,
+   "role": "clearing_flower"
+  },
+  {
+   "asset": "Clover_1",
+   "position": [
+    2724.8,
+    600.0,
+    24169.2
+   ],
+   "height": 25.9,
+   "role": "clearing_clover"
+  },
+  {
+   "asset": "Grass_Common_Short",
+   "position": [
+    3483.4,
+    600.0,
+    25201.8
+   ],
+   "height": 56.7,
+   "role": "clearing_grass"
+  },
+  {
+   "asset": "Flower_3_Group",
+   "position": [
+    1260.0,
+    600.0,
+    24233.3
+   ],
+   "height": 40.9,
+   "role": "clearing_flower"
+  },
+  {
+   "asset": "Flower_3_Group",
+   "position": [
+    1979.2,
+    600.0,
+    24236.5
+   ],
+   "height": 37.6,
+   "role": "clearing_flower"
+  },
+  {
+   "asset": "Grass_Common_Short",
+   "position": [
+    1786.7,
+    600.0,
+    24535.4
+   ],
+   "height": 41.4,
+   "role": "clearing_grass"
+  },
+  {
+   "asset": "Clover_1",
+   "position": [
+    1575.8,
+    600.0,
+    24951.9
+   ],
+   "height": 32.8,
+   "role": "clearing_clover"
+  },
+  {
+   "asset": "Grass_Common_Short",
+   "position": [
+    1495.4,
+    600.0,
+    25874.5
+   ],
+   "height": 46.0,
+   "role": "clearing_grass"
+  },
+  {
+   "asset": "Flower_3_Group",
+   "position": [
+    3364.9,
+    600.0,
+    25081.7
+   ],
+   "height": 51.8,
+   "role": "clearing_flower"
+  },
+  {
+   "asset": "Grass_Wispy_Short",
+   "position": [
+    3098.6,
+    600.0,
+    24689.0
+   ],
+   "height": 43.0,
+   "role": "clearing_grass"
+  },
+  {
+   "asset": "Flower_3_Group",
+   "position": [
+    1306.6,
+    600.0,
+    24071.6
+   ],
+   "height": 54.7,
+   "role": "clearing_flower"
+  },
+  {
+   "asset": "Grass_Wispy_Short",
+   "position": [
+    3165.1,
+    600.0,
+    25455.8
+   ],
+   "height": 58.4,
+   "role": "clearing_grass"
+  },
+  {
+   "asset": "Grass_Common_Short",
+   "position": [
+    1310.8,
+    600.0,
+    25027.0
+   ],
+   "height": 48.9,
+   "role": "clearing_grass"
+  },
+  {
+   "asset": "Grass_Wispy_Short",
+   "position": [
+    3127.4,
+    600.0,
+    24395.7
+   ],
+   "height": 57.5,
+   "role": "clearing_grass"
+  },
+  {
+   "asset": "Grass_Common_Short",
+   "position": [
+    1243.8,
+    600.0,
+    24166.7
+   ],
+   "height": 40.8,
+   "role": "clearing_grass"
+  },
+  {
+   "asset": "Grass_Common_Short",
+   "position": [
+    2529.0,
+    600.0,
+    23545.2
+   ],
+   "height": 52.4,
+   "role": "clearing_grass"
+  },
+  {
+   "asset": "Grass_Wispy_Short",
+   "position": [
+    1511.3,
+    600.0,
+    24710.1
+   ],
+   "height": 40.8,
+   "role": "clearing_grass"
+  },
+  {
+   "asset": "Pebble_Round_1",
+   "position": [
+    -5.7,
+    -3.0,
+    496.0
+   ],
+   "height": 14.3,
+   "role": "path_pebble"
+  },
+  {
+   "asset": "Pebble_Square_2",
+   "position": [
+    104.4,
+    -3.0,
+    1497.3
+   ],
+   "height": 15.7,
+   "role": "path_pebble"
+  },
+  {
+   "asset": "Pebble_Round_1",
+   "position": [
+    54.7,
+    -3.0,
+    492.4
+   ],
+   "height": 14.2,
+   "role": "path_pebble"
+  },
+  {
+   "asset": "Pebble_Square_2",
+   "position": [
+    -146.7,
+    -3.0,
+    1559.8
+   ],
+   "height": 15.2,
+   "role": "path_pebble"
+  },
+  {
+   "asset": "Pebble_Round_1",
+   "position": [
+    80.5,
+    -3.0,
+    1308.3
+   ],
+   "height": 10.1,
+   "role": "path_pebble"
+  },
+  {
+   "asset": "Pebble_Square_2",
+   "position": [
+    -68.5,
+    -3.0,
+    308.3
+   ],
+   "height": 15.6,
+   "role": "path_pebble"
+  },
+  {
+   "asset": "Pebble_Round_1",
+   "position": [
+    -90.2,
+    -3.0,
+    1761.7
+   ],
+   "height": 10.5,
+   "role": "path_pebble"
+  },
+  {
+   "asset": "Pebble_Round_1",
+   "position": [
+    -2.1,
+    -3.0,
+    1835.7
+   ],
+   "height": 14.0,
+   "role": "path_pebble"
+  },
+  {
+   "asset": "Pebble_Square_2",
+   "position": [
+    142.1,
+    -3.0,
+    4048.3
+   ],
+   "height": 11.4,
+   "role": "path_pebble"
+  },
+  {
+   "asset": "Pebble_Square_2",
+   "position": [
+    410.9,
+    -3.0,
+    4273.4
+   ],
+   "height": 14.9,
+   "role": "path_pebble"
+  },
+  {
+   "asset": "Pebble_Round_1",
+   "position": [
+    166.5,
+    -3.0,
+    3622.2
+   ],
+   "height": 15.6,
+   "role": "path_pebble"
+  },
+  {
+   "asset": "Pebble_Square_2",
+   "position": [
+    692.9,
+    -3.0,
+    4432.8
+   ],
+   "height": 11.6,
+   "role": "path_pebble"
+  },
+  {
+   "asset": "Pebble_Round_1",
+   "position": [
+    862.9,
+    -3.0,
+    4588.5
+   ],
+   "height": 15.1,
+   "role": "path_pebble"
+  },
+  {
+   "asset": "Pebble_Square_2",
+   "position": [
+    564.5,
+    -3.0,
+    4589.8
+   ],
+   "height": 12.8,
+   "role": "path_pebble"
+  },
+  {
+   "asset": "Pebble_Round_1",
+   "position": [
+    689.0,
+    -3.0,
+    4540.5
+   ],
+   "height": 13.4,
+   "role": "path_pebble"
+  },
+  {
+   "asset": "Pebble_Square_2",
+   "position": [
+    1813.2,
+    -3.0,
+    8865.5
+   ],
+   "height": 12.8,
+   "role": "path_pebble"
+  },
+  {
+   "asset": "Pebble_Round_1",
+   "position": [
+    1794.9,
+    -3.0,
+    9056.6
+   ],
+   "height": 13.4,
+   "role": "path_pebble"
+  },
+  {
+   "asset": "Pebble_Round_1",
+   "position": [
+    1939.5,
+    -3.0,
+    8182.8
+   ],
+   "height": 10.5,
+   "role": "path_pebble"
+  },
+  {
+   "asset": "Pebble_Square_2",
+   "position": [
+    1960.1,
+    -3.0,
+    7856.1
+   ],
+   "height": 11.0,
+   "role": "path_pebble"
+  },
+  {
+   "asset": "Pebble_Square_2",
+   "position": [
+    1706.9,
+    -3.0,
+    7305.0
+   ],
+   "height": 13.4,
+   "role": "path_pebble"
+  },
+  {
+   "asset": "Pebble_Square_2",
+   "position": [
+    1797.2,
+    -3.0,
+    9521.2
+   ],
+   "height": 10.5,
+   "role": "path_pebble"
+  },
+  {
+   "asset": "Pebble_Square_2",
+   "position": [
+    1794.6,
+    -3.0,
+    7330.5
+   ],
+   "height": 12.8,
+   "role": "path_pebble"
+  },
+  {
+   "asset": "Pebble_Square_2",
+   "position": [
+    1967.3,
+    -3.0,
+    9819.8
+   ],
+   "height": 15.9,
+   "role": "path_pebble"
+  },
+  {
+   "asset": "Pebble_Square_2",
+   "position": [
+    1676.2,
+    -3.0,
+    9854.9
+   ],
+   "height": 10.8,
+   "role": "path_pebble"
+  },
+  {
+   "asset": "Pebble_Square_2",
+   "position": [
+    1932.5,
+    -3.0,
+    9151.0
+   ],
+   "height": 10.7,
+   "role": "path_pebble"
+  },
+  {
+   "asset": "Pebble_Square_2",
+   "position": [
+    1746.0,
+    -3.0,
+    8253.1
+   ],
+   "height": 15.8,
+   "role": "path_pebble"
+  },
+  {
+   "asset": "Pebble_Round_1",
+   "position": [
+    1516.8,
+    -3.0,
+    10992.3
+   ],
+   "height": 10.7,
+   "role": "path_pebble"
+  },
+  {
+   "asset": "Pebble_Round_1",
+   "position": [
+    1770.1,
+    -3.0,
+    10550.6
+   ],
+   "height": 12.9,
+   "role": "path_pebble"
+  },
+  {
+   "asset": "Pebble_Square_2",
+   "position": [
+    1537.2,
+    -3.0,
+    10987.6
+   ],
+   "height": 14.3,
+   "role": "path_pebble"
+  },
+  {
+   "asset": "Pebble_Square_2",
+   "position": [
+    786.9,
+    -3.0,
+    11149.0
+   ],
+   "height": 11.3,
+   "role": "path_pebble"
+  },
+  {
+   "asset": "Pebble_Square_2",
+   "position": [
+    948.1,
+    -3.0,
+    11046.3
+   ],
+   "height": 10.5,
+   "role": "path_pebble"
+  },
+  {
+   "asset": "Pebble_Round_1",
+   "position": [
+    550.3,
+    -3.0,
+    13929.2
+   ],
+   "height": 13.4,
+   "role": "path_pebble"
+  },
+  {
+   "asset": "Pebble_Square_2",
+   "position": [
+    665.6,
+    -40.6,
+    14093.3
+   ],
+   "height": 13.0,
+   "role": "path_pebble"
+  },
+  {
+   "asset": "Pebble_Round_1",
+   "position": [
+    739.3,
+    -181.2,
+    14441.9
+   ],
+   "height": 12.7,
+   "role": "path_pebble"
+  },
+  {
+   "asset": "Pebble_Round_1",
+   "position": [
+    867.2,
+    -253.0,
+    16556.0
+   ],
+   "height": 13.2,
+   "role": "path_pebble"
+  },
+  {
+   "asset": "Pebble_Round_1",
+   "position": [
+    1515.3,
+    -30.8,
+    17191.4
+   ],
+   "height": 12.4,
+   "role": "path_pebble"
+  },
+  {
+   "asset": "Pebble_Square_2",
+   "position": [
+    978.2,
+    -227.1,
+    16705.7
+   ],
+   "height": 15.1,
+   "role": "path_pebble"
+  },
+  {
+   "asset": "Pebble_Square_2",
+   "position": [
+    1164.6,
+    -178.9,
+    16761.2
+   ],
+   "height": 14.4,
+   "role": "path_pebble"
+  },
+  {
+   "asset": "Pebble_Square_2",
+   "position": [
+    2341.1,
+    -3.0,
+    17628.2
+   ],
+   "height": 10.4,
+   "role": "path_pebble"
+  },
+  {
+   "asset": "Pebble_Square_2",
+   "position": [
+    2016.7,
+    -3.0,
+    17361.5
+   ],
+   "height": 13.2,
+   "role": "path_pebble"
+  },
+  {
+   "asset": "Pebble_Square_2",
+   "position": [
+    1619.1,
+    -3.0,
+    17341.0
+   ],
+   "height": 10.4,
+   "role": "path_pebble"
+  },
+  {
+   "asset": "Pebble_Round_1",
+   "position": [
+    2505.1,
+    -3.0,
+    20122.9
+   ],
+   "height": 14.2,
+   "role": "path_pebble"
+  },
+  {
+   "asset": "Pebble_Square_2",
+   "position": [
+    2685.2,
+    -3.0,
+    20677.2
+   ],
+   "height": 14.9,
+   "role": "path_pebble"
+  },
+  {
+   "asset": "Mushroom_Common",
+   "position": [
+    163.5,
+    0.0,
+    2333.4
+   ],
+   "height": 69.2,
+   "role": "mushroom"
+  },
+  {
+   "asset": "Mushroom_Common",
+   "position": [
+    -733.3,
+    0.0,
+    2651.8
+   ],
+   "height": 69.4,
+   "role": "mushroom"
+  },
+  {
+   "asset": "Rock_Medium_1",
+   "position": [
+    1350,
+    -10,
+    6000
+   ],
+   "height": 190,
+   "role": "cover_rock"
+  },
+  {
+   "asset": "Rock_Medium_2",
+   "position": [
+    2350,
+    -10,
+    6350
+   ],
+   "height": 170,
+   "role": "cover_rock"
+  },
+  {
+   "asset": "Rock_Medium_3",
+   "position": [
+    250,
+    -260,
+    15250
+   ],
+   "height": 250,
+   "role": "cover_rock"
+  },
+  {
+   "asset": "Rock_Medium_1",
+   "position": [
+    1000,
+    -260,
+    15700
+   ],
+   "height": 230,
+   "role": "cover_rock"
+  },
+  {
+   "asset": "Rock_Medium_2",
+   "position": [
+    600,
+    -260,
+    16000
+   ],
+   "height": 200,
+   "role": "cover_rock"
+  },
+  {
+   "asset": "TwistedTree_1",
+   "position": [
+    -700,
+    -10.0,
+    2700
+   ],
+   "height": 668.9,
+   "role": "landmark_tree"
+  },
+  {
+   "asset": "CommonTree_1",
+   "position": [
+    700,
+    -10.0,
+    3300
+   ],
+   "height": 699.6,
+   "role": "landmark_tree"
+  },
+  {
+   "asset": "CommonTree_1",
+   "position": [
+    950,
+    -10.0,
+    7000
+   ],
+   "height": 742.5,
+   "role": "landmark_tree"
+  },
+  {
+   "asset": "TwistedTree_1",
+   "position": [
+    2650,
+    -10.0,
+    7000
+   ],
+   "height": 636.1,
+   "role": "landmark_tree"
+  },
+  {
+   "asset": "TwistedTree_1",
+   "position": [
+    1300,
+    -10.0,
+    10900
+   ],
+   "height": 627.9,
+   "role": "landmark_tree"
+  },
+  {
+   "asset": "CommonTree_1",
+   "position": [
+    1400,
+    -10.0,
+    17900
+   ],
+   "height": 751.0,
+   "role": "landmark_tree"
+  },
+  {
+   "asset": "TwistedTree_1",
+   "position": [
+    3400,
+    -10.0,
+    17900
+   ],
+   "height": 635.9,
+   "role": "landmark_tree"
+  },
+  {
+   "asset": "TwistedTree_1",
+   "position": [
+    1300,
+    132.8,
+    21000
+   ],
+   "height": 622.9,
+   "role": "landmark_tree"
+  },
+  {
+   "asset": "CommonTree_1",
+   "position": [
+    3500,
+    -10.0,
+    22300
+   ],
+   "height": 756.1,
+   "role": "landmark_tree"
+  },
+  {
+   "asset": "DeadTree_1",
+   "position": [
+    2989.5,
+    -37.0,
+    12168.7
+   ],
+   "height": 715.0,
+   "role": "gorge_tree"
+  },
+  {
+   "asset": "Rock_Medium_1",
+   "position": [
+    427.4,
+    -1530.0,
+    12526.1
+   ],
+   "height": 223.5,
+   "role": "gorge_rock"
+  },
+  {
+   "asset": "DeadTree_1",
+   "position": [
+    412.1,
+    -1190.8,
+    12699.7
+   ],
+   "height": 539.2,
+   "role": "gorge_tree"
+  },
+  {
+   "asset": "DeadTree_1",
+   "position": [
+    -399.4,
+    194.2,
+    12126.2
+   ],
+   "height": 775.4,
+   "role": "gorge_tree"
+  },
+  {
+   "asset": "Rock_Medium_1",
+   "position": [
+    3105.9,
+    -732.3,
+    12458.8
+   ],
+   "height": 288.8,
+   "role": "gorge_rock"
+  },
+  {
+   "asset": "Rock_Medium_2",
+   "position": [
+    3274.9,
+    -299.1,
+    12289.7
+   ],
+   "height": 245.0,
+   "role": "gorge_rock"
+  },
+  {
+   "asset": "DeadTree_1",
+   "position": [
+    215.8,
+    -308.2,
+    12148.0
+   ],
+   "height": 555.9,
+   "role": "gorge_tree"
+  },
+  {
+   "asset": "Rock_Medium_2",
+   "position": [
+    759.6,
+    -1302.0,
+    12339.2
+   ],
+   "height": 245.1,
+   "role": "gorge_rock"
+  },
+  {
+   "asset": "DeadTree_1",
+   "position": [
+    -132.8,
+    -574.8,
+    12401.3
+   ],
+   "height": 761.1,
+   "role": "gorge_tree"
+  },
+  {
+   "asset": "Rock_Medium_2",
+   "position": [
+    1660.7,
+    166.8,
+    12103.5
+   ],
+   "height": 204.0,
+   "role": "gorge_rock"
+  },
+  {
+   "asset": "Rock_Medium_1",
+   "position": [
+    495.4,
+    -790.8,
+    12142.6
+   ],
+   "height": 382.6,
+   "role": "gorge_rock"
+  },
+  {
+   "asset": "DeadTree_1",
+   "position": [
+    2324.6,
+    -732.4,
+    12438.4
+   ],
+   "height": 545.6,
+   "role": "gorge_tree"
+  },
+  {
+   "asset": "Rock_Medium_2",
+   "position": [
+    2779.1,
+    -689.4,
+    12420.8
+   ],
+   "height": 229.0,
+   "role": "gorge_rock"
+  },
+  {
+   "asset": "Rock_Medium_1",
+   "position": [
+    1714.6,
+    -823.3,
+    12511.8
+   ],
+   "height": 445.8,
+   "role": "gorge_rock"
+  }
+ ],
+ "report": {
+  "render": {
+   "parts": 11,
+   "vertices": 212374,
+   "triangles": 283254,
+   "bytes": 13593036
+  },
+  "building_textures": [
+   "B_Cloth.png",
+   "B_Furniture.png",
+   "B_Metal.png",
+   "B_Plaster.png",
+   "B_RockTrim.png",
+   "B_UnevenBrick.png",
+   "B_Vine.png",
+   "B_WoodTrim.png"
+  ],
+  "props": [
+   {
+    "parts": 11,
+    "vertices": 145153,
+    "triangles": 125095,
+    "bytes": 8879708
+   },
+   {
+    "parts": 13,
+    "vertices": 219317,
+    "triangles": 194179,
+    "bytes": 13447497
+   },
+   {
+    "parts": 12,
+    "vertices": 123477,
+    "triangles": 120547,
+    "bytes": 7638611
+   },
+   {
+    "parts": 12,
+    "vertices": 170884,
+    "triangles": 145733,
+    "bytes": 10444519
+   },
+   {
+    "parts": 11,
+    "vertices": 187184,
+    "triangles": 173356,
+    "bytes": 11523011
+   },
+   {
+    "parts": 7,
+    "vertices": 102514,
+    "triangles": 95278,
+    "bytes": 6312809
+   }
+  ],
+  "textures": [
+   "Q_Bark.png",
+   "Q_BarkDead.png",
+   "Q_BarkTwisted.png",
+   "Q_Flowers.png",
+   "Q_Grass.png",
+   "Q_Leaves.png",
+   "Q_LeavesAutumn.png",
+   "Q_LeavesBush.png",
+   "Q_LeavesPine.png",
+   "Q_LeavesTree.png",
+   "Q_Mushrooms.png",
+   "Q_PathRocks.png",
+   "Q_Rocks.png"
+  ],
+  "collision": {
+   "parts": 1,
+   "vertices": 29016,
+   "triangles": 16786,
+   "bytes": 1725673
+  },
+  "breakable_rock": {
+   "parts": 1,
+   "vertices": 351,
+   "triangles": 522,
+   "bytes": 22840
+  },
+  "breakable_rock_collision": {
+   "parts": 1,
+   "vertices": 24,
+   "triangles": 12,
+   "bytes": 1477
+  },
+  "placements": 568
+ }
+}

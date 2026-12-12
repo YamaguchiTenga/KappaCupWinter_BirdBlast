@@ -745,3 +745,23 @@ void Player::Render(RenderContext& rc)
 		}
 	}
 }
+
+
+void Player::ReturnToStagePoint(const Vector3& position)
+{
+    m_weaponController.AttackCansel();
+    m_isHoldingBomb = false;
+    m_isHoldingPowerBomb = false;
+    m_verticalSpeed = 0.0f;
+    m_moveSpeed = Vector3::Zero;
+    m_inputMoveSpeed = Vector3::Zero;
+    m_externalMoveSpeed = Vector3::Zero;
+    m_characterController.SetPosition(position);
+    Vector3 zeroVelocity = Vector3::Zero;
+    m_transform.m_position = m_characterController.Execute(zeroVelocity, 0.0f);
+    // 復帰直後に、落下前の伸縮や着地判定を引き継がない。
+    m_jumpVisualElapsed = -1.0f;
+    m_isLandingVisual = false;
+    m_wasInAir = false;
+    Actor::Update();
+}

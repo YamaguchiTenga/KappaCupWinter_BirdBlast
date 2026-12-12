@@ -15,6 +15,20 @@ struct CameraSetting
 
     // カメラが向く水平方向へ、注視点を何単位進めるか。区間ごとの構図に使う。
     float lookAhead = 100.0f;
+
+    // 回り込みの区間か。trueなら、cameraOffsetを毎フレーム計算し直す。
+    // 中心（塔）からプレイヤーへの水平な向きの先にカメラを置くので、カメラは常に塔の外側から塔の方を向く。
+    bool isOrbit = false;
+    // 回り込みの中心。Yは使わない。
+    Vector3 orbitCenter = Vector3::Zero;
+    // 注視点からカメラまでの水平な距離。
+    float orbitDistance = 650.0f;
+    // 注視点からカメラまでの高さ。
+    float orbitHeight = 550.0f;
+    // プレイヤーがこの高さ以上（塔の屋上や橋の上）では回り込まず、orbitBaseOffsetで後ろから映す。
+    float orbitTopHeight = 100000.0f;
+    // 回り込まないときに使うずらし量。
+    Vector3 orbitBaseOffset{ 0.0f, 650.0f, -1300.0f };
 };
 
 class FixedCameraController
@@ -33,11 +47,13 @@ public:
 
 private:
     void SelectSection(const Vector3& playerPosition);
+    // 塔の周囲では、プレイヤーの位置から外側のカメラ位置を求める。
+    void UpdateOrbitSettings(const Vector3& playerPosition, float deltaTime);
     void StartTransition();
     void UpdateTransition(float deltaTime);
 
     //登録する区間の数。設定配列の要素数と、調べる回数を揃えるために使う。
-    static constexpr int CameraSettingCount = 7;
+    static constexpr int CameraSettingCount = 11;
     //全区間のカメラ設定を持つ配列。位置の比較と、選ばれた設定の取得に使う
     CameraSetting m_cameraSettings[CameraSettingCount];
     //現在選ばれている区間の配列番号。
