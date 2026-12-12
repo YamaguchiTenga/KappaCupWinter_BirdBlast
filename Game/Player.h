@@ -3,6 +3,7 @@
 #include "AbilityController.h"
 #include "WeaponController.h"
 class BulletManager;
+class PlayerAfterImage;
 class Player : public Actor
 {
 public:
@@ -29,6 +30,23 @@ public:
 	const Vector3& GetPosition() const
 	{
 		return m_transform.m_position;
+	}
+
+	// 残像が、写したモデルの画面内判定に使う向きと基準の大きさ。
+	const Quaternion& GetRotation() const
+	{
+		return m_transform.m_rotation;
+	}
+
+	const Vector3& GetScale() const
+	{
+		return m_transform.m_scale;
+	}
+
+	// 描画に使った骨の行列。ジャンプの伸縮も含め、残像へそのまま写す。
+	const Matrix& GetBoneWorldMatrix(int boneNo) const
+	{
+		return m_modelRender.GetBone(boneNo)->GetWorldMatrix();
 	}
 
 	bool IsOnGround()
@@ -98,6 +116,8 @@ private:
 	static constexpr int AimAnimation = 4;
 	static constexpr int BombThrowAnimation = 5;
 	AnimationClip m_animationClips[6];
+	// Playerが生成・破棄する、SPEED中の残像の見た目。
+	PlayerAfterImage* m_afterImage = nullptr;
 	ModelRender m_heldBombRender;
 	ModelRender m_heldPowerBombRender;
 	bool m_isHoldingBomb = false;
