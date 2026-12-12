@@ -1,6 +1,8 @@
 #pragma once
 #include "BattleArea.h"
 #include <array>
+#include <memory>
+#include <vector>
 
 class Player;
 class Stage : public IGameObject
@@ -18,6 +20,7 @@ public:
 private:
 	ModelRender m_modelRender;
 	PhysicsStaticObject m_physicsStaticObject;
+    std::vector<std::unique_ptr<ModelRender>> m_scenery;
 	const Player* m_player = nullptr;
 	EnemyManager* m_enemyManager = nullptr;
 	SkyCube* sky = nullptr;

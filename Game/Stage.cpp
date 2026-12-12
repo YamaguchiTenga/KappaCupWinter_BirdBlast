@@ -17,16 +17,25 @@ Stage::~Stage()
 
 bool Stage::Start()
 {
+    // AI制作：検証用の谷地形と、同じ三角形の当たり判定を移植する。
     sky = NewGO<SkyCube>(0, "sky");
-    sky->SetType(enSkyCubeType_DayToon);
-
-    // AI制作の配置。KayKitの木・岩・草と、生成した地面をまとめたモデル。
-    m_modelRender.Init("Assets/modelData/Floor/KayKitForestStage/ForestTrail.tkm", nullptr, 0, enModelUpAxisY);
+    sky->SetType(enSkyCubeType_DayToon_2);
+    sky->SetScale(1500.0f);
+    sky->SetLuminance(0.8f);
+    if (m_player != nullptr) sky->SetPosition(m_player->GetPosition());
+    m_modelRender.Init("Assets/modelData/Floor/ValleyStage/DecoratedBase.tkm", nullptr, 0, enModelUpAxisY);
     m_modelRender.Update();
-
-    // 装飾の細かい形ではなく、床・地形・岩・幹の簡略化した判定を読み込む。
+    for (int i = 0; i < 6; ++i)
+    {
+        char path[160];
+        sprintf_s(path, "Assets/modelData/Floor/ValleyStage/Scenery_%d.tkm", i);
+        auto model = std::make_unique<ModelRender>();
+        model->Init(path, nullptr, 0, enModelUpAxisY);
+        model->Update();
+        m_scenery.push_back(std::move(model));
+    }
     ModelRender collisionModel;
-    collisionModel.Init("Assets/modelData/Floor/KayKitForestStage/ForestTrailCollision.tkm", nullptr, 0, enModelUpAxisY);
+    collisionModel.Init("Assets/modelData/Floor/ValleyStage/ValleyCollision.tkm", nullptr, 0, enModelUpAxisY);
     collisionModel.Update();
     m_physicsStaticObject.CreateFromModel(collisionModel.GetModel(), collisionModel.GetModel().GetWorldMatrix());
 
@@ -100,6 +109,7 @@ void Stage::Update()
 {
     if (m_player != nullptr && m_enemyManager != nullptr)
     {
+        sky->SetPosition(m_player->GetPosition());
         const Vector3& playerPosition = m_player->GetPosition();
         const float deltaTime = g_gameTime->GetFrameDeltaTime();
         for (BattleArea& area : m_battleAreas)
@@ -112,6 +122,7 @@ void Stage::Update()
 void Stage::Render(RenderContext& rc)
 {
     m_modelRender.Draw(rc);
+    for (auto& model : m_scenery) model->Draw(rc);
     for (BattleArea& area : m_battleAreas)
     {
         area.Render(rc);

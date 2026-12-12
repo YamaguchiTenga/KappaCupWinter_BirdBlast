@@ -3,21 +3,48 @@
 
 void FixedCameraController::Initialize()
 {
-    m_cameraSettings[0].startPosition = Vector3(0.0f, 0.0f, -1550.0f);
+    // 検証用のRouteCamera.csvに保存された、主ルート全7区間の構図を使う。
+    m_cameraSettings[0].startPosition = Vector3(0.0000f, 0.0000f, -1550.0000f);
+    m_cameraSettings[0].endPosition = Vector3(0.0000f, 360.0000f, 5100.0000f);
+    m_cameraSettings[0].cameraOffset = Vector3(31.4237f, 663.4874f, -1292.7855f);
+    m_cameraSettings[0].targetOffset = Vector3(9.6454f, -488.7041f, 0.0000f);
+    m_cameraSettings[0].lookAhead = 147.2000f;
 
-    m_cameraSettings[0].endPosition = Vector3(0.0f, 360.0f, 5100.0f);
+    m_cameraSettings[1].startPosition = Vector3(0.0000f, 360.0000f, 5100.0000f);
+    m_cameraSettings[1].endPosition = Vector3(4200.0000f, 360.0000f, 5100.0000f);
+    m_cameraSettings[1].cameraOffset = Vector3(-900.0000f, 750.0000f, -1100.0000f);
+    m_cameraSettings[1].targetOffset = Vector3(0.0000f, 150.0000f, 0.0000f);
+    m_cameraSettings[1].lookAhead = 200.0000f;
 
-    m_cameraSettings[0].cameraOffset = Vector3(0.0f, 650.0f, -1300.0f);
+    m_cameraSettings[2].startPosition = Vector3(4200.0000f, 360.0000f, 5100.0000f);
+    m_cameraSettings[2].endPosition = Vector3(4200.0000f, 900.0000f, 13800.0000f);
+    m_cameraSettings[2].cameraOffset = Vector3(0.0000f, 650.0000f, -1300.0000f);
+    m_cameraSettings[2].targetOffset = Vector3(0.0000f, 150.0000f, 0.0000f);
+    m_cameraSettings[2].lookAhead = 200.0000f;
 
-    m_cameraSettings[0].targetOffset = Vector3(0.0f, 150.0f, 0.0f);
+    m_cameraSettings[3].startPosition = Vector3(4200.0000f, 900.0000f, 13800.0000f);
+    m_cameraSettings[3].endPosition = Vector3(-1800.0000f, 900.0000f, 13800.0000f);
+    m_cameraSettings[3].cameraOffset = Vector3(900.0000f, 750.0000f, -1100.0000f);
+    m_cameraSettings[3].targetOffset = Vector3(0.0000f, 150.0000f, 0.0000f);
+    m_cameraSettings[3].lookAhead = 200.0000f;
 
-    m_cameraSettings[1].startPosition = Vector3(0.0f, 360.0f, 5100.0f);
+    m_cameraSettings[4].startPosition = Vector3(-1800.0000f, 900.0000f, 13800.0000f);
+    m_cameraSettings[4].endPosition = Vector3(-1800.0000f, 1500.0000f, 19900.0000f);
+    m_cameraSettings[4].cameraOffset = Vector3(0.0000f, 750.0000f, -1300.0000f);
+    m_cameraSettings[4].targetOffset = Vector3(0.0000f, 150.0000f, 0.0000f);
+    m_cameraSettings[4].lookAhead = 200.0000f;
 
-    m_cameraSettings[1].endPosition = Vector3(4200.0f, 360.0f, 5100.0f);
+    m_cameraSettings[5].startPosition = Vector3(-1800.0000f, 1500.0000f, 19900.0000f);
+    m_cameraSettings[5].endPosition = Vector3(4500.0000f, 1500.0000f, 19900.0000f);
+    m_cameraSettings[5].cameraOffset = Vector3(0.0000f, 1100.0000f, -1500.0000f);
+    m_cameraSettings[5].targetOffset = Vector3(0.0000f, 150.0000f, 0.0000f);
+    m_cameraSettings[5].lookAhead = 200.0000f;
 
-    m_cameraSettings[1].cameraOffset = Vector3(-900.0f, 750.0f, -1100.0f);
-
-    m_cameraSettings[1].targetOffset = Vector3(0.0f, 150.0f, 0.0f);
+    m_cameraSettings[6].startPosition = Vector3(4500.0000f, 1500.0000f, 19900.0000f);
+    m_cameraSettings[6].endPosition = Vector3(4500.0000f, 1000.0000f, 30500.0000f);
+    m_cameraSettings[6].cameraOffset = Vector3(-1387.5818f, 418.4757f, -109.4693f);
+    m_cameraSettings[6].targetOffset = Vector3(1039.1625f, -121.3791f, 0.0000f);
+    m_cameraSettings[6].lookAhead = -280.0385f;
 
     m_currentSettingIndex = 0;
 
@@ -171,4 +198,8 @@ void FixedCameraController::UpdateTransition(float deltaTime)
         + (targetSetting.targetOffset -
             m_transitionStartSetting.targetOffset) 
         * transitionRatio;
+
+    // 前を見る量も補間し、区間が変わった瞬間に画面の中心が跳ねるのを防ぐ。
+    m_displaySetting.lookAhead = m_transitionStartSetting.lookAhead
+        + (targetSetting.lookAhead - m_transitionStartSetting.lookAhead) * transitionRatio;
 }

@@ -12,6 +12,9 @@ struct CameraSetting
 
     //プレイヤーから注視点までのずらし量。どこを見るかを決めるために使う。
     Vector3 targetOffset{ 0.0f, 150.0f, 0.0f };
+
+    // カメラが向く水平方向へ、注視点を何単位進めるか。区間ごとの構図に使う。
+    float lookAhead = 100.0f;
 };
 
 class FixedCameraController
@@ -34,7 +37,7 @@ private:
     void UpdateTransition(float deltaTime);
 
     //登録する区間の数。設定配列の要素数と、調べる回数を揃えるために使う。
-    static constexpr int CameraSettingCount = 2;
+    static constexpr int CameraSettingCount = 7;
     //全区間のカメラ設定を持つ配列。位置の比較と、選ばれた設定の取得に使う
     CameraSetting m_cameraSettings[CameraSettingCount];
     //現在選ばれている区間の配列番号。

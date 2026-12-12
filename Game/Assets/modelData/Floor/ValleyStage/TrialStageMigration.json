@@ -1,0 +1,21 @@
+{
+  "source": "C:\\my\\Obaka\\03_Shooting2\\Game\\Assets\\modelData\\PrototypeStage\\Decorated",
+  "scope": "Step 1: trial terrain/scenery/collision and seven camera compositions; existing gameplay retained",
+  "backup": "C:\\Users\\01264034\\Documents\\Codex\\2026-11-12\\3d-c-my-01-project-02\\work\\backup-before-trial-stage-step1",
+  "camera_source": "C:\\my\\Obaka\\03_Shooting2\\Game\\Assets\\Camera\\RouteCamera.csv",
+  "camera_csv_sha256": "af5e99549f2399e015e6992dc615435ac82f63ce4a2e010a6bf2cbf60133ffdf",
+  "camera_transition_seconds": 0.8,
+  "runtime_sha256": {
+    "DecoratedBase.tkm": "75c46a443ced811f8803f30a40216c9e49a9b690d7415444417ec6e0369d1a77",
+    "ValleyCollision.tkm": "e978305c4f6f0b613786deb37ad8a5e27bf14e302f2892667d3f97e49888a771",
+    "Scenery_0.tkm": "5a4782bd6d62d38945ee57c57323e5d3e162f9414e91919be15f48389affc1a9",
+    "Scenery_1.tkm": "7e6293275c60b33485eafa340db5db3772edf293e34d259016de7d76deb8c177",
+    "Scenery_2.tkm": "d4e928334cb65e84f1ca57638a77bfc5b42abfc618c79562387a78bff4255548",
+    "Scenery_3.tkm": "d30561abeafc8e7d2a9513018e1116f952569fe42ee03f6bfc3dcae8ebb0205e",
+    "Scenery_4.tkm": "260b98ffced8a7ee26b53fa966624e86f8a412c379bbe3f4728d671e3d559cac",
+    "Scenery_5.tkm": "20402e7608840d454a82ca391465629440daee7b3a7435b3b126617078419b44",
+    "DecorPalette.dds": "bd29838dc0038d2f0f4dac933bdc0ada5f89be45180b5a401dffd4ed4335c59a",
+    "TerrainSurface.dds": "40822d95e47d34852bf921295f5d306979e6bf4d2c899a5fb16cc676e6240958",
+    "forest_texture.dds": "e2b1c4f19ce1ad9624ddbbacb8f9f08fce83921f262ff0138d6eab1893fba4b8"
+  }
+}

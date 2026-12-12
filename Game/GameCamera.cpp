@@ -90,7 +90,7 @@ void GameCamera::Update()
 	cameraForward.Normalize();
 
 	// 画面の中心を奥へずらし、プレイヤーを手前側に映す。
-	target += cameraForward * 100.0f;
+	target += cameraForward * setting.lookAhead;
 
 		//視点を計算する。
 	Vector3 pos = target + m_toCameraPosition;//m_toCameraPosition分座標をずらして三人称視点に
