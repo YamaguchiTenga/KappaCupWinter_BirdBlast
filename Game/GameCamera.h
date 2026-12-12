@@ -28,6 +28,18 @@ public:
 	void UpdateFocus(float deltaTime);
 
 private:
+	// 壁の補正を鳥へ近づく方向に限定し、離れるときだけゆっくり戻す。
+	Vector3 ResolveCameraCollision(const Vector3& pivot, const Vector3& desiredPosition, float deltaTime);
+	float m_cameraDistanceRatio = 1.0f;
+	float m_cameraReturnDelayRemaining = 0.0f;
+	Vector3 m_previousCameraPivot = Vector3::Zero;
+	bool m_hasPreviousCameraPivot = false;
+	float m_cameraReturnDelay = 0.2f;
+	float m_cameraMaxShakeOffset = 12.0f; // 壁を避ける球の半径20より小さくする。
+	float m_cameraReturnSpeed = 400.0f; // 元の距離へ戻す速さ（ワールド単位/秒）。
+	float m_cameraCollisionPadding = 15.0f; // 壁際で揺れても近接面が食い込まない余裕。
+
+
 	// 地形との衝突を調べ、安全なカメラ位置を求めるエンジンの機能。
 	CameraCollisionSolver m_cameraCollisionSolver;
 
@@ -43,6 +55,7 @@ private:
 
 	//注視点からカメラまでのベクトル
 	Vector3 m_toCameraPosition  = Vector3::Zero;
+
 	//注目演出の座標と演出中かどうかを管理する。
 	CameraFocusController m_cameraFocusController;
 };
