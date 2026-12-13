@@ -1,6 +1,7 @@
 #include "stdafx.h"
 #include "Player.h"
 #include "PlayerAfterImage.h"
+#include "PlayerPowerAura.h"
 #include"BulletManager.h"
 #include"Bullet.h"
 #include "EffectManager.h"
@@ -16,6 +17,10 @@ Player::~Player()
 	if (m_afterImage != nullptr)
 	{
 		DeleteGO(m_afterImage);
+	}
+	if (m_powerAura != nullptr)
+	{
+		DeleteGO(m_powerAura);
 	}
 }
 
@@ -48,6 +53,7 @@ bool Player::Start()
 	m_characterController.Init(25.0f, 75.0f, m_transform.m_position);
 	// Playerより後に更新され、そのフレームで描画する姿勢を写し取る。
 	m_afterImage = NewGO<PlayerAfterImage>(0, "playerAfterImage");
+	m_powerAura = NewGO<PlayerPowerAura>(0, "playerPowerAura");
 	return true;
 }
 

@@ -4,6 +4,7 @@
 #include "WeaponController.h"
 class BulletManager;
 class PlayerAfterImage;
+class PlayerPowerAura;
 class Player : public Actor
 {
 public:
@@ -118,6 +119,8 @@ private:
 	AnimationClip m_animationClips[6];
 	// Playerが生成・破棄する、SPEED中の残像の見た目。
 	PlayerAfterImage* m_afterImage = nullptr;
+	// Playerが生成・破棄する、POWER中の赤いオーラ。
+	PlayerPowerAura* m_powerAura = nullptr;
 	ModelRender m_heldBombRender;
 	ModelRender m_heldPowerBombRender;
 	bool m_isHoldingBomb = false;
