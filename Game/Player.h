@@ -100,6 +100,8 @@ public:
 private:
 	void UpdateInvincibility(float deltaTime);
 	void UpdateAnimation();
+	// 進行方向はそのままに、風の発動中だけ回した描画用の向きを返す。
+	Quaternion UpdateWindVisualRotation(float deltaTime);
 	// 現在の移動速度を、目標の移動速度へ少しずつ近づける。
 	void UpdateMoveInertia(const Vector3& targetMoveSpeed, float deltaTime);
 	// 踏み切り・着地を判断し、描画するモデルだけを伸縮させて更新する。
@@ -116,7 +118,10 @@ private:
 	static constexpr int BombHoldAnimation = 3;
 	static constexpr int AimAnimation = 4;
 	static constexpr int BombThrowAnimation = 5;
-	AnimationClip m_animationClips[6];
+	static constexpr int WindAnimation = 6;
+	AnimationClip m_animationClips[7];
+	float m_windVisualAngle = 0.0f; // 見た目だけの回転角度。風の解除時に0へ戻す。
+	float m_windVisualSpinSpeed = 720.0f; // 毎秒2回転。進行方向や移動速度には使わない。
 	// Playerが生成・破棄する、SPEED中の残像の見た目。
 	PlayerAfterImage* m_afterImage = nullptr;
 	// Playerが生成・破棄する、POWER中の赤いオーラ。

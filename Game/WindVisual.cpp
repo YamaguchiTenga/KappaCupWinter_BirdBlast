@@ -1,7 +1,7 @@
 ﻿#include "stdafx.h"
 #include "WindVisual.h"
 
-// AI実装：体の周りの風の帯と、後方へ伸びる尾を描く。
+// AI実装：白い螺旋が巻き上がる竜巻。検証用で確認した通常・POWERの見た目を描く。
 bool WindVisual::Start()
 {
     ModelInitData visual;
@@ -10,7 +10,7 @@ bool WindVisual::Start()
     visual.m_modelUpAxis = enModelUpAxisY;
     visual.m_expandConstantBuffer = &m_visualParameters;
     visual.m_expandConstantBufferSize = sizeof(m_visualParameters);
-    // 明るさを加算せず、薄い水色を半透明で重ねる。
+    // 明るさを加算せず、白い帯を半透明で重ねる。帯の隙間から鳥が見える。
     visual.m_alphaBlendMode = AlphaBlendMode_Trans;
     visual.m_isDepthWrite = false;
     visual.m_cullMode = D3D12_CULL_MODE_NONE;

@@ -1,4 +1,5 @@
-// AI実装：POWER中の暴風。灰色がかった水色を半透明で重ね、発光は加算しない。
+// AI制作：下が細く上へ広がる、白い螺旋の竜巻。鳥は帯の隙間から見え隠れする。
+// 不透明な殻や加算発光は使わず、実際の隙間と高速の流れで風を見せる。
 cbuffer ModelCb : register(b0)
 {
     float4x4 mWorld;
@@ -7,7 +8,7 @@ cbuffer ModelCb : register(b0)
 };
 cbuffer WindCb : register(b1)
 {
-    float4 wind; // x: elapsed seconds, y: visibility
+    float4 wind; // x：経過秒数、y：発動時の表示割合。
 };
 struct VSInput
 {
@@ -22,26 +23,20 @@ struct PSInput
 PSInput VSMain(VSInput input)
 {
     PSInput output;
-    float3 p = input.position;
     float layer = floor(input.uv.x);
-    float angle = wind.x * (7.0 + layer * 0.22);
-    if (layer < 0.5)
-    {
-        angle = wind.x * 5.0;
-    }
-    else if (layer >= 11.0)
-    {
-        angle = wind.x * 1.8;
-    }
+    float3 p = input.position;
+    float heightRatio = saturate((p.y + 48.0) / 249.6);
+    // 層ごとに速さを変え、全体が一枚の物体として回っている印象を避ける。
+    float angle = -wind.x * (22.0 + layer * 1.4);
     float s = sin(angle), c = cos(angle);
     p.xz = float2(p.x * c - p.z * s, p.x * s + p.z * c);
-    if (layer < 11.0)
-    {
-        float t = saturate((p.y + 42.0) / 320.0);
-        // 上部ほど少し揺れる。中心の鳥の位置は動かさない。
-        p.x += sin(wind.x * 5.0 + t * 4.0) * t * 7.0;
-        p.z += cos(wind.x * 4.0 + t * 5.0) * t * 6.0;
-    }
+    // 上へ行くほど波打つ。輪郭を丸く崩し、筒や殻のような硬さを減らす。
+    float around = atan2(p.z, p.x);
+    float wobble = 1.0 + (0.025 + 0.035 * heightRatio) * sin(around * 3.0 - wind.x * 7.0 + layer);
+    p.xz *= wobble;
+    p.y += sin(around * 4.0 - wind.x * 9.0) * heightRatio * 4.0;
+    // 発動直後は細い風から広がる。完全表示後は大きさを変えない。
+    p.xz *= 0.6 + 0.4 * wind.y;
     output.position = mul(mProj, mul(mView, mul(mWorld, float4(p, 1.0))));
     output.uv = input.uv;
     return output;
@@ -51,33 +46,13 @@ float4 PSMain(PSInput input) : SV_Target0
     float layer = floor(input.uv.x);
     float along = frac(input.uv.x);
     float across = input.uv.y;
-    float edge = smoothstep(0.0, 0.24, across) * (1.0 - smoothstep(0.76, 1.0, across));
-    float3 colour;
-    float opacity;
-    if (layer < 0.5)
-    {
-        float strata = 0.5 + 0.5 * sin(across * 110.0 + along * 8.0 - wind.x * 17.0);
-        colour = lerp(float3(0.10, 0.15, 0.18), float3(0.24, 0.32, 0.35), strata);
-        opacity = (0.12 + strata * 0.06) * edge;
-    }
-    else if (layer < 11.0)
-    {
-        float ends = smoothstep(0.0, 0.07, along) * (1.0 - smoothstep(0.84, 1.0, along));
-        float centre = 1.0 - abs(across * 2.0 - 1.0);
-        colour = lerp(float3(0.24, 0.34, 0.38), float3(0.42, 0.52, 0.56), centre);
-        opacity = 0.52 * edge * ends;
-        if (layer >= 9.0)
-        {
-            opacity *= 1.15;
-        }
-    }
-    else
-    {
-        // 明るい区間を外側から中心へ送って、吸い込み方向を表す。
-        float packet = pow(saturate(0.5 + 0.5 * cos((along * 2.0 - wind.x * 2.5) * 6.283185)), 3.0);
-        float ends = sin(along * 3.141593);
-        colour = float3(0.45, 0.58, 0.62);
-        opacity = (0.06 + 0.24 * packet) * edge * ends;
-    }
+    float edge = smoothstep(0.0, 0.13, across) * (1.0 - smoothstep(0.87, 1.0, across));
+    float ends = smoothstep(0.0, 0.035, along) * (1.0 - smoothstep(0.94, 1.0, along));
+    // 白い帯の中を細い流れが走る。明暗は控えめにして点滅を避ける。
+    float streak = 0.5 + 0.5 * sin(along * 80.0 - wind.x * 16.0 + across * 4.0);
+    float center = 1.0 - abs(across * 2.0 - 1.0);
+    float3 colour = lerp(float3(0.60, 0.81, 0.87), float3(0.94, 0.98, 1.0), center * 0.8 + streak * 0.2);
+    float opacity = 0.93 * edge * ends * (0.90 + 0.10 * streak);
+    if (layer >= 2.0) opacity *= 0.85;
     return float4(colour, opacity * wind.y);
 }

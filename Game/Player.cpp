@@ -42,7 +42,9 @@ bool Player::Start()
 	m_animationClips[AimAnimation].SetLoopFlag(true);
 	m_animationClips[BombThrowAnimation].Load("Assets/modelData/Player/BombThrow_Player.tka");
 	m_animationClips[BombThrowAnimation].SetLoopFlag(false);
-	m_modelRender.Init("Assets/modelData/Player/Player_WithGunMount.tkm", m_animationClips, 6);
+	m_animationClips[WindAnimation].Load("Assets/modelData/Player/WindSpin_Player.tka");
+	m_animationClips[WindAnimation].SetLoopFlag(true);
+	m_modelRender.Init("Assets/modelData/Player/Player_WithGunMount.tkm", m_animationClips, 7);
 	m_heldBombRender.Init("Assets/modelData/Bullets/QuaterniusBomb/Bomb.tkm");
 	m_heldPowerBombRender.Init("Assets/modelData/Bullets/PowerBomb/PowerBomb.tkm");
 	m_modelRender.PlayAnimation(0);
@@ -123,7 +125,8 @@ void Player::UpdateJumpVisual(float deltaTime)
 		m_transform.m_scale.z * horizontalScale);
 
 	// 元の大きさ・位置と当たり判定は変えず、描画する大きさだけを変える。
-	m_modelRender.SetTRS(m_transform.m_position, m_transform.m_rotation, renderScale);
+	const Quaternion renderRotation = UpdateWindVisualRotation(deltaTime);
+	m_modelRender.SetTRS(m_transform.m_position, renderRotation, renderScale);
 	m_modelRender.Update();
 
 	if (m_jumpVisualElapsed >= 0.0f)
@@ -134,6 +137,28 @@ void Player::UpdateJumpVisual(float deltaTime)
 			m_jumpVisualElapsed = -1.0f;
 		}
 	}
+}
+
+
+Quaternion Player::UpdateWindVisualRotation(float deltaTime)
+{
+    if (!m_weaponController.IsWindActive())
+    {
+        m_windVisualAngle = 0.0f;
+        return m_transform.m_rotation;
+    }
+
+    m_windVisualAngle += m_windVisualSpinSpeed * deltaTime;
+    m_windVisualAngle = std::fmod(m_windVisualAngle, 360.0f);
+    // m_transformの向きは移動に使うため、描画専用の向きを別に作る。
+    Vector3 visualForward = Vector3::AxisZ;
+    m_transform.m_rotation.Apply(visualForward);
+    Quaternion spinRotation;
+    spinRotation.SetRotationDegY(m_windVisualAngle);
+    spinRotation.Apply(visualForward);
+    Quaternion visualRotation;
+    visualRotation.SetRotationYFromDirectionXZ(visualForward);
+    return visualRotation;
 }
 
 float Player::CalculateJumpVisualScale() const
@@ -304,6 +329,16 @@ void Player::UpdateTakingDamage(float deltaTime)
 
 void Player::UpdateAnimation()
 {
+    // 風の専用ポーズを待機・歩行・前の射撃モーションより優先する。
+    if (m_weaponController.IsWindActive())
+    {
+        if (m_currentAnimation != WindAnimation)
+        {
+            m_modelRender.PlayAnimation(WindAnimation, 0.1f);
+            m_currentAnimation = WindAnimation;
+        }
+        return;
+    }
 	// ボムを投げた後は、腕の振り下ろしが終わるまで待機・歩行に戻さない。
 	// 被弾・持ち替え・次のボムを構えた場合は、投げ動作を中断できる。
 	const int bombWeaponIndex = 1;
