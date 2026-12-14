@@ -10,6 +10,7 @@ struct WeaponAttackContext//Player::Attack()でこの変数を作る
 	bool isHeld = false;
 	bool isPower = false;
 	bool isSpeed = false;
+	bool isInAir = false; // 攻撃開始時に空中か。剣の横薙ぎ・縦回転を選ぶ。
 	Vector3 position = Vector3::Zero;
 	Vector3 direction = Vector3::AxisZ;
 
@@ -23,6 +24,14 @@ enum class WeaponAttackResult
 	Laser,
 	PowerLaser,
 	Bomb
+};
+
+// 武器の攻撃に合わせて、鳥のアニメーションを選ぶための情報。
+struct WeaponAnimationState
+{
+    enum class Type { None, SwordGround, SwordAir, SwordPower };
+    Type type = Type::None;
+    float elapsed = -1.0f; // 攻撃開始からの秒数。連続攻撃の再開も見分ける。
 };
 
 class AimGuide;
@@ -53,6 +62,24 @@ public:
 	//純粋仮想関数（= 0）：ここには処理を書かず、各武器の子クラスで実装する。
 	virtual WeaponAttackResult HandleAttack(const WeaponAttackContext& context) = 0;//Handleは扱うという意味
 	virtual void AttackCansel() = 0;
+
+    virtual WeaponAnimationState GetAnimationState() const
+    {
+        return {};
+    }
+
+    // 剣は待ち時間中も、振り終わりと構えの表示を更新する必要がある。
+    // 他の武器は従来どおり、待ち時間中の構え・照準を止める。
+    virtual bool ShouldUpdateDuringCooldown() const
+    {
+        return false;
+    }
+
+    // 攻撃による水平移動。通常はゼロ、POWER剣だけ突進速度を返す。
+    virtual Vector3 GetAttackMoveVelocity(float deltaTime) const
+    {
+        return Vector3::Zero;
+    }
 
 	//パワーレーザー用の移動制限
 	//通常は移動を制限しない。必要な武器だけ上書きする。

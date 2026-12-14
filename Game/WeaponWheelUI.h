@@ -29,10 +29,9 @@ private:
 	void UpdateLayout();
 
 	const Player* m_player = nullptr;
-	static constexpr int m_weaponCount = 3;//配列のサイズに使うにはconstではなくこの書き方
+	static constexpr int m_weaponCount = 4;//配列のサイズに使うにはconstではなくこの書き方
 	SpriteRender m_weapon[m_weaponCount];
 	SpriteRender m_selectedWeapon[m_weaponCount];
-	SpriteRender m_emptySlotRender;//左の空き枠。近接武器ができたらここに入れる
 
 	int m_highlightedWeaponIndex = 0;
 	float m_openTimer = 0.0f;//開いてからの経過時間

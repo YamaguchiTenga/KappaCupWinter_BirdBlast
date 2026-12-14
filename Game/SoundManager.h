@@ -22,7 +22,10 @@ public:
         WeaponDecided = 8,
         Notice = 9,
         WeakpointHit = 10,
-        Footstep = 11
+        Footstep = 11,
+        SwordPowerDash = 14,
+        SwordAirSpin = 15,
+        SwordGroundSlash = 16
     };
 
     void Initialize();

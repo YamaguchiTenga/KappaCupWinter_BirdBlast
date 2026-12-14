@@ -18,6 +18,7 @@ bool WeaponUI::Start()
         "Assets/UI/Adventure/Medal_Laser.DDS",
         "Assets/UI/Adventure/Medal_Bomb.DDS",
         "Assets/UI/Adventure/Medal_Wind.DDS",
+        "Assets/UI/Adventure/Medal_Sword.DDS",
     };
     for (int i = 0; i < WeaponCount; i++)
     {

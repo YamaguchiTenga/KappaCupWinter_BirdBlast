@@ -14,7 +14,7 @@ public:
     void Render(RenderContext& rc) override;
 
 private:
-    static const int WeaponCount = 3; // 0:レーザー 1:ボム 2:風
+    static const int WeaponCount = 4; // 0:レーザー 1:ボム 2:風 3:剣
 
     Player* m_player = nullptr;
     int m_selectedWeaponIndex = 0;

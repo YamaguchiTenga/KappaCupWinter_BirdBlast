@@ -55,6 +55,8 @@
     <ClCompile Include="WeaponWheelUI.cpp" />
     <ClCompile Include="WindWeapon.cpp" />
     <ClCompile Include="WindVisual.cpp" />
+    <ClCompile Include="SwordWeapon.cpp" />
+    <ClCompile Include="SwordVisual.cpp" />
     <ClCompile Include="BatEnemy.cpp" />
     <ClCompile Include="FixedCameraController.cpp" />
     <ClCompile Include="CameraFocusController.cpp" />
@@ -109,6 +111,8 @@
     <ClInclude Include="WeaponWheelUI.h" />
     <ClInclude Include="WindWeapon.h" />
     <ClInclude Include="WindVisual.h" />
+    <ClInclude Include="SwordWeapon.h" />
+    <ClInclude Include="SwordVisual.h" />
     <ClInclude Include="BatEnemy.h" />
     <ClInclude Include="FixedCameraController.h" />
     <ClInclude Include="CameraFocusController.h" />

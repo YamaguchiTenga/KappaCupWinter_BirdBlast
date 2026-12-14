@@ -44,7 +44,15 @@ bool Player::Start()
 	m_animationClips[BombThrowAnimation].SetLoopFlag(false);
 	m_animationClips[WindAnimation].Load("Assets/modelData/Player/WindSpin_Player.tka");
 	m_animationClips[WindAnimation].SetLoopFlag(true);
-	m_modelRender.Init("Assets/modelData/Player/Player_WithGunMount.tkm", m_animationClips, 7);
+	m_animationClips[SwordGroundAnimation].Load("Assets/modelData/Player/Sword_Ground_Player.tka");
+	m_animationClips[SwordGroundAnimation].SetLoopFlag(false);
+	m_animationClips[SwordAirAnimation].Load("Assets/modelData/Player/Sword_Air_Player.tka");
+	m_animationClips[SwordAirAnimation].SetLoopFlag(false);
+	m_animationClips[SwordPowerAnimation].Load("Assets/modelData/Player/Sword_Power_Player.tka");
+	m_animationClips[SwordPowerAnimation].SetLoopFlag(false);
+	m_animationClips[SwordReadyAnimation].Load("Assets/modelData/Player/Sword_Ready_Player.tka");
+	m_animationClips[SwordReadyAnimation].SetLoopFlag(true);
+	m_modelRender.Init("Assets/modelData/Player/Player_WithGunMount.tkm", m_animationClips, 11);
 	m_heldBombRender.Init("Assets/modelData/Bullets/QuaterniusBomb/Bomb.tkm");
 	m_heldPowerBombRender.Init("Assets/modelData/Bullets/PowerBomb/PowerBomb.tkm");
 	m_modelRender.PlayAnimation(0);
@@ -329,6 +337,32 @@ void Player::UpdateTakingDamage(float deltaTime)
 
 void Player::UpdateAnimation()
 {
+    // 新しい攻撃の開始フレーム以外は、通常の速さで再生する。
+    m_modelRender.SetAnimationSpeed(1.0f);
+    // 剣の攻撃状態に合わせ、鳥自身の横振り・前転・突進姿勢を再生する。
+    if (GetSelectedWeaponIndex() == 3 && !m_TakingDamage)
+    {
+        const WeaponAnimationState state = m_weaponController.GetAnimationState();
+        int animation = SwordReadyAnimation;
+        if (state.type == WeaponAnimationState::Type::SwordGround) animation = SwordGroundAnimation;
+        if (state.type == WeaponAnimationState::Type::SwordAir) animation = SwordAirAnimation;
+        if (state.type == WeaponAnimationState::Type::SwordPower) animation = SwordPowerAnimation;
+        // SPEEDで次の一振りが間を空けず始まった場合も、先頭から再生する。
+        const bool restarted = state.elapsed >= 0.0f && state.elapsed < m_lastSwordAnimationTime;
+        if (animation != m_currentAnimation || restarted)
+        {
+            float blend = 0.0f;
+            if (animation == SwordReadyAnimation) blend = 0.08f;
+            m_modelRender.PlayAnimation(animation, blend);
+            // 剣の攻撃時計が0のフレームは、アニメーションも0秒目を表示する。
+            if (animation != SwordReadyAnimation) m_modelRender.SetAnimationSpeed(0.0f);
+            m_currentAnimation = animation;
+        }
+        m_lastSwordAnimationTime = state.elapsed;
+        return;
+    }
+    m_lastSwordAnimationTime = -1.0f;
+
     // 風の専用ポーズを待機・歩行・前の射撃モーションより優先する。
     if (m_weaponController.IsWindActive())
     {
@@ -532,6 +566,17 @@ void Player::Move()
 			m_inputMoveSpeed = forward * windSpeed;
 		}
 	}
+    // 横薙ぎ中は慣性による移動も止める。重力とノックバックは下で加える。
+    if (m_weaponController.GetAnimationState().type == WeaponAnimationState::Type::SwordGround)
+    {
+        m_inputMoveSpeed = Vector3::Zero;
+    }
+    // POWER剣の突進中は、通常入力より攻撃による移動を優先する。
+    const Vector3 attackVelocity = m_weaponController.GetAttackMoveVelocity(g_gameTime->GetFrameDeltaTime());
+    if (!m_TakingDamage && m_weaponController.GetAnimationState().type == WeaponAnimationState::Type::SwordPower)
+    {
+        m_inputMoveSpeed = attackVelocity;
+    }
 	//合計して最終的な速度を決定する
 	m_moveSpeed = m_inputMoveSpeed + m_externalMoveSpeed;
 	m_moveSpeed.y += m_verticalSpeed;
@@ -571,6 +616,11 @@ void Player::UpdateMoveInertia(const Vector3& targetMoveSpeed, float deltaTime)
 
 void Player::Rotation()
 {
+    // 剣を振り始めた向きを維持し、鳥の姿勢と剣の判定の向きを合わせる。
+    if (m_weaponController.GetAnimationState().type != WeaponAnimationState::Type::None)
+    {
+        return;
+    }
 	//武器によって移動も回転もできないならリターン
 	if (m_weaponController.IsMovementAndRotationLocked())
 	{
@@ -684,6 +734,7 @@ void Player::Attack()
 	//現在のPOWER状態
 	context.isPower = m_abilityController.IsPowerActive();
 	context.isSpeed = m_abilityController.IsSpeedActive();
+	context.isInAir = !m_characterController.IsOnGround() || m_verticalSpeed > 0.0f;
 
 	constexpr int BombWeaponIndex = 1;
 	const bool isBombSelected = GetSelectedWeaponIndex() == BombWeaponIndex;

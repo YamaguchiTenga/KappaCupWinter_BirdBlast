@@ -277,6 +277,8 @@
     <ClCompile Include="WeaponWheelUI.cpp" />
     <ClCompile Include="WindWeapon.cpp" />
     <ClCompile Include="WindVisual.cpp" />
+    <ClCompile Include="SwordWeapon.cpp" />
+    <ClCompile Include="SwordVisual.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="AbilityController.h" />
@@ -329,6 +331,8 @@
     <ClInclude Include="WeaponWheelUI.h" />
     <ClInclude Include="WindWeapon.h" />
     <ClInclude Include="WindVisual.h" />
+    <ClInclude Include="SwordWeapon.h" />
+    <ClInclude Include="SwordVisual.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

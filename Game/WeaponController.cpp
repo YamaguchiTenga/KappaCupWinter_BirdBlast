@@ -8,6 +8,7 @@
 #include"BombWeapon.h"
 #include "EnemyManager.h"
 #include"WindWeapon.h"
+#include "SwordWeapon.h"
 
 void WeaponController::Initialize(BulletManager* bulletManager)
 {
@@ -35,6 +36,11 @@ void WeaponController::Initialize(BulletManager* bulletManager)
 	auto windWeapon = std::make_unique<WindWeapon>();
 	windWeapon->Initialize(enemyManager);
 	m_weapons[2] = std::move(windWeapon);
+
+	// 左の4枠目は剣。敵一覧を渡し、武器自身が接触判定を調べる。
+	auto swordWeapon = std::make_unique<SwordWeapon>();
+	swordWeapon->Initialize(enemyManager);
+	m_weapons[3] = std::move(swordWeapon);
 }
 
 void WeaponController::Update(float deltaTime, float cooldownRate)
@@ -55,7 +61,7 @@ WeaponAttackResult WeaponController::HandleAttack(const WeaponAttackContext& con
 	if (weapon)
 	{
 		// 待ち時間中は構え・照準・構え音の処理へ進めず、前の構えも解除する。
-		if (!weapon->CanStartAttack())
+		if (!weapon->CanStartAttack() && !weapon->ShouldUpdateDuringCooldown())
 		{
 			weapon->AttackCansel();
 			return WeaponAttackResult::None;
@@ -140,4 +146,18 @@ void WeaponController::AttackCansel()
 		weapon->AttackCansel();
 	}
 
+}
+// 選択中の武器が要求した移動と、攻撃アニメーションの状態をPlayerへ渡す。
+Vector3 WeaponController::GetAttackMoveVelocity(float deltaTime) const
+{
+    const auto& weapon = m_weapons[m_selectedWeaponIndex];
+    if (weapon != nullptr) return weapon->GetAttackMoveVelocity(deltaTime);
+    return Vector3::Zero;
+}
+
+WeaponAnimationState WeaponController::GetAnimationState() const
+{
+    const auto& weapon = m_weapons[m_selectedWeaponIndex];
+    if (weapon != nullptr) return weapon->GetAnimationState();
+    return {};
 }

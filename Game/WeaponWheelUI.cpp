@@ -11,29 +11,29 @@ namespace
 	const float HighlightScale = 1.2f;     // 倒している方向の丸の大きさ（倍）。
 	const float OpenDuration = 0.12f;      // 飛び出し終わるまでの時間（秒）。
 
-	// 丸の向き。右スティックを倒す方向と同じ並び。0:上(レーザー) 1:下(ボム) 2:右(風)。
+	// 丸の向き。右スティックを倒す方向と同じ並び。0:上(レーザー) 1:下(ボム) 2:右(風) 3:左(剣)。
 	const Vector3 SlotDirections[] = {
 		{ 0.0f, 1.0f, 0.0f },
 		{ 0.0f, -1.0f, 0.0f },
 		{ 1.0f, 0.0f, 0.0f },
+		{ -1.0f, 0.0f, 0.0f },
 	};
-	// 左は近接武器用の空き枠。
-	const Vector3 EmptySlotDirection{ -1.0f, 0.0f, 0.0f };
 }
 
 bool WeaponWheelUI::Start()
 {
 	m_player = FindGO<Player>("player");
 
-	m_emptySlotRender.Init("Assets/UI/Adventure/Slot_Empty.DDS", SlotSize, SlotSize);
 
 	m_weapon[0].Init("Assets/UI/Adventure/Slot_Laser.DDS", SlotSize, SlotSize);//レーザー
 	m_weapon[1].Init("Assets/UI/Adventure/Slot_Bomb.DDS", SlotSize, SlotSize);//ボム
 	m_weapon[2].Init("Assets/UI/Adventure/Slot_Wind.DDS", SlotSize, SlotSize);//風
+	m_weapon[3].Init("Assets/UI/Adventure/Slot_Sword.DDS", SlotSize, SlotSize);//剣
 
 	m_selectedWeapon[0].Init("Assets/UI/Adventure/Slot_Laser_Selected.DDS", SlotSize, SlotSize);
 	m_selectedWeapon[1].Init("Assets/UI/Adventure/Slot_Bomb_Selected.DDS", SlotSize, SlotSize);
 	m_selectedWeapon[2].Init("Assets/UI/Adventure/Slot_Wind_Selected.DDS", SlotSize, SlotSize);
+	m_selectedWeapon[3].Init("Assets/UI/Adventure/Slot_Sword_Selected.DDS", SlotSize, SlotSize);
 
 	m_openTimer = OpenDuration;
 	UpdateLayout();
@@ -74,9 +74,6 @@ void WeaponWheelUI::UpdateLayout()
 		m_weapon[i].Update();
 		m_selectedWeapon[i].Update();
 	}
-	m_emptySlotRender.SetPosition(m_position + EmptySlotDirection * (SlotDistance * spread));
-	m_emptySlotRender.SetScale({ spread, spread, 1.0f });
-	m_emptySlotRender.Update();
 }
 
 void WeaponWheelUI::Render(RenderContext& rc)
@@ -86,7 +83,6 @@ void WeaponWheelUI::Render(RenderContext& rc)
 		return;
 	}
 	//右下のメダル周囲にアイコンを出し、全画面を覆う背景は描かない。
-	m_emptySlotRender.Draw(rc);
 	for (int i = 0; i < m_weaponCount; i++)
 	{
 		//選択中なら色付きが表示されて
@@ -126,6 +122,14 @@ void WeaponWheelUI::UpdateSelection(float stickX, float stickY)
 			}
 			m_highlightedWeaponIndex = 2;
 		}
+        else if (stickX <= -threshold)
+        {
+            if (3 != m_highlightedWeaponIndex)
+            {
+                SoundManager::PlaySE(SoundManager::Effect::WeaponSelected);
+            }
+            m_highlightedWeaponIndex = 3; // 左の剣
+        }
 
 		return;
 	}
