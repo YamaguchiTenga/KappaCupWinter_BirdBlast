@@ -123,7 +123,9 @@ private:
 	static constexpr int SwordAirAnimation = 8;
 	static constexpr int SwordPowerAnimation = 9;
 	static constexpr int SwordReadyAnimation = 10;
-	AnimationClip m_animationClips[11];
+	static constexpr int HitAnimation = 11;
+	static constexpr int AnimationCount = 12;
+	AnimationClip m_animationClips[AnimationCount];
 	float m_lastSwordAnimationTime = -1.0f; // 前回の攻撃秒数。連続攻撃を先頭から再生し直すために使う。
 	float m_windVisualAngle = 0.0f; // 見た目だけの回転角度。風の解除時に0へ戻す。
 	float m_windVisualSpinSpeed = 720.0f; // 毎秒2回転。進行方向や移動速度には使わない。

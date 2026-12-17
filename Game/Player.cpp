@@ -52,7 +52,10 @@ bool Player::Start()
 	m_animationClips[SwordPowerAnimation].SetLoopFlag(false);
 	m_animationClips[SwordReadyAnimation].Load("Assets/modelData/Player/Sword_Ready_Player.tka");
 	m_animationClips[SwordReadyAnimation].SetLoopFlag(true);
-	m_modelRender.Init("Assets/modelData/Player/Player_WithGunMount.tkm", m_animationClips, 11);
+	// 付属の被弾モーションを、今の操作不能時間0.3秒に合わせて変換したもの。
+	m_animationClips[HitAnimation].Load("Assets/modelData/Player/Hit_Stowed_Player.tka");
+	m_animationClips[HitAnimation].SetLoopFlag(false);
+	m_modelRender.Init("Assets/modelData/Player/Player_WithGunMount.tkm", m_animationClips, AnimationCount);
 	m_heldBombRender.Init("Assets/modelData/Bullets/QuaterniusBomb/Bomb.tkm");
 	m_heldPowerBombRender.Init("Assets/modelData/Bullets/PowerBomb/PowerBomb.tkm");
 	m_modelRender.PlayAnimation(0);
@@ -339,6 +342,20 @@ void Player::UpdateAnimation()
 {
     // 新しい攻撃の開始フレーム以外は、通常の速さで再生する。
     m_modelRender.SetAnimationSpeed(1.0f);
+
+    // 被弾中は、攻撃・構え・歩行より先に被弾姿勢を選ぶ。
+    // 同じアニメーションを毎フレーム先頭から再生し直さない。
+    if (m_TakingDamage)
+    {
+        if (m_currentAnimation != HitAnimation)
+        {
+            m_modelRender.PlayAnimation(HitAnimation, 0.025f);
+            m_currentAnimation = HitAnimation;
+        }
+        // 中断前の剣の攻撃秒数を残さない。
+        m_lastSwordAnimationTime = -1.0f;
+        return;
+    }
     // 剣の攻撃状態に合わせ、鳥自身の横振り・前転・突進姿勢を再生する。
     if (GetSelectedWeaponIndex() == 3 && !m_TakingDamage)
     {
