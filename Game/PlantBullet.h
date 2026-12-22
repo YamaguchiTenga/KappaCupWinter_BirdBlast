@@ -4,6 +4,9 @@
 class PlantBullet : public Bullet
 {
 public:
+    // 再利用するたびに、種の見た目の回転を初期化する。
+    void Fire(const Vector3& position, const Vector3& moveSpeed, BulletTeam team) override;
+
     // 発射速度の計算と、実際の移動で共通して使う重力の強さ。
     static constexpr float Gravity = 3000.0f;
 
@@ -17,4 +20,5 @@ protected:
 
 private:
     void CreateSporeArea();
+    float m_spinAngle = 0.0f; // 飛行中の種を回す角度。移動や当たり判定には使わない。
 };
