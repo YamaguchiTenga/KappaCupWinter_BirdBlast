@@ -108,6 +108,8 @@ public:
 
 	void UpdateAbility();
 private:
+	void UpdateWeapons(float deltaTime);
+	void UpdateKnockback(float deltaTime);
 	void UpdateInvincibility(float deltaTime);
 	void UpdateAnimation();
 	// 死亡中は入力を受けず、落下と死亡モーションだけを進める。
@@ -181,9 +183,9 @@ private:
 	Vector3 m_externalMoveSpeed = Vector3::Zero;
 	Vector3 m_environmentMove = Vector3::Zero; // ステージの風から加わる、このフレームの移動速度。
 	//ノックバックの速度
-	float KnockbackSpeed = 800.0f;
-	//ノックバックの減速
-	float KnockbackDeceleration = 4000.0f;
+	float m_knockbackSpeed = 800.0f;
+	//ノックバックの減速ii
+	float m_knockbackDeceleration = 4000.0f;
 	CharacterController m_characterController;
 	//ジャンプの強さ
 	float m_jumpPower = 500.0f;

@@ -77,7 +77,7 @@ bool Player::Start()
 	m_transform.m_scale = { 2.0f, 2.0f, 2.0f };
 
 	m_transform.m_rotation.SetRotationDegY(90.0f);
-	// 森1〜4を奥へ移した量に合わせて、森の入口から開始する。
+	// スタート地点：巨大な森の入口（草むらの小道の手前）。
 	m_transform.m_position.z = -300.0f + Stage::ForestShiftZ;
 	m_characterController.Init(25.0f, 75.0f, m_transform.m_position);
 	// Playerより後に更新され、そのフレームで描画する姿勢を写し取る。
@@ -108,10 +108,30 @@ void Player::Update()
 	UpdateFootDust(previousPosition);
 	UpdateFootsteps(deltaTime);
 
+	UpdateKnockback(deltaTime);
+	Rotation();
+	UpdateWeapons(deltaTime);
+	Attack();
+	UpdateAnimation();
+	UpdateJumpVisual(deltaTime);
+}
+
+void Player::UpdateWeapons(float deltaTime)
+{
+	float cooldownRate = 1.0f;
+	if (m_abilityController.IsSpeedActive())
+	{
+		cooldownRate = 5.0f;
+	}
+	m_weaponController.Update(deltaTime, cooldownRate);
+}
+
+void Player::UpdateKnockback(float deltaTime)
+{
 	const float externalSpeed = m_externalMoveSpeed.Length();
 	if (externalSpeed > 0.0f)
 	{
-		const float remainingSpeed = externalSpeed - KnockbackDeceleration * deltaTime;
+		const float remainingSpeed = externalSpeed - m_knockbackDeceleration * deltaTime;
 		if (remainingSpeed > 0.0f)
 		{
 			m_externalMoveSpeed *= remainingSpeed / externalSpeed;
@@ -121,16 +141,6 @@ void Player::Update()
 			m_externalMoveSpeed = Vector3::Zero;
 		}
 	}
-	Rotation();
-	float cooldownRate = 1.0f;
-	if (m_abilityController.IsSpeedActive())
-	{
-		cooldownRate = 5.0f;
-	}
-	m_weaponController.Update(deltaTime, cooldownRate);
-	Attack();
-	UpdateAnimation();
-	UpdateJumpVisual(deltaTime);
 }
 
 void Player::UpdateJumpVisual(float deltaTime)
@@ -319,67 +329,84 @@ void Player::UpdateFootDust(const Vector3& previousPosition)
 
 void Player::UpdateFootsteps(float deltaTime)
 {
-	// 歩いていないとき、ジャンプ中、被弾中には足音を鳴らさない。
+	//入力による移動を取得
 	Vector3 inputMoveSpeed = m_inputMoveSpeed;
+	//XとZが動いているかを調べたいため、Yを0にして除外する
 	inputMoveSpeed.y = 0.0f;
+	//空中にいるか、縦の速度が0以上か、ダメージを受けているか、XかZの移動がほぼ0だったら
 	if (!m_characterController.IsOnGround() || m_verticalSpeed > 0.0f ||
 		m_TakingDamage || m_hp <= 0 || inputMoveSpeed.Length() <= 0.001f)
 	{
+		//足音を鳴らすためのタイマーを0にして
 		m_footstepTimer = 0.0f;
+		//リターン
 		return;
 	}
-
-	// 地上で移動入力が続いた時間を数え、設定した間隔に達するまで待つ。
+	//条件を満たしていればタイマーを進める
 	m_footstepTimer += deltaTime;
+	//設定した間隔に達するまではリターンし続ける
 	if (m_footstepTimer < m_footstepInterval)
 	{
 		return;
 	}
-
+	//設定した感覚に達したら音を鳴らして
 	SoundManager::PlaySE(SoundManager::Effect::Footstep);
-	// 再生したので経過時間を0に戻し、次の足音まで数え直す。
+	//経過時間を0に戻し、次の足音まで数え直す
 	m_footstepTimer = 0.0f;
 }
 
 void Player::TakeDamage(int damage, const Vector3& knockbackDirection)
 {
+	//無敵状態ならリターン
 	if (damage <= 0 || m_invincibleTimeRemaining > 0.0f)
 	{
 		return;
 	}
-
+	//HPを減らす
 	m_hp -= damage;
 	if (m_hp < 0)
 	{
 		m_hp = 0;
 	}
-
+	//ダメージを受けている状態にする
 	m_TakingDamage = true;
 	m_isJumpRising = false;
 	m_isFlipping = false;
 	m_TakingDamageTimer = 0.3f;
+	//ボムの構えを無効化する
 	m_isHoldingBomb = false;
 	m_isHoldingPowerBomb = false;
+	//攻撃を中断させる
 	m_weaponController.AttackCansel();
-	constexpr float invincibleDuration = 1.0f;
+	//無敵時間をセット
+	const float invincibleDuration = 1.0f;
+	//無敵の残り時間に入れる
 	m_invincibleTimeRemaining = invincibleDuration;
-
+	//呼び出し元が設定するノックバックを入れる
 	Vector3 direction = knockbackDirection;
+	//Y方向にはさせない
 	direction.y = 0.0f;
+	//ノックバックが0以上あれば
 	if (direction.Length() > 0.001f)
 	{
+		//正規化して
 		direction.Normalize();
-		m_externalMoveSpeed = direction * KnockbackSpeed;
+		//設定したノックバックの速度を掛ける
+		m_externalMoveSpeed = direction * m_knockbackSpeed;
 	}
 }
 
 void Player::UpdateInvincibility(float deltaTime)
 {
+	//無敵時間が残っていれば
 	if (m_invincibleTimeRemaining > 0.0f)
 	{
+		//減らす
 		m_invincibleTimeRemaining -= deltaTime;
+		//0いかになれば
 		if (m_invincibleTimeRemaining < 0.0f)
 		{
+			//0で保つ
 			m_invincibleTimeRemaining = 0.0f;
 		}
 	}
@@ -387,16 +414,19 @@ void Player::UpdateInvincibility(float deltaTime)
 
 void Player::UpdateTakingDamage(float deltaTime)
 {
+	//ダメージを受けていなかったらリターン
 	if (!m_TakingDamage)
 	{
 		return;
 	}
-
+	//タイマーを減らす
 	m_TakingDamageTimer -= deltaTime;
-
+	//0以下になったら
 	if (m_TakingDamageTimer <= 0.0f)
 	{
+		//0で保つ
 		m_TakingDamageTimer = 0.0f;
+		//ダメージを受けているか、をfalseに
 		m_TakingDamage = false;
 	}
 }
@@ -443,7 +473,7 @@ void Player::UpdateDeath(float deltaTime)
 
 void Player::UpdateAnimation()
 {
-    // 新しい攻撃の開始フレーム以外は、通常の速さで再生する。
+    //普段は通常の速さで再生する。新しい攻撃の開始フレームは0にして、アニメーションの経過時間も0にする
     m_modelRender.SetAnimationSpeed(1.0f);
 
     // 死亡は被弾よりも優先する。最後まで再生した後も、この姿勢を保つ。
@@ -471,11 +501,15 @@ void Player::UpdateAnimation()
         m_lastSwordAnimationTime = -1.0f;
         return;
     }
-    // 剣の攻撃状態に合わせ、鳥自身の横振り・前転・突進姿勢を再生する。
+
+    //剣の状態かつダメージを受けていない時
     if (GetSelectedWeaponIndex() == 3 && !m_TakingDamage)
     {
+		//アニメーションの状態を取得
         const WeaponAnimationState state = m_weaponController.GetAnimationState();
+
         int animation = SwordReadyAnimation;
+        // 攻撃しておらず、接地して横に移動しているときは、剣を持った歩行を選ぶ。
         // 空中では剣用の上昇・落下姿勢を使う。下の攻撃状態がこれらの姿勢より優先される。
         const bool isSwordAttack = state.type != WeaponAnimationState::Type::None;
         const bool isMoving = fabsf(m_inputMoveSpeed.x) >= 0.001f || fabsf(m_inputMoveSpeed.z) >= 0.001f;
@@ -679,10 +713,10 @@ void Player::Move()
 	if (m_weaponController.IsMoveInputLocked())
 	{
 		//入力による移動をゼロに
-		// 目標だけをゼロにすることで、構えた瞬間も少し進みながら減速する。
+		//目標だけをゼロにすることで、構えた瞬間も少し進みながら減速する。
 		targetMoveSpeed = Vector3::Zero;
 	}
-	// 射撃中とボムを投げる動作中は踏ん張り、入力による横移動と再加速を止める。
+	// 射撃中とボムを投げる動作中は入力による横移動と再加速を止める。
 	if ((m_currentAnimation == ShootAnimation || m_currentAnimation == BombThrowAnimation) &&
 		m_modelRender.IsPlayingAnimation())
 	{
@@ -846,7 +880,7 @@ void Player::Rotation()
 
 		//このフレームで左右に回す角度を求める。
 		float turnAngle = g_pad[0]->GetLStickXF()* m_aimTurnSpeed* g_gameTime->GetFrameDeltaTime();
-		//今回追加で回す(forwardに足す)分だけを入れるローカル変数
+		//今回追加で回す(forwardに足す)分を入れるローカル変数
 		Quaternion rotation;
 		//rotationをturnAngle分回して変更するという設定をする
 		rotation.SetRotationDegY(turnAngle);
@@ -856,19 +890,23 @@ void Player::Rotation()
 		m_transform.m_rotation.SetRotationYFromDirectionXZ(forward);
 		return;
 	}
-
+	//風の発動中
 	if (m_weaponController.IsWindActive())
 	{
-		float turnAngle = g_pad[0]->GetLStickXF() * m_windTurnSpeed * g_gameTime->GetFrameDeltaTime();
-
+		//回転の基準になる角度
 		Vector3 forward = Vector3::AxisZ;
+		//現在向いている角度分forwardを回す
 		m_transform.m_rotation.Apply(forward);
-
+		//今回追加で回す分を入れるローカル変数
 		Quaternion rotation;
+		//このフレームで左右に回す角度を求める
+		float turnAngle = g_pad[0]->GetLStickXF() * m_windTurnSpeed * g_gameTime->GetFrameDeltaTime();
+		//rotationをturunAngle分回す設定をする
 		rotation.SetRotationDegY(turnAngle);
+		//変更したrotation分forwardを回す
 		rotation.Apply(forward);
-
-		m_transform.m_rotation.SetRotationYFromDirectionXZ(forward);//rotationを変更させる
+		//forwardをm_transform.m_rotationに入れ、プレイヤーに保存する
+		m_transform.m_rotation.SetRotationYFromDirectionXZ(forward);
 		return;
 	}
 	//xかzの移動速度があったら(スティックの入力があったら)。
@@ -949,7 +987,7 @@ void Player::Attack()
 	context.direction = Vector3::AxisZ;
 	m_transform.m_rotation.Apply(context.direction);
 
-	//現在のPOWER状態
+	//現在の状態
 	context.isPower = m_abilityController.IsPowerActive();
 	context.isSpeed = m_abilityController.IsSpeedActive();
 	context.isInAir = !m_characterController.IsOnGround() || m_verticalSpeed > 0.0f;
