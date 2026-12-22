@@ -161,7 +161,7 @@ void WindWeapon::CheckHit(float deltaTime, const WeaponAttackContext& context)
 void WindWeapon::PullEnemies(const WeaponAttackContext& context)
 {
     //引き寄せるスピード
-    float pullSpeed = 500.0f;
+    float pullSpeed = 1000.0f;
 
     for (Enemy* enemy : m_enemyManager->GetEnemies())
     {
