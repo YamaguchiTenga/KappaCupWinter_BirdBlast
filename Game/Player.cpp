@@ -1,4 +1,4 @@
-#include "stdafx.h"
+﻿#include "stdafx.h"
 #include "Player.h"
 #include "PlayerAfterImage.h"
 #include "PlayerPowerAura.h"
@@ -65,6 +65,10 @@ bool Player::Start()
 	m_animationClips[SwordJumpAnimation].SetLoopFlag(false);
 	m_animationClips[SwordFallAnimation].Load("Assets/modelData/Player/Sword_Fall_Player.tka");
 	m_animationClips[SwordFallAnimation].SetLoopFlag(true);
+	m_animationClips[JumpAnimation].Load("Assets/modelData/Player/Jump_Player.tka");
+	m_animationClips[JumpAnimation].SetLoopFlag(false);
+	m_animationClips[FallAnimation].Load("Assets/modelData/Player/Fall_Player.tka");
+	m_animationClips[FallAnimation].SetLoopFlag(true);
 	m_modelRender.Init("Assets/modelData/Player/Player_WithGunMount.tkm", m_animationClips, AnimationCount);
 	m_heldBombRender.Init("Assets/modelData/Bullets/QuaterniusBomb/Bomb.tkm");
 	m_heldPowerBombRender.Init("Assets/modelData/Bullets/PowerBomb/PowerBomb.tkm");
@@ -158,8 +162,41 @@ void Player::UpdateJumpVisual(float deltaTime)
 		m_transform.m_scale.z * horizontalScale);
 
 	// 元の大きさ・位置と当たり判定は変えず、描画する大きさだけを変える。
-	const Quaternion renderRotation = UpdateWindVisualRotation(deltaTime);
-	m_modelRender.SetTRS(m_transform.m_position, renderRotation, renderScale);
+	Quaternion renderRotation = UpdateWindVisualRotation(deltaTime);
+	Vector3 renderPosition = m_transform.m_position;
+
+	// ----- 一番高いジャンプのときの前回り（AI制作・12/16） -----
+	// 着地したり、ダメージを受けたり、ほかの姿勢になったら、回転をやめる。
+	if (m_isFlipping && (!isInAir || m_TakingDamage || m_hp <= 0 || !IsInJumpPose()))
+	{
+		m_isFlipping = false;
+	}
+	if (m_isFlipping)
+	{
+		m_flipElapsed += deltaTime;
+		float t = m_flipElapsed / m_flipDuration;
+		if (t >= 1.0f)
+		{
+			t = 1.0f;
+			m_isFlipping = false;
+		}
+		// 最初に勢いよく回り、最後はゆっくり止まる（1−(1−t)^2）。
+		const float eased = 1.0f - (1.0f - t) * (1.0f - t);
+		const float angle = 360.0f * eased * m_flipDirection;
+		// 鳥の体の「左右の軸」（モデルのX軸）で回す。先に回してから、いつもの向き（ヨー）を付ける。
+		Quaternion flipRotation;
+		flipRotation.SetRotationDeg(Vector3::AxisX, angle);
+		Quaternion rotated;
+		rotated.Multiply(flipRotation, renderRotation);   // flip を先、renderRotation をあとにかける
+		// 足元ではなく体の真ん中を中心に回るよう、位置をずらす。
+		// 真ん中（足元から上へ m_flipCenterHeight）が、回したあとも同じ場所に来るようにする。
+		Vector3 center(0.0f, m_flipCenterHeight, 0.0f);
+		Vector3 rotatedCenter = center;
+		rotated.Apply(rotatedCenter);
+		renderPosition = renderPosition + center - rotatedCenter;
+		renderRotation = rotated;
+	}
+	m_modelRender.SetTRS(renderPosition, renderRotation, renderScale);
 	m_modelRender.Update();
 
 	if (m_jumpVisualElapsed >= 0.0f)
@@ -316,6 +353,8 @@ void Player::TakeDamage(int damage, const Vector3& knockbackDirection)
 	}
 
 	m_TakingDamage = true;
+	m_isJumpRising = false;
+	m_isFlipping = false;
 	m_TakingDamageTimer = 0.3f;
 	m_isHoldingBomb = false;
 	m_isHoldingPowerBomb = false;
@@ -373,6 +412,8 @@ void Player::UpdateDeath(float deltaTime)
         m_moveSpeed = Vector3::Zero;
         m_verticalSpeed = 0.0f;
         m_jumpVisualElapsed = -1.0f;
+        m_isJumpRising = false;
+        m_isFlipping = false;
         m_abilityController.StopSpeed();
         m_abilityController.StopPower();
     }
@@ -532,12 +573,29 @@ void Player::UpdateAnimation()
 		animation = BombHoldAnimation;
 	}
 
+	// 空中で、待機か歩行の姿勢を選んでいたら、ジャンプ専用の姿勢にする（AI制作・12/16）。
+	// 上がっている間は「上がる姿勢」、落ちている間は「落ちる姿勢」。構えやボムなど、ほかの姿勢はそのまま。
+	// ジャンプ開始の直後は接地判定が残ることがあるので、上向きの速さも調べる。
+	{
+		const bool isInAir = !m_characterController.IsOnGround() || m_verticalSpeed > 0.0f;
+		if (isInAir && !m_TakingDamage && (animation == 0 || animation == 1))
+		{
+			animation = m_verticalSpeed > 0.0f ? JumpAnimation : FallAnimation;
+		}
+	}
+
 	//animationは今回選んだ番号、m_currentAnimationは現在再生している番号
 	//違うときだけ切り替え、同じアニメーションを毎フレーム先頭から再生し直さない
 	if (animation != m_currentAnimation)
 	{
 		// blendは2つの姿勢を混ぜること。通常は0.15秒かけて滑らかに切り替える。
 		float blendTime = 0.15f;
+		// ジャンプ専用の姿勢への切り替えは、キビキビ見えるように速くする（AI制作・12/16）。
+		if (animation == JumpAnimation || animation == FallAnimation || m_currentAnimation == JumpAnimation || m_currentAnimation == FallAnimation)
+		{
+			blendTime = 0.07f;
+		}
+
 
 		// 切り替える前の姿勢で、銃を手に持っているかを調べる。
 		// 構えか射撃ならtrue、それ以外（背中に収納している姿勢）ならfalse。
@@ -635,6 +693,8 @@ void Player::Move()
 	{
 		//重力をゼロに
 		m_verticalSpeed = 0.0f;
+		m_isJumpRising = false;
+		m_isFlipping = false;
 
 		if (g_pad[0]->IsTrigger(enButtonA))
 		{
@@ -643,8 +703,41 @@ void Player::Move()
 	}
 	else
 	{
+		// ジャンプボタンを押している長さで高さを変える（AI制作・12/16）。
+		// 上がっている途中でボタンを離したら、上がる速さを弱める（1回だけ）。押し続ければ、今までどおりの高さまで上がる。
+		if (m_isJumpRising)
+		{
+			if (m_verticalSpeed <= 0.0f)
+			{
+				// 一番高いところを過ぎたら、もう調べない。
+				m_isJumpRising = false;
+				// ボタンを押したまま頂上まで来た＝一番高いジャンプなので、前へ1回転する（AI制作・12/16）。
+				// 剣やボムなど、ほかの動きをしている間は回らない（ジャンプ専用の姿勢のときだけ）。
+				if (IsInJumpPose())
+				{
+					m_isFlipping = true;
+					m_flipElapsed = 0.0f;
+				}
+			}
+			else if (!g_pad[0]->IsPress(enButtonA))
+			{
+				m_verticalSpeed *= m_jumpReleaseRatio;
+				m_isJumpRising = false;
+			}
+		}
 		//重力を作る
-		m_verticalSpeed -= m_gravity * g_gameTime->GetFrameDeltaTime();
+		// 上昇・頂上・下降で重力の強さを変える（AI制作・12/16）。上がるのも落ちるのも速く、頂上だけ少しふわっとする。
+		float gravityScale = m_verticalSpeed > 0.0f ? m_riseGravityScale : m_fallGravityScale;
+		if (std::abs(m_verticalSpeed) < m_apexSpeed)
+		{
+			gravityScale = m_apexGravityScale;
+		}
+		m_verticalSpeed -= m_gravity * gravityScale * g_gameTime->GetFrameDeltaTime();
+		// 落ちる速さが速くなりすぎないようにする。
+		if (m_verticalSpeed < -m_maxFallSpeed)
+		{
+			m_verticalSpeed = -m_maxFallSpeed;
+		}
 	}
 	//ダメージを受けた時
 	if (m_TakingDamage)
@@ -813,7 +906,10 @@ void Player::Jump()
 		SoundManager::PlaySE(SoundManager::Effect::PlayerJump);
 	}
 	constexpr float speedJumpMultiplier = 1.15f;
-	m_verticalSpeed = m_jumpPower;
+	// 高さと上昇中の重力から初速を求める。頂上付近では重力を弱めるので、実際の高さは少し増える。
+	m_verticalSpeed = std::sqrt(2.0f * m_gravity * m_riseGravityScale * m_jumpHeight);
+	m_isJumpRising = true;
+	m_isFlipping = false;
 	if (m_abilityController.IsSpeedActive())
 	{
 		m_verticalSpeed *= speedJumpMultiplier;

@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 #include"Actor.h"
 #include "AbilityController.h"
 #include "WeaponController.h"
@@ -136,7 +136,9 @@ private:
 	static constexpr int DeathAnimation = 13;
 	static constexpr int SwordJumpAnimation = 14;
 	static constexpr int SwordFallAnimation = 15;
-	static constexpr int AnimationCount = 16;
+	static constexpr int JumpAnimation = 16;
+	static constexpr int FallAnimation = 17;
+	static constexpr int AnimationCount = 18;
 	AnimationClip m_animationClips[AnimationCount];
 	float m_lastSwordAnimationTime = -1.0f; // 前回の攻撃秒数。連続攻撃を先頭から再生し直すために使う。
 	float m_windVisualAngle = 0.0f; // 見た目だけの回転角度。風の解除時に0へ戻す。
@@ -182,6 +184,21 @@ private:
 	float m_jumpPower = 500.0f;
 	//verticalは縦という意味
 	float m_verticalSpeed = 0.0f;
+	// 離陸後、ボタンを離すか頂上へ到達するまでtrue。高さ調整を1回だけ行うために使う。
+	bool m_isJumpRising = false;
+	float m_jumpReleaseRatio = 0.45f; // 上昇中に離したとき、残す上向き速度の割合。
+	float m_riseGravityScale = 1.4f; // 上昇中の重力倍率。素早く跳び上がるために使う。
+	float m_fallGravityScale = 2.0f; // 下降中の重力倍率。落下に勢いを付けるために使う。
+	float m_apexSpeed = 110.0f; // 上下速度の絶対値がこれ未満なら、頂上付近として扱う。
+	float m_apexGravityScale = 0.78f; // 頂上付近の重力倍率。少しだけ滞空させる。
+	float m_maxFallSpeed = 2600.0f; // 下向き速度の上限。落下が速くなり過ぎるのを防ぐ。
+	float m_jumpHeight = 150.0f; // 長押し時の初速を求める基準の高さ。頂上の重力調整で実際は少し高くなる。
+	bool m_isFlipping = false; // 見た目の前転中か。被弾・着地・別の姿勢で解除する。
+	float m_flipElapsed = 0.0f; // 前転開始からの秒数。回転の進み具合を求める。
+	float m_flipDuration = 0.42f; // 前転1回にかける秒数。
+	float m_flipDirection = 1.0f; // 回転方向。反転させる場合は-1。
+	float m_flipCenterHeight = 60.0f; // 足元から回転中心までの高さ。体の中央で回すために使う。
+	bool IsInJumpPose() const { return m_currentAnimation == JumpAnimation || m_currentAnimation == FallAnimation; }
 	// 伸縮演出を開始してからの秒数。-1は演出していない状態。
 	float m_jumpVisualElapsed = -1.0f;
 	// falseは踏み切り、trueは着地の伸縮を選ぶために使う。
