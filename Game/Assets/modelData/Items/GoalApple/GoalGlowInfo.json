@@ -1,0 +1,10 @@
+{
+  "ai_created": true,
+  "external_assets": false,
+  "source_model": "GoalApple.tkm",
+  "vertices": 5770,
+  "triangles": 1924,
+  "halo_diameter": 240,
+  "up_axis": "+Y",
+  "shader": "goalItemGlow.fx"
+}

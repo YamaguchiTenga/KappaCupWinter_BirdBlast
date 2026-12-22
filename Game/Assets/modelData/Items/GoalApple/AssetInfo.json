@@ -1,0 +1,20 @@
+{
+  "ai_created": true,
+  "external_assets": false,
+  "up_axis": "+Y",
+  "description": "Red apple with a brown stem and a folded green leaf, for the goal item.",
+  "vertices": 5766,
+  "triangles": 1922,
+  "bounds": [
+    [
+      -41.95508149796532,
+      -39.23289596019634,
+      -43.23647940393723
+    ],
+    [
+      44.08774956587275,
+      62.3,
+      43.23647940393723
+    ]
+  ]
+}
