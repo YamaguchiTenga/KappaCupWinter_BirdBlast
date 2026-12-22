@@ -5,13 +5,22 @@
 #include "PowerLaserBullet.h"
 #include"BombBullet.h"
 #include "PlantBullet.h"
+#include "EnemyBullet.h"
 #include "SporeArea.h"
 
 bool BulletManager::Start()
 {
 	for (int i = 0;i < BulletCount;i++)
 	{
-		m_enemyBullets[i] = NewGO<Bullet>(0);
+        // EnemyShotを使うゴブリンの弾を、ダウンロードした矢の見た目にする。
+        auto* arrowBullet = NewGO<EnemyBullet>(0);
+        arrowBullet->SetAppearance(EnemyBullet::Appearance::GoblinArrow);
+        m_enemyBullets[i] = arrowBullet;
+        // 胞子・音波も、それぞれ別のモデルで初期化する。
+        m_sporeBullets[i] = NewGO<EnemyBullet>(0);
+        m_sporeBullets[i]->SetAppearance(EnemyBullet::Appearance::MushroomSpore);
+        m_soundWaveBullets[i] = NewGO<EnemyBullet>(0);
+        m_soundWaveBullets[i]->SetAppearance(EnemyBullet::Appearance::BatSoundWave);
 		m_plantBullets[i] = NewGO<PlantBullet>(0);
 	}
 
@@ -46,6 +55,8 @@ BulletManager::~BulletManager()
 	for (int i = 0;i < BulletCount;i++)
 	{
 		DeleteGO(m_enemyBullets[i]);
+        DeleteGO(m_sporeBullets[i]);
+        DeleteGO(m_soundWaveBullets[i]);
 		DeleteGO(m_plantBullets[i]);
 	}
 
@@ -69,13 +80,31 @@ bool BulletManager::RequestFire(const Vector3& position, const Vector3& moveSpee
 		//基本弾。敵の通常の攻撃とする
 		for (int i = 0; i < BulletCount; i++)//弾の数だけ調べる
 		{
-			if (!m_enemyBullets[i]->isActive())//弾がactiveじゃなければ
+			if (m_enemyBullets[i]->IsStart() && !m_enemyBullets[i]->isActive())//弾がactiveじゃなければ
 			{
 				m_enemyBullets[i]->Fire(position, moveSpeed, team);//BulletクラスのFireを呼び出す。引数はこの関数とほぼ同じ形にしているので、そのまま渡して大丈夫
 				return true;//一発しか撃たないようにリターンを入れる
 			}
 		}
 	}
+    else if (type == BulletType::MushroomSpore || type == BulletType::BatSoundWave)
+    {
+        // 発射した敵に合う弾の一覧を選ぶ。モデルはStartで初期化済みなので作り直さない。
+        EnemyBullet** bullets = m_sporeBullets;
+        if (type == BulletType::BatSoundWave)
+        {
+            bullets = m_soundWaveBullets;
+        }
+
+        for (int i = 0; i < BulletCount; i++)
+        {
+            if (bullets[i]->IsStart() && !bullets[i]->isActive())
+            {
+                bullets[i]->Fire(position, moveSpeed, team);
+                return true;
+            }
+        }
+    }
 	else if (type == BulletType::PlantShot)
 	{
 		//植物の山なりの弾。敵の攻撃とする

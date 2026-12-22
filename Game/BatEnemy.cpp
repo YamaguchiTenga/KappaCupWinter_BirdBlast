@@ -86,7 +86,7 @@ void BatEnemy::Attack(float deltaTime)
 		shotDirection.Normalize();
 
 		//”­Ë‚ª‚Å‚«‚½‚ç
-		if (m_bulletManager->RequestFire(firePosition, shotDirection * m_shotSpeed,BulletTeam::Enemy, BulletType::EnemyShot))
+		if (m_bulletManager->RequestFire(firePosition, shotDirection * m_shotSpeed,BulletTeam::Enemy, BulletType::BatSoundWave))
 		{
 			//‰½”­Œ‚‚Á‚½‚©‚ğ‘‚â‚·
 			SoundManager::PlaySE(SoundManager::Effect::BatShot);

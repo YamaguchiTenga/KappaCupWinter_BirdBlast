@@ -17,6 +17,8 @@ enum BulletType
 	Bomb,      // ボム
 	EnemyShot, // 敵の基本射撃
 	PlantShot, // 植物の山なりの弾
+	MushroomSpore, // キノコの胞子。移動・威力は旧EnemyShotと同じ。
+	BatSoundWave,  // コウモリの音波。移動・威力は旧EnemyShotと同じ。
 };
 
 class Bullet : public Actor

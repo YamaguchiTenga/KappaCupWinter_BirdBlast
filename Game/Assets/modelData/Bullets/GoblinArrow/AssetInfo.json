@@ -1,0 +1,24 @@
+{
+  "model_creator": "Quaternius",
+  "model_ai_created": false,
+  "conversion_ai_implemented": true,
+  "source_url": "https://poly.pizza/m/Rt48KEPDGt",
+  "license": "CC0",
+  "forward_axis": "+Z",
+  "origin": "arrow tip",
+  "length": 100,
+  "triangles": 224,
+  "vertices": 672,
+  "bounds": [
+    [
+      -5.542570114135742,
+      -5.013972759246826,
+      -100.0
+    ],
+    [
+      3.173208713531494,
+      5.013956069946289,
+      0.0
+    ]
+  ]
+}

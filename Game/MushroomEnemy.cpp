@@ -67,7 +67,7 @@ void MushroomEnemy::Attack(float deltaTime)
 	firePosition.y += 50.0f;
 
 	// 弾を確保できず発射に失敗した場合は、発射音も鳴らさない。
-	if (m_bulletManager->RequestFire(firePosition, bulletSpeed, BulletTeam::Enemy, BulletType::EnemyShot))
+	if (m_bulletManager->RequestFire(firePosition, bulletSpeed, BulletTeam::Enemy, BulletType::MushroomSpore))
 	{
 		SoundManager::PlaySE(SoundManager::Effect::MushroomShot);
 	}

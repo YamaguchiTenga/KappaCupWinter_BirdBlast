@@ -239,6 +239,7 @@
     <ClCompile Include="SporeArea.cpp" />
     <ClCompile Include="BombWeapon.cpp" />
     <ClCompile Include="Bullet.cpp" />
+    <ClCompile Include="EnemyBullet.cpp" />
     <ClCompile Include="BulletManager.cpp" />
     <ClCompile Include="Enemy.cpp" />
     <ClCompile Include="MushroomEnemy.cpp" />
@@ -301,6 +302,7 @@
     <ClInclude Include="SporeArea.h" />
     <ClInclude Include="BombWeapon.h" />
     <ClInclude Include="Bullet.h" />
+    <ClInclude Include="EnemyBullet.h" />
     <ClInclude Include="BulletManager.h" />
     <ClInclude Include="Enemy.h" />
     <ClInclude Include="MushroomEnemy.h" />

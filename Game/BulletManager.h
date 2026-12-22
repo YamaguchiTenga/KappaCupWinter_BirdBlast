@@ -9,6 +9,7 @@ class Bullet;
 class PowerLaserBullet;
 class BombBullet;
 class PlantBullet;
+class EnemyBullet;
 
 class BulletManager : public IGameObject
 {
@@ -31,6 +32,8 @@ private:
 
 	Bullet* m_laserBullets[BulletCount] = {};
 	Bullet* m_enemyBullets[BulletCount] = {};
+	EnemyBullet* m_sporeBullets[BulletCount] = {};
+	EnemyBullet* m_soundWaveBullets[BulletCount] = {};
 	BombBullet* m_bombBullets[BulletCount] = {};
 	PlantBullet* m_plantBullets[BulletCount] = {};
 	PowerLaserBullet* m_powerLaserBullet = nullptr;
