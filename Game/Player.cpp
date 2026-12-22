@@ -52,6 +52,8 @@ bool Player::Start()
 	m_animationClips[SwordPowerAnimation].SetLoopFlag(false);
 	m_animationClips[SwordReadyAnimation].Load("Assets/modelData/Player/Sword_Ready_Player.tka");
 	m_animationClips[SwordReadyAnimation].SetLoopFlag(true);
+	m_animationClips[SwordWalkAnimation].Load("Assets/modelData/Player/Sword_Walk_Player.tka");
+	m_animationClips[SwordWalkAnimation].SetLoopFlag(true);
 	// 付属の被弾モーションを、今の操作不能時間0.3秒に合わせて変換したもの。
 	m_animationClips[HitAnimation].Load("Assets/modelData/Player/Hit_Stowed_Player.tka");
 	m_animationClips[HitAnimation].SetLoopFlag(false);
@@ -432,6 +434,7 @@ void Player::UpdateAnimation()
         int animation = SwordReadyAnimation;
         // 空中では剣用の上昇・落下姿勢を使う。下の攻撃状態がこれらの姿勢より優先される。
         const bool isSwordAttack = state.type != WeaponAnimationState::Type::None;
+        const bool isMoving = fabsf(m_inputMoveSpeed.x) >= 0.001f || fabsf(m_inputMoveSpeed.z) >= 0.001f;
         // 離陸直後は接地判定が残る場合があるので、上向きの速度も調べる。
         const bool isInAir = !m_characterController.IsOnGround() || m_verticalSpeed > 0.0f;
         if (!isSwordAttack)
@@ -446,6 +449,10 @@ void Player::UpdateAnimation()
                 {
                     animation = SwordFallAnimation;
                 }
+            }
+            else if (isMoving)
+            {
+                animation = SwordWalkAnimation;
             }
         }
         if (state.type == WeaponAnimationState::Type::SwordGround) animation = SwordGroundAnimation;

@@ -21,11 +21,11 @@ void SwordWeapon::Initialize(EnemyManager* enemyManager)
     m_visual = NewGO<SwordVisual>(0);
     // サイズは全体の幅・高さ・奥行き。剣の向きへ回転させて使う。
     m_normalCollision = NewGO<CollisionObject>(0);
-    m_normalCollision->CreateBox(Vector3::Zero, Quaternion::Identity, Vector3(50.0f, 90.0f, 150.0f));
+    m_normalCollision->CreateBox(Vector3::Zero, Quaternion::Identity, Vector3(75.0f, 135.0f, 225.0f));
     m_normalCollision->SetIsEnableAutoDelete(false);
     m_normalCollision->SetIsEnable(false);
     m_powerCollision = NewGO<CollisionObject>(0);
-    m_powerCollision->CreateBox(Vector3::Zero, Quaternion::Identity, Vector3(80.0f, 140.0f, 240.0f));
+    m_powerCollision->CreateBox(Vector3::Zero, Quaternion::Identity, Vector3(120.0f, 210.0f, 360.0f));
     m_powerCollision->SetIsEnableAutoDelete(false);
     m_powerCollision->SetIsEnable(false);
 }
@@ -196,7 +196,7 @@ WeaponAttackResult SwordWeapon::HandleAttack(const WeaponAttackContext& context)
 
     CollisionObject* collision = m_normalCollision;
     float centerDistance = 82.0f;
-    int damage = 2;
+    int damage = 3;
     if (m_attackIsPower)
     {
         collision = m_powerCollision;

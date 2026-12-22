@@ -4,6 +4,9 @@
 
 namespace
 {
+    // 斬撃・空中回転・POWER突進・命中の火花を、各方向へ1.5倍に拡大する。
+    const Vector3 EffectScale(1.5f, 1.5f, 1.5f);
+
     Quaternion FaceDirection(Vector3 direction)
     {
         const float horizontalLength = std::sqrt(direction.x * direction.x + direction.z * direction.z);
@@ -121,7 +124,7 @@ void SwordVisual::Update()
             if (i == 1 && type == WeaponAnimationState::Type::SwordAir) opacity = 1.0f;
             if (i >= 2 && type == WeaponAnimationState::Type::SwordPower) opacity = 1.0f;
             m_attackParameters[i] = Vector4(m_attackState.elapsed, opacity, static_cast<float>(i), 0.0f);
-            m_attackRenders[i].SetTRS(positions[i], yaw, Vector3::One);
+            m_attackRenders[i].SetTRS(positions[i], yaw, EffectScale);
             m_attackRenders[i].Update();
         }
     }
@@ -136,7 +139,7 @@ void SwordVisual::Update()
         }
         spark.parameters.x = spark.age;
         const Vector3 toCamera = g_camera3D->GetPosition() - spark.position;
-        spark.render.SetTRS(spark.position, FaceDirection(toCamera), Vector3::One);
+        spark.render.SetTRS(spark.position, FaceDirection(toCamera), EffectScale);
         spark.render.Update();
     }
 }

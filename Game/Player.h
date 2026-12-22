@@ -131,11 +131,12 @@ private:
 	static constexpr int SwordAirAnimation = 8;
 	static constexpr int SwordPowerAnimation = 9;
 	static constexpr int SwordReadyAnimation = 10;
-	static constexpr int HitAnimation = 11;
-	static constexpr int DeathAnimation = 12;
-	static constexpr int SwordJumpAnimation = 13;
-	static constexpr int SwordFallAnimation = 14;
-	static constexpr int AnimationCount = 15;
+	static constexpr int SwordWalkAnimation = 11;
+	static constexpr int HitAnimation = 12;
+	static constexpr int DeathAnimation = 13;
+	static constexpr int SwordJumpAnimation = 14;
+	static constexpr int SwordFallAnimation = 15;
+	static constexpr int AnimationCount = 16;
 	AnimationClip m_animationClips[AnimationCount];
 	float m_lastSwordAnimationTime = -1.0f; // 前回の攻撃秒数。連続攻撃を先頭から再生し直すために使う。
 	float m_windVisualAngle = 0.0f; // 見た目だけの回転角度。風の解除時に0へ戻す。
