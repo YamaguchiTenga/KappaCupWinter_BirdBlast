@@ -5,6 +5,7 @@
 #include<dxgidebug.h>
 
 #include "Title.h"
+#include "LoadingScreen.h"
 
 
 
@@ -28,12 +29,13 @@ void ReportLiveObjects()
 int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPWSTR lpCmdLine, int nCmdShow)
 {
 	//ゲームの初期化。
-	InitGame(hInstance, hPrevInstance, lpCmdLine, nCmdShow, TEXT("Game"));
+	InitGame(hInstance, hPrevInstance, lpCmdLine, nCmdShow, TEXT("BLAST BIRD"));
 	//////////////////////////////////////
 	// ここから初期化を行うコードを記述する。
 	//////////////////////////////////////
 
 	//Gameクラスのオブジェクトを作成。
+	// タイトルはステージを読み込まないため、ロード画面を挟まず表示する。
 	NewGO<Title>(0, "title");
 
 	//////////////////////////////////////

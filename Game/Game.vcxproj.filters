@@ -28,6 +28,9 @@
     <ClCompile Include="Transform.cpp" />
     <ClCompile Include="GameCamera.cpp" />
     <ClCompile Include="Stage.cpp" />
+    <ClCompile Include="StageBackdrop.cpp" />
+    <ClCompile Include="LoadingScreen.cpp" />
+    <ClCompile Include="LoadingBirdParade.cpp" />
     <ClCompile Include="Enemy.cpp" />
     <ClCompile Include="MushroomEnemy.cpp" />
     <ClCompile Include="PlantEnemy.cpp" />
@@ -83,6 +86,11 @@
     <ClInclude Include="Transform.h" />
     <ClInclude Include="GameCamera.h" />
     <ClInclude Include="Stage.h" />
+    <ClInclude Include="StageBackdrop.h" />
+    <ClInclude Include="LoadingScreen.h" />
+    <ClInclude Include="LoadingBirdParade.h" />
+    <ClInclude Include="PlayRecord.h" />
+    <ClInclude Include="MenuInput.h" />
     <ClInclude Include="Enemy.h" />
     <ClInclude Include="MushroomEnemy.h" />
     <ClInclude Include="PlantEnemy.h" />

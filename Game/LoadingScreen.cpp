@@ -164,7 +164,18 @@ void LoadingScreen::SpawnNext()
 
 bool LoadingScreen::IsNextReady() const
 {
-    // どの画面もステージ（またはその見た目）を読み込む。それが始まっていれば準備完了。
+    // 通常はゲーム開始時だけ使う。旧来の呼び出しでも、軽い画面の準備を待てるようにする。
+    if (m_next == Next::Title)
+    {
+        Title* title = FindGO<Title>("title");
+        return title != nullptr && title->IsStart();
+    }
+    if (m_next == Next::Result)
+    {
+        Result* result = FindGO<Result>("result");
+        return result != nullptr && result->IsStart();
+    }
+    // ゲーム開始時は、ステージの読み込み完了まで待つ。
     Stage* stage = FindGO<Stage>("stage");
     return stage != nullptr && stage->IsStart();
 }

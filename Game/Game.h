@@ -25,6 +25,9 @@ public:
 
 	void UpdateWeaponWheel();
 private:
+	// ステージを残して停止し、その上に結果画面を表示する。
+	void OpenResult(bool isCleared);
+
 	Player* m_player;
 	GameCamera* m_gameCamera;
 	Stage* m_stage;
@@ -41,5 +44,7 @@ private:
 
 	// 前回、武器選択を開いていたか。閉じた瞬間の確定と、開閉の入力判定に使う。
 	bool m_wasSelectingWeapon = false;
+	// ゴールかゲームオーバーで、リザルトへ移り始めたか。移っている間は、判定を繰り返さない。
+	bool m_isLeaving = false;
 };
 

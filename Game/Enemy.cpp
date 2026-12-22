@@ -1,4 +1,5 @@
-#include "stdafx.h"
+﻿#include "stdafx.h"
+#include "PlayRecord.h"//倒した敵の数を数えるため。
 #include "Enemy.h"
 #include"Player.h"
 #include"SoundManager.h"
@@ -174,6 +175,8 @@ void Enemy::UpdateDeath(float deltaTime)
 	{
 		SoundManager::PlaySE(SoundManager::Effect::EnemyDeath);
 		EffectManager::PlayEffect(EffectManager::Effect::EnemyDeathSmoke, m_transform.m_position, { 20.0f, 20.0f, 20.0f });
+		// 倒した敵の数に入れる（リザルトで表示する）。
+		GetPlayRecord().defeatedCount++;
 		Deactivate();
 		return;
 	}

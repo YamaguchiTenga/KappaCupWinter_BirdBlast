@@ -11,6 +11,8 @@
 #include "GameUI.h"
 #include "GoalItem.h"
 #include "Result.h"
+#include "LoadingScreen.h"
+#include "PlayRecord.h"
 #include "gameObject/GameObjectManager.h"
 Game::~Game()
 {
@@ -35,6 +37,8 @@ bool Game::Start()
 	m_soundManager.Initialize();
 	m_soundManager.PlayStageBGM();
 	m_effectManager.Initialize();
+	// クリアタイムと倒した敵の数を0から数え直す（リザルトで表示する）。
+	ResetPlayRecord();
 
 	m_player = NewGO<Player>(0, "player");
 	m_gameCamera = NewGO<GameCamera>(0, "gameCamera");
@@ -51,8 +55,17 @@ bool Game::Start()
 
 void Game::Update()
 {
+	// リザルトを表示している間は、ゲームの判定を進めない。
+	if (m_isLeaving) return;
+
+	if (m_player->GetHp() <= 0)
+	{
+		OpenResult(false);
+		return;
+	}
+
     // 演出中でなければ、Stageで発生した全滅演出の依頼を1件受け取る。
-    // プレイヤーが倒れた場合は演出を開始せず、通常のゲームオーバー判定へ進む。
+    // プレイヤーが倒れた場合は、上のゲームオーバー判定へ進む。
     if (!m_gameCamera->IsFocusing() && m_player->GetHp() > 0)
     {
         CameraFocusRequest request;
@@ -84,19 +97,31 @@ void Game::Update()
 		return;
 	}
 
-	if (m_player->GetHp() <= 0)
-	{
-		Result* result = NewGO<Result>(0, "result");
-		result->SetGameOver();
-		DeleteGO(this);
-		return;
-	}
+	// 遊んだ時間を数える。演出中や武器選択中（上でreturnしている間）は数えない。
+	GetPlayRecord().playTime += g_gameTime->GetFrameDeltaTime();
 
 	if (m_goalItem->IsCollected())
 	{
-		NewGO<Result>(0, "result");
-		DeleteGO(this);
+		OpenResult(true);
 	}
+}
+
+void Game::OpenResult(bool isCleared)
+{
+    GetPlayRecord().isCleared = isCleared;
+    m_isLeaving = true;
+    // 通常のHUDは結果画面に重ねない。背景となるステージと鳥は残す。
+    if (m_gameUI != nullptr)
+    {
+        DeleteGO(m_gameUI);
+        m_gameUI = nullptr;
+    }
+    // ゲームより後に描画し、背景を暗くする板と結果を上に重ねる。
+    Result* result = NewGO<Result>(100, "result");
+    result->UseGameBackground(this);
+    if (!isCleared) result->SetGameOver();
+    // 更新はResultだけ続ける。停止したオブジェクトの描画は続く。
+    GameObjectManager::GetInstance()->SetPaused(result);
 }
 
 void Game::UpdateWeaponWheel()
