@@ -45,7 +45,7 @@ void AimGuide::SetLine(const Vector3& start, const Vector3& end)
     m_lineStart = start;
     m_lineEnd = end;
 
-    //始点と終点を足して半分にすると、2点のちょうど中央になる
+    //始点と終点を足して半分にすると、2点の中央になる
     //線モデルは中心を基準に伸びるので、ここをモデルの配置位置にする
     Vector3 lineCenter = (start + end) * 0.5f;
 
@@ -61,7 +61,7 @@ void AimGuide::SetLine(const Vector3& start, const Vector3& end)
     //sqrtfは平方根。XとZの二乗を足して平方根を取るのは三平方の定理。これで水平距離を出す
     float horizontalLength = sqrtf(lineOffset.x * lineOffset.x + lineOffset.z * lineOffset.z);
 
-    // 高低差Yと水平距離から、水平方向に対して何度傾いているかを求める。
+    // Yの高さと水平距離から、水平方向に対して何度傾いているかを求める。
     // pitchは上下の傾き。atan2fの戻り値の単位は「度」ではなくラジアン。
     float pitch = atan2f(lineOffset.y, horizontalLength);
 

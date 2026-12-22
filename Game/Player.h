@@ -188,7 +188,8 @@ private:
 	float m_knockbackDeceleration = 4000.0f;
 	CharacterController m_characterController;
 	//ジャンプの強さ
-	float m_jumpPower = 500.0f;
+	// ジャンプの強さ。ステージ（巨大な森・風見の丘）の段差は「ジャンプで約120まで届く」前提で作ってあるので600（重力1500で高さ約120）。
+	float m_jumpPower = 600.0f; // 旧方式の値。現在の初速はm_jumpHeightと重力から求める。
 	//verticalは縦という意味
 	float m_verticalSpeed = 0.0f;
 	// 離陸後、ボタンを離すか頂上へ到達するまでtrue。高さ調整を1回だけ行うために使う。
@@ -217,7 +218,7 @@ private:
 	//構え中に左右入力を最大まで倒したとき、1秒で回転する角度。
 	float m_aimTurnSpeed = 200.0f;
 	//通常移動で1秒間に回転できる角度。
-	float m_moveTurnSpeed = 720.0f;
+	float m_moveTurnSpeed = 1000.0f;
 
 	float m_windTurnSpeed = 200.0f;
 	float m_windSpeed = 1000.0f;

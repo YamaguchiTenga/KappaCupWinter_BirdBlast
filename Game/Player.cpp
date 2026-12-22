@@ -335,7 +335,7 @@ void Player::UpdateFootsteps(float deltaTime)
 	inputMoveSpeed.y = 0.0f;
 	//空中にいるか、縦の速度が0以上か、ダメージを受けているか、XかZの移動がほぼ0だったら
 	if (!m_characterController.IsOnGround() || m_verticalSpeed > 0.0f ||
-		m_TakingDamage || m_hp <= 0 || inputMoveSpeed.Length() <= 0.001f)
+		m_TakingDamage || inputMoveSpeed.Length() <= 0.001f)
 	{
 		//足音を鳴らすためのタイマーを0にして
 		m_footstepTimer = 0.0f;
@@ -358,7 +358,7 @@ void Player::UpdateFootsteps(float deltaTime)
 void Player::TakeDamage(int damage, const Vector3& knockbackDirection)
 {
 	//無敵状態ならリターン
-	if (damage <= 0 || m_invincibleTimeRemaining > 0.0f)
+	if (m_invincibleTimeRemaining > 0.0f)
 	{
 		return;
 	}

@@ -29,7 +29,13 @@ enum class WeaponAttackResult
 // 武器の攻撃に合わせて、鳥のアニメーションを選ぶための情報。
 struct WeaponAnimationState
 {
-    enum class Type { None, SwordGround, SwordAir, SwordPower };
+    enum class Type
+	{
+		None,
+		SwordGround,
+		SwordAir,
+		SwordPower
+	};
     Type type = Type::None;
     float elapsed = -1.0f; // 攻撃開始からの秒数。連続攻撃の再開も見分ける。
 };
@@ -94,7 +100,7 @@ public:
 		return false;
 	}
 
-	// この武器の選択を外すときに呼ぶ。
+	//この武器の選択を外すときに呼ぶ。
 	//後始末が必要な武器だけ上書きする。
 	virtual void OnDeselected()
 	{

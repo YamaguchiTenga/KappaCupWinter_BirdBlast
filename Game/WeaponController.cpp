@@ -157,7 +157,15 @@ Vector3 WeaponController::GetAttackMoveVelocity(float deltaTime) const
 
 WeaponAnimationState WeaponController::GetAnimationState() const
 {
+	//選択中の武器を入れる
     const auto& weapon = m_weapons[m_selectedWeaponIndex];
-    if (weapon != nullptr) return weapon->GetAnimationState();
+	//その武器が存在してるなら
+	if (weapon != nullptr)
+	{
+		//アニメーションの状態を取得する
+		//WeaponAnimationStateの中身を受け取っている
+		return weapon->GetAnimationState();
+	}
+	//もし存在してなければ、初期値の攻撃状態無し、が使われる
     return {};
 }

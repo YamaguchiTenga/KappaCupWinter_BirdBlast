@@ -147,6 +147,7 @@ void BombBullet::Explosion()
 		}
 	}
 	m_explosionCollision->SetIsEnable(false);
+
 	Deactivate();
 }
 
