@@ -123,6 +123,7 @@ void PlantEnemy::Attack(float deltaTime)
             GetFirePosition(), m_aimVelocity,
             BulletTeam::Enemy, BulletType::PlantShot))
         {
+            SoundManager::PlaySE(SoundManager::Effect::PlantSeedShot);
             m_cooldownRemaining = ShotCooldown;
         }
     }

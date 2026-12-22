@@ -25,7 +25,14 @@ public:
         Footstep = 11,
         SwordPowerDash = 14,
         SwordAirSpin = 15,
-        SwordGroundSlash = 16
+        SwordGroundSlash = 16,
+        // 敵ごとの発射音とプレイヤーのジャンプ・着地音。既存の番号は変えない。
+        MushroomShot = 17,
+        BatShot = 18,
+        GoblinArrowShot = 19,
+        PlantSeedShot = 20,
+        PlayerJump = 21,
+        PlayerLand = 22
     };
 
     void Initialize();

@@ -2,6 +2,7 @@
 #include "BatEnemy.h"
 #include "Player.h"
 #include "BulletManager.h"
+#include "SoundManager.h"
 
 void BatEnemy::InitializeModel()
 {
@@ -88,6 +89,7 @@ void BatEnemy::Attack(float deltaTime)
 		if (m_bulletManager->RequestFire(firePosition, shotDirection * m_shotSpeed,BulletTeam::Enemy, BulletType::EnemyShot))
 		{
 			//‰½”­Œ‚‚Á‚½‚©‚ğ‘‚â‚·
+			SoundManager::PlaySE(SoundManager::Effect::BatShot);
 			m_shotsCount++;
 			//c‚èŠÔ‚ÉŠÔŠu‚Æ‚µ‚Ä‚¢‚éŠÔ‚ğ“ü‚ê‚é
 			m_shotTimeRemaining = m_shotInterval;

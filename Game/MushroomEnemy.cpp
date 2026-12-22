@@ -1,6 +1,7 @@
 #include "stdafx.h"
 #include "MushroomEnemy.h"
 #include "BulletManager.h"
+#include "SoundManager.h"
 #include <cmath>
 
 void MushroomEnemy::InitializeModel()
@@ -65,7 +66,11 @@ void MushroomEnemy::Attack(float deltaTime)
 	Vector3 firePosition = m_transform.m_position;
 	firePosition.y += 50.0f;
 
-	m_bulletManager->RequestFire(firePosition, bulletSpeed, BulletTeam::Enemy, BulletType::EnemyShot);
+	// 弾を確保できず発射に失敗した場合は、発射音も鳴らさない。
+	if (m_bulletManager->RequestFire(firePosition, bulletSpeed, BulletTeam::Enemy, BulletType::EnemyShot))
+	{
+		SoundManager::PlaySE(SoundManager::Effect::MushroomShot);
+	}
 
 	m_attackTimer = 0.0f;
 }

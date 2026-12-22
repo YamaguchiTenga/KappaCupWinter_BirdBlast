@@ -1,6 +1,7 @@
 #include "stdafx.h"
 #include "GoblinArcherEnemy.h"
 #include "BulletManager.h"
+#include "SoundManager.h"
 #include "Player.h"
 #include <cmath>
 
@@ -62,8 +63,12 @@ void GoblinArcherEnemy::Attack(float deltaTime)
 	m_aimTimeRemaining -= deltaTime;
 	if (m_aimTimeRemaining <= 0.0f)
 	{
-		m_bulletManager->RequestFire(GetFirePosition(), m_aimDirection * 2500.0f,
-			BulletTeam::Enemy, BulletType::EnemyShot);
+		// 狙っている間ではなく、矢を発射できた瞬間に鳴らす。
+		if (m_bulletManager->RequestFire(GetFirePosition(), m_aimDirection * 2500.0f,
+			BulletTeam::Enemy, BulletType::EnemyShot))
+		{
+			SoundManager::PlaySE(SoundManager::Effect::GoblinArrowShot);
+		}
 		m_cooldownRemaining = ShotCooldown;
 	}
 }

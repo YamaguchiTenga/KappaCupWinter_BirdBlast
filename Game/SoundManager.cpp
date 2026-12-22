@@ -19,6 +19,13 @@ void SoundManager::Initialize()
     g_soundEngine->ResistWaveFileBank(static_cast<int>(Effect::SwordPowerDash), "Assets/SE/SwordPowerDash_Audiostock1215936.wav");
     g_soundEngine->ResistWaveFileBank(static_cast<int>(Effect::SwordAirSpin), "Assets/SE/SwordAirSpin_Audiostock1618895_2x.wav");
     g_soundEngine->ResistWaveFileBank(static_cast<int>(Effect::SwordGroundSlash), "Assets/SE/SwordGroundSlash_Audiostock1534687.wav");
+    // 検証用から移した効果音。実際に発射・ジャンプ・着地したときに呼び分ける。
+    g_soundEngine->ResistWaveFileBank(static_cast<int>(Effect::MushroomShot), "Assets/SE/MushroomShot.wav");
+    g_soundEngine->ResistWaveFileBank(static_cast<int>(Effect::BatShot), "Assets/SE/BatShot.wav");
+    g_soundEngine->ResistWaveFileBank(static_cast<int>(Effect::GoblinArrowShot), "Assets/SE/GoblinArrowShot.wav");
+    g_soundEngine->ResistWaveFileBank(static_cast<int>(Effect::PlantSeedShot), "Assets/SE/PlantSeedShot.wav");
+    g_soundEngine->ResistWaveFileBank(static_cast<int>(Effect::PlayerJump), "Assets/SE/PlayerJump.wav");
+    g_soundEngine->ResistWaveFileBank(static_cast<int>(Effect::PlayerLand), "Assets/SE/PlayerLand.wav");
     g_soundEngine->ResistWaveFileBank(StageBgmId, "Assets/BGM/BGM.wav");
 }
 
@@ -58,5 +65,10 @@ void SoundManager::PlaySE(Effect effect)
     //発射ごとに再生する。ループしない音は再生終了後にエンジンが破棄する。
     auto* sound = NewGO<SoundSource>(0);
     sound->Init(soundId);
+    // 足音は検証用と同じ音量にする。ほかの効果音の音量には影響させない。
+    if (effect == Effect::Footstep)
+    {
+        sound->SetVolume(0.5f);
+    }
     sound->Play(false);
 }

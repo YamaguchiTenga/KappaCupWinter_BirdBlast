@@ -126,6 +126,11 @@ void Player::UpdateJumpVisual(float deltaTime)
 	const bool isInAir = !m_characterController.IsOnGround() || m_verticalSpeed > 0.0f;
 	if (m_wasInAir && !isInAir)
 	{
+		// 前のフレームは空中、今は接地しているので、この1回だけ着地音を鳴らす。
+		if (m_hp > 0)
+		{
+			SoundManager::PlaySE(SoundManager::Effect::PlayerLand);
+		}
 		m_isLandingVisual = true;
 		m_jumpVisualElapsed = 0.0f;
 	}
@@ -772,6 +777,11 @@ void Player::Rotation()
 
 void Player::Jump()
 {
+	// ジャンプ開始時に鳴らす。被弾中は後で上向きの速度が消されるため鳴らさない。
+	if (!m_TakingDamage && m_hp > 0)
+	{
+		SoundManager::PlaySE(SoundManager::Effect::PlayerJump);
+	}
 	constexpr float speedJumpMultiplier = 1.15f;
 	m_verticalSpeed = m_jumpPower;
 	if (m_abilityController.IsSpeedActive())
