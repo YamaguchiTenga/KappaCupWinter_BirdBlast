@@ -7,7 +7,6 @@ class GoblinArcherEnemy : public Enemy
 {
 public:
 	void Render(RenderContext& rc) override;
-
 private:
 	void InitializeModel() override;
 	Vector3 CalculateMoveVelocity() const override;
