@@ -16,6 +16,8 @@ void SoundManager::Initialize()
     g_soundEngine->ResistWaveFileBank(static_cast<int>(Effect::Notice), "Assets/SE/Notice.wav");
     g_soundEngine->ResistWaveFileBank(static_cast<int>(Effect::WeakpointHit), "Assets/SE/WeakpointHit.wav");
     g_soundEngine->ResistWaveFileBank(static_cast<int>(Effect::Footstep), "Assets/SE/Footstep_Audiostock805950_Low.wav");
+    g_soundEngine->ResistWaveFileBank(static_cast<int>(Effect::AbilityActivated), "Assets/SE/AbilityActivate_Audiostock60298.wav");
+    g_soundEngine->ResistWaveFileBank(static_cast<int>(Effect::AbilityDeactivated), "Assets/SE/AbilityDeactivate_Audiostock150311.wav");
     g_soundEngine->ResistWaveFileBank(static_cast<int>(Effect::SwordPowerDash), "Assets/SE/SwordPowerDash_Audiostock1215936.wav");
     g_soundEngine->ResistWaveFileBank(static_cast<int>(Effect::SwordAirSpin), "Assets/SE/SwordAirSpin_Audiostock1618895_2x.wav");
     g_soundEngine->ResistWaveFileBank(static_cast<int>(Effect::SwordGroundSlash), "Assets/SE/SwordGroundSlash_Audiostock1534687.wav");

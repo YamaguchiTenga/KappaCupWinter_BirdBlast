@@ -23,6 +23,8 @@ public:
         Notice = 9,
         WeakpointHit = 10,
         Footstep = 11,
+        AbilityActivated = 12,
+        AbilityDeactivated = 13,
         SwordPowerDash = 14,
         SwordAirSpin = 15,
         SwordGroundSlash = 16,

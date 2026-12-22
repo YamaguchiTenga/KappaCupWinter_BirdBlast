@@ -995,10 +995,13 @@ void Player::Attack()
 
 void Player::UpdateAbility()
 {
+    // 更新・入力の前の状態。実際に能力が切り替わったときだけ音を鳴らすために覚える。
+    const bool wasSpeedActive = m_abilityController.IsSpeedActive();
+    const bool wasPowerActive = m_abilityController.IsPowerActive();
 	//使用状態に応じて、ゲージを増加・冷却する。
 	m_abilityController.Update(g_gameTime->GetFrameDeltaTime());
 
-	if (g_pad[0]->IsTrigger(enButtonLB1))
+	if (g_pad[0]->IsTrigger(enButtonRB1))
 	{
 		if (m_abilityController.IsSpeedActive())
 		{
@@ -1010,7 +1013,7 @@ void Player::UpdateAbility()
 		}
 	}
 
-	if (g_pad[0]->IsTrigger(enButtonRB1))
+	if (g_pad[0]->IsTrigger(enButtonLB1))
 	{
 		if (m_abilityController.IsPowerActive())
 		{
@@ -1021,6 +1024,22 @@ void Player::UpdateAbility()
 			m_abilityController.StartPower();
 		}
 	}
+
+    const bool isSpeedActive = m_abilityController.IsSpeedActive();
+    const bool isPowerActive = m_abilityController.IsPowerActive();
+    if (wasSpeedActive != isSpeedActive || wasPowerActive != isPowerActive)
+    {
+        // SPEEDとPOWERの直接切り替えでは、新しい能力の発動音だけを鳴らす。
+        if (isSpeedActive || isPowerActive)
+        {
+            SoundManager::PlaySE(SoundManager::Effect::AbilityActivated);
+        }
+        else
+        {
+            // 手動解除と、ゲージ上限による自動解除の両方を含む。
+            SoundManager::PlaySE(SoundManager::Effect::AbilityDeactivated);
+        }
+    }
 }
 
 void Player::UpdateWeaponSelection()
