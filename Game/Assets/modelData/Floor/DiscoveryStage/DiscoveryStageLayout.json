@@ -391,7 +391,6 @@
   "top": 0.0,
   "thickness": 40.0
  },
- "breakable_rocks": [],
  "battles": [
   {
    "name": "forest",
@@ -7040,18 +7039,6 @@
    "vertices": 29016,
    "triangles": 16786,
    "bytes": 1725673
-  },
-  "breakable_rock": {
-   "parts": 1,
-   "vertices": 351,
-   "triangles": 522,
-   "bytes": 22840
-  },
-  "breakable_rock_collision": {
-   "parts": 1,
-   "vertices": 24,
-   "triangles": 12,
-   "bytes": 1477
   },
   "placements": 568
  }

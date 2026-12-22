@@ -842,8 +842,7 @@ def build(source, output, building_source):
     report['placements'] = len(placements)
     layout = dict(floors=FLOORS, terraces=TERRACES, ledges=LEDGES, gorge=GORGE, bridge=BRIDGE, tower=TOWER,
                   tower_platforms=TOWER_PLATFORMS, tower_bridge=TOWER_BRIDGE, battles=BATTLES,
-                  return_points=RETURN_POINTS, goal=GOAL, cameras=CAMERAS, placements=placements, report=report,
-                  breakable_rocks=[])
+                  return_points=RETURN_POINTS, goal=GOAL, cameras=CAMERAS, placements=placements, report=report)
     (output / 'DiscoveryStageLayout.json').write_text(json.dumps(layout, ensure_ascii=False, indent=1), encoding='utf-8')
     return report
 

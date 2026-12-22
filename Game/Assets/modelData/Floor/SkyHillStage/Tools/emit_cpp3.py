@@ -74,7 +74,6 @@ for k, b in enumerate(main + side):
     battles.append("")
 focus = ",\n".join(f"        CameraFocusRequest{{ {V3(b['focus'][0])}, {V3(b['focus'][1])} }}" for b in main)
 returns = ",\n".join("        " + V3(p) for p in S.RETURN_POINTS)
-rocks = "\n".join(f"        {{ {V3(p)}, {V3(sc)}, {f(r)} }}," for p, sc, r in S.BREAKABLE_ROCKS)
 G = S.GORGE
 def tile_table(kind):
     rows = []

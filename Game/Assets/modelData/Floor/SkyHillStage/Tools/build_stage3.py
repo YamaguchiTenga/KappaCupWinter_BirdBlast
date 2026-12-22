@@ -104,8 +104,6 @@ FALL_BOXES = [
     (8300, 11700, 20000, 23920),    # 岩の柱のまわり（空の庭の手前の縁まで）
 ]
 
-# 壊せる岩（ボムで壊す）。(底の中心, (幅, 高さ, 奥行き), 向き)。Stage.cppでBreakableRockとして置く
-BREAKABLE_ROCKS = []   # 使わない（ボムで壊す岩のギミックはなし）
 
 # 森の谷の台（地形と同じ草と岩の見た目。上に乗れる）。cylは丸い台、rectは長方形の段
 MESAS = [
@@ -910,7 +908,7 @@ def build(source, output, building_source):
     props = {name: MultiProp(source / (name + '.obj'), mapping, double_sided=not ('Tree' in name or 'Pine' in name))
              for name, mapping in bs.QUAT_PROPS.items()}
     candidates = []   # (name, x, y, z, height, angle, role, solid)
-    important = [s[0] for b in BATTLES for s in b['spawns']] + list(RETURN_POINTS) + [GOAL] + [r[0] for r in BREAKABLE_ROCKS]
+    important = [s[0] for b in BATTLES for s in b['spawns']] + list(RETURN_POINTS) + [GOAL]
 
     def ground(x, z):
         return float(terrain_height(np.array([x]), np.array([z]))[0])
@@ -930,7 +928,6 @@ def build(source, output, building_source):
         boxes += [(BRIDGE['x'] - 300, BRIDGE['x'] + 300, BRIDGE['z0'], BRIDGE['z1']),
                   (TOWER_BRIDGE['x'] - 300, TOWER_BRIDGE['x'] + 300, TOWER_BRIDGE['z0'], TOWER_BRIDGE['z1'])]
         boxes += [(h[0] - 50, h[1] + 50, h[2] - 50, h[3] + 50) for h in HOUSES]
-        boxes += [(r[0][0] - r[1][0] / 2 - 150, r[0][0] + r[1][0] / 2 + 150, r[0][2] - 350, r[0][2] + 350) for r in BREAKABLE_ROCKS]
         boxes += [(9400, 9650, 13900, 17600), (6550, 6800, 7550, 7900)]
         return any(b[0] - m < x < b[1] + m and b[2] - m < z < b[3] + m for b in boxes)
 
@@ -1290,7 +1287,7 @@ def build(source, output, building_source):
     layout = dict(floors=FLOORS, terraces=TERRACES, ledges=LEDGES, gorge=GORGE, bridge=BRIDGE, tower=TOWER,
                   tower_platforms=TOWER_PLATFORMS, tower_bridge=TOWER_BRIDGE, battles=BATTLES,
                   return_points=RETURN_POINTS, goal=GOAL, cameras=CAMERAS, placements=placements, report=report,
-                  breakable_rocks=BREAKABLE_ROCKS, fall_boxes=FALL_BOXES, houses=HOUSES)
+                  fall_boxes=FALL_BOXES, houses=HOUSES)
     (output / 'DiscoveryStageLayout.json').write_text(json.dumps(layout, ensure_ascii=False, indent=1), encoding='utf-8')
     return report
 

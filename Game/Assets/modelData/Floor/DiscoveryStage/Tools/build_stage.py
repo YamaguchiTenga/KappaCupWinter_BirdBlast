@@ -100,8 +100,6 @@ BRIDGE = dict(x=600, z0=11750, z1=13250, w=480, top=0.0, thickness=40.0)
 CLIFF_RISE = 950.0
 CLIFF_SCALE = 170.0
 
-# 壊せる岩。scaleは(幅, 高さ, 奥行き)。C++側のBreakableRockに同じ値を渡す。
-BREAKABLE_ROCKS = []  # 本制作：破壊する岩は配置しない。
 
 # 戦闘エリア。main=Trueは壁で道をふさぐ（主ルート）。
 #   entry: 戦闘開始の範囲（中心, 半分の大きさ）
@@ -1342,7 +1340,6 @@ def build(source, output):
     placements = []
 
     important = [s[0] for battle in BATTLES for s in battle['spawns']] + list(RETURN_POINTS) + [GOAL]
-    important += [r['position'] for r in BREAKABLE_ROCKS]
 
     def near_important(x, z, radius):
         return any(math.hypot(x - p[0], z - p[2]) < radius for p in important)
@@ -1532,19 +1529,11 @@ def build(source, output):
     c_pos, c_uv, c_tri = collision.arrays()
     report['collision'] = export_tkm(output / 'DiscoveryStageCollision.tkm', [('DiscoveryPalette.dds', c_pos, c_uv, c_tri)])
 
-    # 壊せる岩：見た目（高さ1・幅と奥行きも1の箱に収める）と当たり判定（少し小さい箱）
-    rock = props['Rock_Medium_3']
-    fx, fz = rock.footprint
-    rock_groups = [(texture, pos / np.array([fx, 1.0, fz]), uv, tri) for texture, pos, uv, tri in rock.parts]
-    report['breakable_rock'] = export_tkm(output / 'BreakableRock.tkm', rock_groups)
-    bp, bu, bt = box_mesh(-0.42, 0.0, -0.42, 0.42, 0.95, 0.42, (0.5, 0.5))
-    report['breakable_rock_collision'] = export_tkm(output / 'BreakableRockCollision.tkm', [('DiscoveryPalette.dds', bp, bu, bt)])
-
     write_dds(output / 'TerrainSurface.dds', 256, 4, terrain_texture_rows())
     write_dds(output / 'DiscoveryPalette.dds', 16, 16, palette_rows())
 
     report['placements'] = len(placements)
-    layout = dict(floors=FLOORS, ramps=RAMPS, gorge=GORGE, bridge=BRIDGE, breakable_rocks=BREAKABLE_ROCKS, battles=BATTLES,
+    layout = dict(floors=FLOORS, ramps=RAMPS, gorge=GORGE, bridge=BRIDGE, battles=BATTLES,
                   return_points=RETURN_POINTS, goal=GOAL, cameras=CAMERAS, placements=placements, report=report)
     (output / 'DiscoveryStageLayout.json').write_text(json.dumps(layout, ensure_ascii=False, indent=1), encoding='utf-8')
     return terrain, None, palette_mesh.arrays(), collision.arrays(), placements, report

@@ -16,8 +16,6 @@
   "backup": "C:\\Users\\01264034\\Documents\\Codex\\2026-11-12\\3d-c-my-01-project-02\\work\\backup-before-discovery-main-route",
   "authorship": "Stage generation/adaptation: AI; stage props: Quaternius CC0; UI parts: Kenney CC0",
   "runtime_sha256": {
-    "BreakableRock.tkm": "ca201da5913d9339b2209e0b69275f9ebb8c4b5fbd7eb75b28fe91c34b2bb72b",
-    "BreakableRockCollision.tkm": "9dd10b66a858ce89c62ce17043189b2ac807f7dacf9d8d9bb2f9471351892762",
     "B_Cloth.dds": "8d085b13b500d89d1dff3856e33dd1d286805ee8fbc0073ee92642b1582944fd",
     "B_Furniture.dds": "6521160966db6fc1aa108a119855486149ee82130aaed13e905d1e0aa23f53b3",
     "B_Metal.dds": "87b18b0239cbc44b70008ce517773d8548e6404d72734c7bf5c176b3f1e61720",
