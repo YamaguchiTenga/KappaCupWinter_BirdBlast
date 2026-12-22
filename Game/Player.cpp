@@ -58,6 +58,11 @@ bool Player::Start()
 	// 付属の死亡モーション。銃を背中に収納し、元の約0.73秒で1回だけ再生する。
 	m_animationClips[DeathAnimation].Load("Assets/modelData/Player/Death_Stowed_Player.tka");
 	m_animationClips[DeathAnimation].SetLoopFlag(false);
+	// 剣を持った上昇・落下の姿勢。剣を持つ手と背中の銃は構えの位置を保つ。
+	m_animationClips[SwordJumpAnimation].Load("Assets/modelData/Player/Sword_Jump_Player.tka");
+	m_animationClips[SwordJumpAnimation].SetLoopFlag(false);
+	m_animationClips[SwordFallAnimation].Load("Assets/modelData/Player/Sword_Fall_Player.tka");
+	m_animationClips[SwordFallAnimation].SetLoopFlag(true);
 	m_modelRender.Init("Assets/modelData/Player/Player_WithGunMount.tkm", m_animationClips, AnimationCount);
 	m_heldBombRender.Init("Assets/modelData/Bullets/QuaterniusBomb/Bomb.tkm");
 	m_heldPowerBombRender.Init("Assets/modelData/Bullets/PowerBomb/PowerBomb.tkm");
@@ -425,6 +430,24 @@ void Player::UpdateAnimation()
     {
         const WeaponAnimationState state = m_weaponController.GetAnimationState();
         int animation = SwordReadyAnimation;
+        // 空中では剣用の上昇・落下姿勢を使う。下の攻撃状態がこれらの姿勢より優先される。
+        const bool isSwordAttack = state.type != WeaponAnimationState::Type::None;
+        // 離陸直後は接地判定が残る場合があるので、上向きの速度も調べる。
+        const bool isInAir = !m_characterController.IsOnGround() || m_verticalSpeed > 0.0f;
+        if (!isSwordAttack)
+        {
+            if (isInAir)
+            {
+                if (m_verticalSpeed > 0.0f)
+                {
+                    animation = SwordJumpAnimation;
+                }
+                else
+                {
+                    animation = SwordFallAnimation;
+                }
+            }
+        }
         if (state.type == WeaponAnimationState::Type::SwordGround) animation = SwordGroundAnimation;
         if (state.type == WeaponAnimationState::Type::SwordAir) animation = SwordAirAnimation;
         if (state.type == WeaponAnimationState::Type::SwordPower) animation = SwordPowerAnimation;
@@ -433,10 +456,10 @@ void Player::UpdateAnimation()
         if (animation != m_currentAnimation || restarted)
         {
             float blend = 0.0f;
-            if (animation == SwordReadyAnimation) blend = 0.08f;
+            if (!isSwordAttack) blend = 0.08f;
             m_modelRender.PlayAnimation(animation, blend);
             // 剣の攻撃時計が0のフレームは、アニメーションも0秒目を表示する。
-            if (animation != SwordReadyAnimation) m_modelRender.SetAnimationSpeed(0.0f);
+            if (isSwordAttack) m_modelRender.SetAnimationSpeed(0.0f);
             m_currentAnimation = animation;
         }
         m_lastSwordAnimationTime = state.elapsed;

@@ -1,0 +1,47 @@
+{
+  "ai_created": true,
+  "source_poses": [
+    "Sword_Ready_Player.tka",
+    "Jump_Player.tka",
+    "Fall_Player.tka"
+  ],
+  "copied_bones": [
+    "UpperLeg_L",
+    "LowerLeg_L",
+    "Feet_L",
+    "Toe_L",
+    "UpperLeg_R",
+    "LowerLeg_R",
+    "Feet_R",
+    "Toe_R",
+    "Head",
+    "BeakUpper",
+    "BeakLower",
+    "HeadGear",
+    "Hair05",
+    "Eye01",
+    "Beak10",
+    "UpperWing_R",
+    "LowerWing_R",
+    "Hand_R",
+    "Weapon_R",
+    "Pistol",
+    "Tail01",
+    "Tail02",
+    "Tail03"
+  ],
+  "clips": [
+    {
+      "file": "Sword_Jump_Player.tka",
+      "frames": 13,
+      "duration": 0.4000000059604645,
+      "sword_hand_and_stowed_gun_world_matrix_change": 7.105427357601002e-15
+    },
+    {
+      "file": "Sword_Fall_Player.tka",
+      "frames": 15,
+      "duration": 0.46666666865348816,
+      "sword_hand_and_stowed_gun_world_matrix_change": 7.105427357601002e-15
+    }
+  ]
+}
