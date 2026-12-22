@@ -1,0 +1,12 @@
+{
+  "changed_uv_vertices": 4660,
+  "conflicting_positions_before": 845,
+  "changed_height_vertices": 1951,
+  "removed_folded_triangles": 361,
+  "removed_invisible_wall_triangles": 174,
+  "added_collision_triangles": 15147,
+  "input_sha256": {
+    "DiscoveryStageTerrain.tkm": "5b343530a8867c00e34e9260df64570d44edd2e43ffe593e14814e3d9ccd122f",
+    "DiscoveryStageCollision.tkm": "b13b6b2ff3d7420f5e18f411eb4f63166c7b6eb3bdf68ce9241c34ef122b2c90"
+  }
+}

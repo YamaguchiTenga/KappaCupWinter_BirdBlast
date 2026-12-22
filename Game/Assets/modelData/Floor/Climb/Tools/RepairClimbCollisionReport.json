@@ -1,0 +1,215 @@
+{
+  "bridge_end_x": 10175.571691622408,
+  "before_triangles": 3224,
+  "after_triangles": 3120,
+  "pillars": [
+    {
+      "center": [
+        10737.654375188786,
+        1020.0,
+        52461.66648041466
+      ],
+      "top_height": 1020,
+      "triangles": 168,
+      "trimmed_overlap": true
+    },
+    {
+      "center": [
+        10245.625627743986,
+        1105.0,
+        52694.89597081733
+      ],
+      "top_height": 1105,
+      "triangles": 152,
+      "trimmed_overlap": true
+    },
+    {
+      "center": [
+        9758.596194610871,
+        1190.0,
+        52824.85027774897
+      ],
+      "top_height": 1190,
+      "triangles": 148,
+      "trimmed_overlap": true
+    },
+    {
+      "center": [
+        9300.0,
+        1275.0,
+        53000.0
+      ],
+      "top_height": 1275,
+      "triangles": 160,
+      "trimmed_overlap": false
+    },
+    {
+      "center": [
+        10461.422599594593,
+        1360.0,
+        53159.83825786547
+      ],
+      "top_height": 1360,
+      "triangles": 160,
+      "trimmed_overlap": true
+    },
+    {
+      "center": [
+        10919.669087784216,
+        1445.0,
+        53335.799499432105
+      ],
+      "top_height": 1445,
+      "triangles": 152,
+      "trimmed_overlap": true
+    },
+    {
+      "center": [
+        11275.807012606667,
+        1530.0,
+        53558.192920817775
+      ],
+      "top_height": 1530,
+      "triangles": 152,
+      "trimmed_overlap": true
+    },
+    {
+      "center": [
+        10868.783188646126,
+        1615.0,
+        53781.20218945615
+      ],
+      "top_height": 1615,
+      "triangles": 148,
+      "trimmed_overlap": true
+    },
+    {
+      "center": [
+        10375.909700966211,
+        1700.0,
+        53856.94365297318
+      ],
+      "top_height": 1700,
+      "triangles": 156,
+      "trimmed_overlap": true
+    },
+    {
+      "center": [
+        9869.726012459209,
+        1785.0,
+        53960.39812800049
+      ],
+      "top_height": 1785,
+      "triangles": 156,
+      "trimmed_overlap": true
+    },
+    {
+      "center": [
+        9380.441362655742,
+        1870.0,
+        54035.45261405876
+      ],
+      "top_height": 1870,
+      "triangles": 152,
+      "trimmed_overlap": true
+    },
+    {
+      "center": [
+        9072.479944635745,
+        1955.0,
+        54300.290704314335
+      ],
+      "top_height": 1955,
+      "triangles": 156,
+      "trimmed_overlap": true
+    },
+    {
+      "center": [
+        9399.60682374766,
+        2040.0,
+        54418.41985029451
+      ],
+      "top_height": 2040,
+      "triangles": 116,
+      "trimmed_overlap": true
+    },
+    {
+      "center": [
+        10250.0,
+        2125.0,
+        54640.0
+      ],
+      "top_height": 2125,
+      "triangles": 160,
+      "trimmed_overlap": false
+    },
+    {
+      "center": [
+        10000.0,
+        2900.0,
+        55250.0
+      ],
+      "top_height": 2900,
+      "triangles": 160,
+      "trimmed_overlap": false
+    },
+    {
+      "center": [
+        7900.0,
+        2500.0,
+        54000.0
+      ],
+      "top_height": 2500,
+      "triangles": 160,
+      "trimmed_overlap": false
+    },
+    {
+      "center": [
+        12300.0,
+        2350.0,
+        53900.0
+      ],
+      "top_height": 2350,
+      "triangles": 160,
+      "trimmed_overlap": false
+    },
+    {
+      "center": [
+        8500.0,
+        1500.0,
+        53050.0
+      ],
+      "top_height": 1500,
+      "triangles": 160,
+      "trimmed_overlap": false
+    },
+    {
+      "center": [
+        11800.0,
+        1250.0,
+        52850.0
+      ],
+      "top_height": 1250,
+      "triangles": 160,
+      "trimmed_overlap": false
+    },
+    {
+      "center": [
+        10100.0,
+        1000.0,
+        53600.0
+      ],
+      "top_height": 1000,
+      "triangles": 160,
+      "trimmed_overlap": false
+    }
+  ],
+  "bridge_preserved": true,
+  "valley_floor_preserved": true,
+  "output": {
+    "parts": 1,
+    "vertices": 9360,
+    "triangles": 3120,
+    "bytes": 542937
+  }
+}

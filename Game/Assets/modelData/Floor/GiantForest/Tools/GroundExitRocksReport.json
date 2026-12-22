@@ -1,0 +1,86 @@
+{
+  "rocks": [
+    {
+      "side": "left",
+      "z_front": 22910.0,
+      "y_shift": -13.805,
+      "bottom_before": -60.0,
+      "bottom_after": -73.805,
+      "maximum_base_gap_before": -11.195,
+      "maximum_base_gap_after": -25.0,
+      "vertices": 460
+    },
+    {
+      "side": "left",
+      "z_front": 23160.0,
+      "y_shift": -305.06,
+      "bottom_before": -60.0,
+      "bottom_after": -365.06,
+      "maximum_base_gap_before": 280.06,
+      "maximum_base_gap_after": -25.0,
+      "vertices": 342
+    },
+    {
+      "side": "left",
+      "z_front": 23360.0,
+      "y_shift": -319.367,
+      "bottom_before": -60.0,
+      "bottom_after": -379.367,
+      "maximum_base_gap_before": 294.367,
+      "maximum_base_gap_after": -25.0,
+      "vertices": 342
+    },
+    {
+      "side": "left",
+      "z_front": 23510.0,
+      "y_shift": -327.577,
+      "bottom_before": -60.0,
+      "bottom_after": -387.577,
+      "maximum_base_gap_before": 302.577,
+      "maximum_base_gap_after": -25.0,
+      "vertices": 460
+    },
+    {
+      "side": "right",
+      "z_front": 22910.0,
+      "y_shift": 0.0,
+      "bottom_before": -60.0,
+      "bottom_after": -60.0,
+      "maximum_base_gap_before": -39.94,
+      "maximum_base_gap_after": -39.94,
+      "vertices": 460
+    },
+    {
+      "side": "right",
+      "z_front": 23160.0,
+      "y_shift": -338.416,
+      "bottom_before": -60.0,
+      "bottom_after": -398.416,
+      "maximum_base_gap_before": 313.416,
+      "maximum_base_gap_after": -25.0,
+      "vertices": 342
+    },
+    {
+      "side": "right",
+      "z_front": 23360.0,
+      "y_shift": -338.991,
+      "bottom_before": -60.0,
+      "bottom_after": -398.991,
+      "maximum_base_gap_before": 313.991,
+      "maximum_base_gap_after": -25.0,
+      "vertices": 342
+    },
+    {
+      "side": "right",
+      "z_front": 23510.0,
+      "y_shift": -323.383,
+      "bottom_before": -60.0,
+      "bottom_after": -383.383,
+      "maximum_base_gap_before": 298.383,
+      "maximum_base_gap_after": -25.0,
+      "vertices": 460
+    }
+  ],
+  "collision_vertices_adjusted": 0,
+  "render_vertices_adjusted": 3208
+}

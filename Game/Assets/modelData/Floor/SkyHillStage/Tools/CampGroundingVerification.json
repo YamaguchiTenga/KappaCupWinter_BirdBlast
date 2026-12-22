@@ -1,0 +1,77 @@
+{
+  "contact_and_path_checks": [
+    {
+      "x": 4710,
+      "z": 7905,
+      "visual": 420.0,
+      "collision": 420.0
+    },
+    {
+      "x": 5290,
+      "z": 8030,
+      "visual": 420.0,
+      "collision": 420.0
+    },
+    {
+      "x": 5000,
+      "z": 7710,
+      "visual": 420.0,
+      "collision": 420.0
+    },
+    {
+      "x": 5000,
+      "z": 8100,
+      "visual": 420.0,
+      "collision": 420.0
+    },
+    {
+      "x": 6110,
+      "z": 8030,
+      "visual": 420.0,
+      "collision": 420.0
+    },
+    {
+      "x": 6690,
+      "z": 7905,
+      "visual": 420.0,
+      "collision": 420.0
+    },
+    {
+      "x": 6400,
+      "z": 7710,
+      "visual": 420.0,
+      "collision": 420.0
+    },
+    {
+      "x": 6400,
+      "z": 8100,
+      "visual": 420.0,
+      "collision": 420.0
+    },
+    {
+      "x": 4800,
+      "z": 9100,
+      "visual": 630.0,
+      "collision": 630.0
+    },
+    {
+      "x": 5050,
+      "z": 9500,
+      "visual": 630.0,
+      "collision": 630.0
+    },
+    {
+      "x": 4800,
+      "z": 10000,
+      "visual": 630.0,
+      "collision": 630.0
+    }
+  ],
+  "tents_and_supply_base_ground": 420,
+  "identical_ground_and_physics_patch": true,
+  "input_sha256": {
+    "Game/Assets/modelData/Floor/SkyHillStage/DiscoveryStageTerrain.tkm": "7729f63041c44295de7e8bdf439b1524d38da59abaf56de4c39921db9d6d52a7",
+    "Game/Assets/modelData/Floor/SkyHillStage/DiscoveryStageCollision.tkm": "7bb6b9882907904b9a0c18b78a65b5889af97d0b37db6d310c7a19d06830e4ee",
+    "Game/Assets/modelData/Floor/SkyHillStage/DiscoveryStage.tkm": "264673b76ea1470283ec310cee2330bb52ca9199cd3dd7bbca0a9a5d36b2447f"
+  }
+}

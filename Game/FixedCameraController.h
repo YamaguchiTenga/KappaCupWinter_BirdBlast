@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 //カメラの1区間分の設定
 struct CameraSetting
 {
@@ -44,8 +44,12 @@ public:
 
     //プレイヤーの位置から使用する区間を選ぶ
     void Update(const Vector3& playerPosition, float deltaTime);;
+    // AI制作：プレイヤーの位置の区間へ、切り替えの途中を飛ばして一瞬で合わせる（ワープしたときに使う）。
+    void SnapToPosition(const Vector3& playerPosition);
 
 private:
+    // 向き・見下ろす角度・距離から、注視点→カメラのずらし量を作る。区間の設定を読みやすくするため。
+    static Vector3 MakeCameraOffset(float yawDegrees, float pitchDegrees, float distance);
     void SelectSection(const Vector3& playerPosition);
     // 塔の周囲では、プレイヤーの位置から外側のカメラ位置を求める。
     void UpdateOrbitSettings(const Vector3& playerPosition, float deltaTime);
@@ -53,7 +57,7 @@ private:
     void UpdateTransition(float deltaTime);
 
     //登録する区間の数。設定配列の要素数と、調べる回数を揃えるために使う。
-    static constexpr int CameraSettingCount = 11;
+    static constexpr int CameraSettingCount = 30;
     //全区間のカメラ設定を持つ配列。位置の比較と、選ばれた設定の取得に使う
     CameraSetting m_cameraSettings[CameraSettingCount];
     //現在選ばれている区間の配列番号。
@@ -65,5 +69,7 @@ private:
     //切り替え開始から経過した秒数
     float m_transitionElapsed = 0.0f;
     //次の設定へ移り終えるまでの秒数
-    float m_transitionDuration = 0.8f;
+    float m_transitionDuration = 1.0f;
+    //区間を切り替えるのに必要な、距離の差。境目でカメラが行ったり来たりしないようにする。
+    float m_sectionSwitchMargin = 150.0f;
 };

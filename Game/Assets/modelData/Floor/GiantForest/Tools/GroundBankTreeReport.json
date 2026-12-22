@@ -1,0 +1,30 @@
+{
+  "GiantForest_Area2.tkm": {
+    "vertices": 3790,
+    "parts": [
+      {
+        "texture": [
+          "Bark_NormalTree.dds"
+        ],
+        "vertices": 1190
+      },
+      {
+        "texture": [
+          "Leaves_NormalTree_C.dds"
+        ],
+        "vertices": 2600
+      }
+    ]
+  },
+  "GiantForest_Area2Collision.tkm": {
+    "vertices": 0,
+    "parts": [
+      {
+        "texture": [
+          "ForestFloor.dds"
+        ],
+        "vertices": 0
+      }
+    ]
+  }
+}

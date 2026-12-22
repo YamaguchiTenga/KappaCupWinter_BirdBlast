@@ -1,0 +1,34 @@
+{
+  "pads": [
+    {
+      "footprint": [
+        4750.0,
+        5250.0,
+        7750.0,
+        8060.0
+      ],
+      "structure_bottom": 400,
+      "largest_gap_before": 327.7086296081543,
+      "largest_gap_after": -19.999999999999943,
+      "samples": 143
+    },
+    {
+      "footprint": [
+        6150.0,
+        6650.0,
+        7750.0,
+        8060.0
+      ],
+      "structure_bottom": 400,
+      "largest_gap_before": 255.4746971130371,
+      "largest_gap_after": -19.999530174386166,
+      "samples": 143
+    }
+  ],
+  "changed_vertices": 907,
+  "patch_triangles": 2516,
+  "removed_floor_triangles": 969,
+  "removed_invisible_wall_triangles": 316,
+  "top_of_watch_platforms_unchanged": 560,
+  "physics_matches_visual_patch": true
+}

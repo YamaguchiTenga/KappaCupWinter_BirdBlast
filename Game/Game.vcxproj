@@ -266,9 +266,14 @@
     <ClCompile Include="PowerLaserVisual.cpp" />
     <ClCompile Include="LaserShotVisual.cpp" />
     <ClCompile Include="Stage.cpp" />
+    <ClCompile Include="AreaWarp.cpp" />
+    <ClCompile Include="StageLevel.cpp" />
+    <ClCompile Include="WindZone.cpp" />
+    <ClCompile Include="FallingRock.cpp" />
     <ClCompile Include="StageBackdrop.cpp" />
     <ClCompile Include="LoadingScreen.cpp" />
     <ClCompile Include="LoadingBirdParade.cpp" />
+    <ClCompile Include="CrumblingFloor.cpp" />
     <ClCompile Include="stdafx.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
@@ -328,11 +333,17 @@
     <ClInclude Include="PowerLaserVisual.h" />
     <ClInclude Include="LaserShotVisual.h" />
     <ClInclude Include="Stage.h" />
+    <ClInclude Include="AreaWarp.h" />
+    <ClInclude Include="StageLevel.h" />
+    <ClInclude Include="WindZone.h" />
+    <ClInclude Include="FallingRock.h" />
+    <ClInclude Include="CanyonLayout.h" />
     <ClInclude Include="StageBackdrop.h" />
     <ClInclude Include="LoadingScreen.h" />
     <ClInclude Include="LoadingBirdParade.h" />
     <ClInclude Include="PlayRecord.h" />
     <ClInclude Include="MenuInput.h" />
+    <ClInclude Include="CrumblingFloor.h" />
     <ClInclude Include="stdafx.h" />
     <ClInclude Include="system\system.h" />
     <ClInclude Include="Transform.h" />

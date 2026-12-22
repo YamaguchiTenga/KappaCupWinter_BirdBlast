@@ -1,0 +1,49 @@
+{
+  "GiantForest_Area2.tkm": {
+    "removed_triangles": 3182,
+    "parts": [
+      {
+        "texture": [
+          "Bark_NormalTree.dds"
+        ],
+        "vertices": 1190,
+        "triangles": 1882
+      },
+      {
+        "texture": [
+          "Leaves_NormalTree_C.dds"
+        ],
+        "vertices": 2600,
+        "triangles": 1300
+      }
+    ]
+  },
+  "GiantForest_Area2Collision.tkm": {
+    "removed_triangles": 0,
+    "parts": []
+  },
+  "GiantForest_Area3.tkm": {
+    "removed_triangles": 342,
+    "parts": [
+      {
+        "texture": [
+          "Rocks_Diffuse.dds"
+        ],
+        "vertices": 230,
+        "triangles": 342
+      }
+    ]
+  },
+  "GiantForest_Area3Collision.tkm": {
+    "removed_triangles": 342,
+    "parts": [
+      {
+        "texture": [
+          "ForestFloor.dds"
+        ],
+        "vertices": 173,
+        "triangles": 342
+      }
+    ]
+  }
+}

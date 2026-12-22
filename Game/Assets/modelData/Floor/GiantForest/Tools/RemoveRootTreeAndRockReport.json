@@ -1,0 +1,32 @@
+{
+  "GiantForest_Area3.tkm": {
+    "removed_triangles": 6607,
+    "removed_mesh_parts": 1,
+    "parts": [
+      {
+        "texture": [
+          "Bark_NormalTree.dds"
+        ],
+        "vertices": 2797,
+        "triangles": 4345,
+        "triangles_left": 1705
+      },
+      {
+        "texture": [
+          "Leaves_NormalTree_C.dds"
+        ],
+        "vertices": 3840,
+        "triangles": 1920,
+        "triangles_left": 5520
+      },
+      {
+        "texture": [
+          "Rocks_Diffuse.dds"
+        ],
+        "vertices": 460,
+        "triangles": 342,
+        "triangles_left": 0
+      }
+    ]
+  }
+}

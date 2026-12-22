@@ -1,0 +1,30 @@
+{
+  "models_parsed": true,
+  "textures_resolved": true,
+  "roof_walkway": [
+    {
+      "x": 4800,
+      "z": 9100,
+      "visual": 630.0,
+      "collision": 630.0
+    },
+    {
+      "x": 5050,
+      "z": 9500,
+      "visual": 630.0,
+      "collision": 630.0
+    },
+    {
+      "x": 4800,
+      "z": 10000,
+      "visual": 630.0,
+      "collision": 630.0
+    }
+  ],
+  "old_house_boxes_removed": true,
+  "input_sha256": {
+    "Game/Assets/modelData/Floor/SkyHillStage/DiscoveryStage.tkm": "68ce472c88a858297ec957c0527a0c1eaa1297c154e7ff09ed213e5586eedeeb",
+    "Game/Assets/modelData/Floor/SkyHillStage/DiscoveryStageCollision.tkm": "49b622151db33f5de028d92f75e7d85d29d9e2b78dc8d728ea78e7f3ada16e26",
+    "Game/Assets/modelData/Floor/SkyHillStage/DiscoveryStageTerrain.tkm": "7729f63041c44295de7e8bdf439b1524d38da59abaf56de4c39921db9d6d52a7"
+  }
+}

@@ -1,5 +1,6 @@
 ﻿#include "stdafx.h"
 #include "Player.h"
+#include "Stage.h"
 #include "PlayerAfterImage.h"
 #include "PlayerPowerAura.h"
 #include"BulletManager.h"
@@ -76,7 +77,8 @@ bool Player::Start()
 	m_transform.m_scale = { 2.0f, 2.0f, 2.0f };
 
 	m_transform.m_rotation.SetRotationDegY(90.0f);
-	m_transform.m_position.z = -650.0f;
+	// 森1〜4を奥へ移した量に合わせて、森の入口から開始する。
+	m_transform.m_position.z = -300.0f + Stage::ForestShiftZ;
 	m_characterController.Init(25.0f, 75.0f, m_transform.m_position);
 	// Playerより後に更新され、そのフレームで描画する姿勢を写し取る。
 	m_afterImage = NewGO<PlayerAfterImage>(0, "playerAfterImage");
@@ -414,6 +416,7 @@ void Player::UpdateDeath(float deltaTime)
         m_jumpVisualElapsed = -1.0f;
         m_isJumpRising = false;
         m_isFlipping = false;
+        m_environmentMove = Vector3::Zero;
         m_abilityController.StopSpeed();
         m_abilityController.StopPower();
     }
@@ -631,6 +634,7 @@ void Player::Move()
 			//キャラクターコントローラーの位置を更新する
 			m_transform.m_position = m_characterController.Execute(m_externalMoveSpeed, g_gameTime->GetFrameDeltaTime());
 		}
+		m_environmentMove = Vector3::Zero;
 		return;
 	}
 	//左スティック
@@ -782,7 +786,9 @@ void Player::Move()
         m_inputMoveSpeed = attackVelocity;
     }
 	//合計して最終的な速度を決定する
-	m_moveSpeed = m_inputMoveSpeed + m_externalMoveSpeed;
+	m_moveSpeed = m_inputMoveSpeed + m_externalMoveSpeed + m_environmentMove;
+	// 風などから加わった移動は、このフレームで使い切る。
+	m_environmentMove = Vector3::Zero;
 	m_moveSpeed.y += m_verticalSpeed;
 	//キャラクターコントローラーにその速度を入れる
 	m_transform.m_position = m_characterController.Execute(m_moveSpeed, g_gameTime->GetFrameDeltaTime());
@@ -1078,6 +1084,16 @@ void Player::Render(RenderContext& rc)
 }
 
 
+void Player::FaceDirection(const Vector3& direction)
+{
+    // 移動のときと同じく、水平な向きから回転を作る（Z+ を向かせるなら (0, 0, 1)）。
+    Vector3 flat(direction.x, 0.0f, direction.z);
+    if (flat.LengthSq() < 0.0001f) return;
+    flat.Normalize();
+    m_transform.m_rotation.SetRotationYFromDirectionXZ(flat);
+    Actor::Update();
+}
+
 void Player::ReturnToStagePoint(const Vector3& position)
 {
     m_weaponController.AttackCansel();
@@ -1087,6 +1103,9 @@ void Player::ReturnToStagePoint(const Vector3& position)
     m_moveSpeed = Vector3::Zero;
     m_inputMoveSpeed = Vector3::Zero;
     m_externalMoveSpeed = Vector3::Zero;
+    m_environmentMove = Vector3::Zero;
+    m_isJumpRising = false;
+    m_isFlipping = false;
     m_characterController.SetPosition(position);
     Vector3 zeroVelocity = Vector3::Zero;
     m_transform.m_position = m_characterController.Execute(zeroVelocity, 0.0f);

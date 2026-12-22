@@ -83,6 +83,10 @@ public:
 
 	// 谷ステージで落ちた際、移動と構えを止めて安全な地点へ戻す。
 	void ReturnToStagePoint(const Vector3& position);
+    // ワープ後の進行方向を設定する。位置や移動速度は変更しない。
+    void FaceDirection(const Vector3& direction);
+    // ステージの風が押す速度を足す。Moveで使った後に0へ戻す。
+    void AddEnvironmentMove(const Vector3& velocity) { m_environmentMove += velocity; }
 
 	void TakeDamage(int damage, const Vector3& knockbackDirection = Vector3::Zero);
 
@@ -175,6 +179,7 @@ private:
 	// 入力を離したときや照準中に、1秒あたり速度をどれだけ減らすか。
 	float m_moveDeceleration = 5000.0f;
 	Vector3 m_externalMoveSpeed = Vector3::Zero;
+	Vector3 m_environmentMove = Vector3::Zero; // ステージの風から加わる、このフレームの移動速度。
 	//ノックバックの速度
 	float KnockbackSpeed = 800.0f;
 	//ノックバックの減速

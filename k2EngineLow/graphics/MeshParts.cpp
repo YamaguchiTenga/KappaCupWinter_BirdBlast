@@ -205,7 +205,7 @@ namespace nsK2EngineLow {
 			sprintf_s(
 				materiayKey,
 				MAX_PATH,
-				"%s, %s, %s, %s, %d, %d, %d, %d, %d, %d, %d, %d, %d, %d, %d, %d, %s, %s, %s",
+				"%s, %s, %s, %s, %d, %d, %d, %d, %d, %d, %d, %d, %d, %d, %d, %d, %s, %s, %s, %d",
 				fxFilePath,
 				vsEntryPointFunc,
 				vsSkinEntryPointFunc,
@@ -224,7 +224,11 @@ namespace nsK2EngineLow {
 				cullMode,
 				tkmMat.albedoMapFileName.empty() ? "none" : tkmMat.albedoMapFileName.c_str(),
 				tkmMat.normalMapFileName.empty() ? "none" : tkmMat.normalMapFileName.c_str(),
-				tkmMat.specularMapFileName.empty() ? "none" : tkmMat.specularMapFileName.c_str()
+				tkmMat.specularMapFileName.empty() ? "none" : tkmMat.specularMapFileName.c_str(),
+				// AI修正（2026/12/14）：モデルの中でのマテリアルの番号もキーに入れる。
+				// マテリアルは「ディスクリプタヒープの何番目を使うか」を持っているので、同じテクスチャでも
+				// 別のモデルで番号が違うと、別のテクスチャが貼られてしまうため（巨大な森の地面が白くなった原因）。
+				materialNum
 			);
 			auto mat = materialBank.Get(materiayKey);
 			if (mat == nullptr) {

@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 
 #include "Level3DRender/LevelRender.h"
 #include "SoundManager.h"
@@ -13,6 +13,7 @@ class BulletManager;
 class EnemyManager;
 class GameUI;
 class GoalItem;
+class AreaWarp;
 
 class Game : public IGameObject
 {
@@ -37,6 +38,7 @@ private:
 	EnemyManager* m_enemyManager;
 	GameUI* m_gameUI = nullptr;
 	GoalItem* m_goalItem = nullptr;
+	AreaWarp* m_areaWarp = nullptr; // ステージ間の暗転を管理する。
 	SoundManager m_soundManager;
 	EffectManager m_effectManager;
 

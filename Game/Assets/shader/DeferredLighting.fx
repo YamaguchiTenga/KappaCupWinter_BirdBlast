@@ -146,7 +146,9 @@ float3 CalcDirectionLight(
                 g_shadowMap, 
                 light.mlvp, 
                 ligNo, 
-                worldPos, 
+                // 影を調べる位置を、面の法線の向きへ少し（12）ずらす（ノーマルオフセット）。
+                // なだらかな地形の斜面に出る三角形のギザギザ模様（シャドウアクネ）を防ぐ。2026/12/14 追加
+                worldPos + normal * 12.0f, 
                 isSoftShadow ) * shadowParam;
         }
         

@@ -1,0 +1,146 @@
+{
+  "houses_replaced": 5,
+  "roof_walkway": {
+    "box": [
+      4650,
+      5200,
+      8900,
+      10300
+    ],
+    "height": 630
+  },
+  "original_visual_parts": [
+    {
+      "texture": [
+        "B_Brick.png"
+      ],
+      "removed": 1122,
+      "remaining": 0
+    },
+    {
+      "texture": [
+        "B_Cloth.png"
+      ],
+      "removed": 0,
+      "remaining": 272
+    },
+    {
+      "texture": [
+        "B_Furniture.png"
+      ],
+      "removed": 856,
+      "remaining": 13824
+    },
+    {
+      "texture": [
+        "B_Metal.png"
+      ],
+      "removed": 7628,
+      "remaining": 57094
+    },
+    {
+      "texture": [
+        "B_Plaster.png"
+      ],
+      "removed": 6512,
+      "remaining": 520
+    },
+    {
+      "texture": [
+        "B_RockTrim.png"
+      ],
+      "removed": 0,
+      "remaining": 76889
+    },
+    {
+      "texture": [
+        "B_RockTrim.png"
+      ],
+      "removed": 0,
+      "remaining": 76878
+    },
+    {
+      "texture": [
+        "B_RockTrim.png"
+      ],
+      "removed": 36426,
+      "remaining": 40374
+    },
+    {
+      "texture": [
+        "B_RockTrim.png"
+      ],
+      "removed": 23120,
+      "remaining": 53711
+    },
+    {
+      "texture": [
+        "B_RockTrim.png"
+      ],
+      "removed": 37590,
+      "remaining": 5764
+    },
+    {
+      "texture": [
+        "B_RoundTiles.png"
+      ],
+      "removed": 13900,
+      "remaining": 0
+    },
+    {
+      "texture": [
+        "B_UnevenBrick.png"
+      ],
+      "removed": 0,
+      "remaining": 1584
+    },
+    {
+      "texture": [
+        "B_Vine.png"
+      ],
+      "removed": 0,
+      "remaining": 1640
+    },
+    {
+      "texture": [
+        "B_WoodTrim.png"
+      ],
+      "removed": 13888,
+      "remaining": 19280
+    }
+  ],
+  "original_collision_parts": [
+    {
+      "texture": [
+        "DiscoveryPalette.dds"
+      ],
+      "removed": 0,
+      "remaining": 30000
+    },
+    {
+      "texture": [
+        "DiscoveryPalette.dds"
+      ],
+      "removed": 24,
+      "remaining": 26404
+    }
+  ],
+  "stockpiles": [
+    [
+      4920.0,
+      7180.0
+    ],
+    [
+      6350.0,
+      6830.0
+    ],
+    [
+      6310.0,
+      7350.0
+    ]
+  ],
+  "flags": 6,
+  "food_piles": 5,
+  "tents": 2,
+  "new_collision_triangles": 444
+}

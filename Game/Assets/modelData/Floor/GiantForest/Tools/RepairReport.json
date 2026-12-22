@@ -1,0 +1,24 @@
+{
+  "join_z": 23600.0,
+  "blend_z": [
+    22800.0,
+    24600.0
+  ],
+  "forest_geometry_adjust_z": [
+    22900.0,
+    23600.0
+  ],
+  "old_ground_triangles_replaced": 4576,
+  "boundary_columns": 290,
+  "max_vertex_height_gap": 0,
+  "atlas": [
+    4096,
+    1024
+  ],
+  "generated": [
+    "GiantForest_Area7.tkm",
+    "GiantForest_Area7Collision.tkm",
+    "DiscoveryStageTerrain.tkm",
+    "ForestHillBlend.dds"
+  ]
+}

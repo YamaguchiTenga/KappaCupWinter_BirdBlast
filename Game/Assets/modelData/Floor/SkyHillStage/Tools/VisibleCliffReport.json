@@ -1,0 +1,71 @@
+{
+  "nodes_changed": 57200,
+  "vertex_heights_changed": 116651,
+  "uv_vertices_changed": 29792,
+  "collision_vertices_updated": 219,
+  "protected_prop_anchors": 1846,
+  "walkable_and_protected_vertices_unchanged": true,
+  "maximum_height_change": 180.0,
+  "sections": [
+    {
+      "section": "入口",
+      "candidates": 2170,
+      "changed": 2140,
+      "mean_ridge_before": 1.600680564739619,
+      "mean_ridge_after": 0.28295333806660666
+    },
+    {
+      "section": "森の谷",
+      "candidates": 7771,
+      "changed": 7652,
+      "mean_ridge_before": 1.1860312925546483,
+      "mean_ridge_after": 0.26712154858823095
+    },
+    {
+      "section": "段々の坂と拠点",
+      "candidates": 14727,
+      "changed": 14548,
+      "mean_ridge_before": 1.7130837843859448,
+      "mean_ridge_after": 0.46287303971641586
+    },
+    {
+      "section": "谷の橋",
+      "candidates": 4556,
+      "changed": 4471,
+      "mean_ridge_before": 3.9685394728103605,
+      "mean_ridge_after": 2.2330100840864655
+    },
+    {
+      "section": "尾根道と回廊",
+      "candidates": 9011,
+      "changed": 8502,
+      "mean_ridge_before": 1.4961255385951935,
+      "mean_ridge_after": 0.5307473345605351
+    },
+    {
+      "section": "見張り塔",
+      "candidates": 4195,
+      "changed": 3342,
+      "mean_ridge_before": 0.9388042780362942,
+      "mean_ridge_after": 0.20644382979372408
+    },
+    {
+      "section": "柱渡り",
+      "candidates": 3880,
+      "changed": 3763,
+      "mean_ridge_before": 2.422827094648439,
+      "mean_ridge_after": 0.4874539389319078
+    },
+    {
+      "section": "空の庭",
+      "candidates": 5384,
+      "changed": 5299,
+      "mean_ridge_before": 0.5704212252181714,
+      "mean_ridge_after": 0.15982751685024763
+    }
+  ],
+  "input_sha256": {
+    "DiscoveryStageTerrain.tkm": "b7848d2c891174581aec15c5f4ae14f8834169e19f7ee938f731c8dc8e547bbf",
+    "DiscoveryStageCollision.tkm": "ea2486b698d10818e8dc559df32027a4644349e35858230e1c29b60d091d8757"
+  }
+}

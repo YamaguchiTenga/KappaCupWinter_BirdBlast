@@ -1,4 +1,4 @@
-#include "stdafx.h"
+﻿#include "stdafx.h"
 #include "GameCamera.h"
 #include "BulletManager.h"
 #include"player.h"
@@ -21,6 +21,7 @@ bool GameCamera::Start()
 	m_player = FindGO<Player>("player");
 	m_bulletManager = FindGO<BulletManager>("bulletManager");
 	m_followY = m_player->GetPosition().y;
+	m_followXZ = m_player->GetPosition();
 	m_cameraDistanceRatio = 1.0f;
 	m_cameraReturnDelayRemaining = 0.0f;
 	m_hasPreviousCameraPivot = false;
@@ -32,6 +33,8 @@ bool GameCamera::Start()
 	//カメラのニアクリップとファークリップを設定する。
 	g_camera3D->SetNear(1.0f);
 	g_camera3D->SetFar(30000.0f);
+	// 画角（縦に何度まで映すか）。初期値の60度より少し狭くして、遠近感を弱め、箱庭のような見た目にする。
+	g_camera3D->SetViewAngle(Math::DegToRad(50.0f));
 
 	m_fixedCameraController.Initialize();
 
@@ -77,6 +80,26 @@ void GameCamera::Update()
 		}
 	}
 	target.y = m_followY;
+
+	// 横の動きも、ほんの少し遅れて追いかける。カメラがぴったり付いてくるより、なめらかに見える。
+	// 1 - e^(-速さ×時間)は、フレームの長さが変わっても同じ速さで近づく割合（速さ8なら0.1秒で約55％）。
+	// 落下復帰などで大きく離れたときは、すぐに追いつかせる。
+	{
+		Vector3 toPlayer = m_player->GetPosition() - m_followXZ;
+		toPlayer.y = 0.0f;
+		if (toPlayer.Length() > 800.0f)
+		{
+			m_followXZ = m_player->GetPosition();
+		}
+		else
+		{
+			const float horizontalFollowSpeed = 8.0f;
+			const float ratio = 1.0f - std::exp(-horizontalFollowSpeed * g_gameTime->GetFrameDeltaTime());
+			m_followXZ += toPlayer * ratio;
+		}
+		target.x = m_followXZ.x;
+		target.z = m_followXZ.z;
+	}
 
 	//現在の位置から使用するカメラ設定を選ぶ。
 	m_fixedCameraController.Update(m_player->GetPosition(), g_gameTime->GetFrameDeltaTime());
@@ -249,6 +272,16 @@ void GameCamera::StartFocus(const Vector3& cameraPosition, const Vector3& target
 		g_camera3D->GetTarget(),
 		cameraPosition,
 		targetPosition);
+}
+
+void GameCamera::SnapToPlayer()
+{
+	// いつもはプレイヤーを少し遅れて追いかけるが、その「遅れ」をなくして、今の位置から始める。
+	m_followXZ = m_player->GetPosition();
+	m_followY = m_player->GetPosition().y;
+	m_fixedCameraController.SnapToPosition(m_player->GetPosition());
+	// ゲームが止まっていても、ここで1回カメラを動かしておく。
+	Update();
 }
 
 void GameCamera::UpdateFocus(float deltaTime)

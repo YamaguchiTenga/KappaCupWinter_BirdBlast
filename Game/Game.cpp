@@ -1,9 +1,10 @@
-#include "stdafx.h"
+﻿#include "stdafx.h"
 #include <cmath>
 #include "Game.h"
 #include"Player.h"
 #include"GameCamera.h"
 #include"Stage.h"
+#include "AreaWarp.h"
 #include"Enemy.h"
 #include"Bullet.h"
 #include"BulletManager.h"
@@ -17,6 +18,7 @@
 Game::~Game()
 {
 	m_soundManager.StopBGM();
+	if (m_areaWarp != nullptr) DeleteGO(m_areaWarp);
 	DeleteGO(m_gameCamera);
 	DeleteGO(m_stage);
 	DeleteGO(m_enemyManager);
@@ -50,6 +52,9 @@ bool Game::Start()
 	m_stage->SetBattleDependencies(m_player, m_enemyManager);
 	m_gameUI = NewGO<GameUI>(0, "gameUI");
 	m_goalItem = NewGO<GoalItem>(0, "goalItem");
+	// リザルトより上に出るエリア移動の暗転。終了時には片づける。
+	m_areaWarp = NewGO<AreaWarp>(150, "areaWarp");
+	m_areaWarp->Init(m_stage, m_gameCamera);
 	return true;
 }
 
@@ -75,6 +80,25 @@ void Game::Update()
 		// 最後まで再生した姿勢と、現在のステージを背景として残す。
 		OpenResult(false);
 		return;
+	}
+
+	// ----- ワープの演出（木のトンネル → 荒野の谷） -----
+	// Gameはポーズ中も動くので、ここから演出を進める。
+	if (!m_areaWarp->IsPlaying() && !m_gameCamera->IsFocusing() && m_player->GetHp() > 0 && m_stage->IsPlayerInWarpTunnel())
+	{
+		m_areaWarp->Begin();
+	}
+	if (m_areaWarp->IsPlaying())
+	{
+		m_areaWarp->Tick(g_gameTime->GetFrameDeltaTime());
+		if (m_areaWarp->IsPausingGame())
+		{
+			// 暗くなっていく間は、プレイヤーや敵を止める。
+			GameObjectManager::GetInstance()->SetPaused(this);
+			return;
+		}
+		// 真っ暗になってからは止めない（新しい空のStartなどを動かすため）。下の通常の処理へ進む。
+		GameObjectManager::GetInstance()->SetPaused(nullptr);
 	}
 
     // 演出中でなければ、Stageで発生した全滅演出の依頼を1件受け取る。
@@ -123,6 +147,12 @@ void Game::OpenResult(bool isCleared)
 {
     GetPlayRecord().isCleared = isCleared;
     m_isLeaving = true;
+    // エリア移動の暗転をリザルトに残さない。
+    if (m_areaWarp != nullptr)
+    {
+        DeleteGO(m_areaWarp);
+        m_areaWarp = nullptr;
+    }
     // 通常のHUDは結果画面に重ねない。背景となるステージと鳥は残す。
     if (m_gameUI != nullptr)
     {

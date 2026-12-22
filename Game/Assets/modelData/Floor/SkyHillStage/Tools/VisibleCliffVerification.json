@@ -1,0 +1,707 @@
+{
+  "prop_root_checks": 64,
+  "path_return_point_checks": 18,
+  "protected_walkable_vertices": 77716,
+  "topology_and_horizontal_positions_unchanged": true,
+  "prop_roots": [
+    {
+      "asset": "CommonTree_5",
+      "position": [
+        -2038.1,
+        294.2
+      ],
+      "before": 937.2875366210938,
+      "after": 937.2875366210938
+    },
+    {
+      "asset": "CommonTree_5",
+      "position": [
+        -1181.6,
+        831.2
+      ],
+      "before": 922.439697265625,
+      "after": 922.439697265625
+    },
+    {
+      "asset": "CommonTree_5",
+      "position": [
+        -1099.5,
+        908.9
+      ],
+      "before": 919.4735107421875,
+      "after": 919.4735107421875
+    },
+    {
+      "asset": "CommonTree_5",
+      "position": [
+        -1375.7,
+        1012.2
+      ],
+      "before": 955.7921142578125,
+      "after": 955.7921142578125
+    },
+    {
+      "asset": "CommonTree_5",
+      "position": [
+        -2127.7,
+        1622.0
+      ],
+      "before": 421.88214111328125,
+      "after": 421.88214111328125
+    },
+    {
+      "asset": "CommonTree_5",
+      "position": [
+        2664.0,
+        1882.9
+      ],
+      "before": 694.9207153320312,
+      "after": 694.9207153320312
+    },
+    {
+      "asset": "CommonTree_5",
+      "position": [
+        1153.0,
+        579.3
+      ],
+      "before": 1276.694580078125,
+      "after": 1276.694580078125
+    },
+    {
+      "asset": "CommonTree_5",
+      "position": [
+        -2251.6,
+        922.8
+      ],
+      "before": 904.8529663085938,
+      "after": 904.8529663085938
+    },
+    {
+      "asset": "CommonTree_5",
+      "position": [
+        -1788.2,
+        3218.1
+      ],
+      "before": 420.64044189453125,
+      "after": 420.64044189453125
+    },
+    {
+      "asset": "CommonTree_3",
+      "position": [
+        1583.2,
+        4660.9
+      ],
+      "before": -367.8778381347656,
+      "after": -367.8778381347656
+    },
+    {
+      "asset": "CommonTree_5",
+      "position": [
+        1526.8,
+        5009.0
+      ],
+      "before": -358.5348205566406,
+      "after": -358.5348205566406
+    },
+    {
+      "asset": "CommonTree_3",
+      "position": [
+        -1806.9,
+        5709.7
+      ],
+      "before": 447.2919616699219,
+      "after": 447.2919616699219
+    },
+    {
+      "asset": "CommonTree_5",
+      "position": [
+        2404.2,
+        2844.1
+      ],
+      "before": 645.1470947265625,
+      "after": 645.1470947265625
+    },
+    {
+      "asset": "CommonTree_5",
+      "position": [
+        2272.8,
+        3437.4
+      ],
+      "before": 605.5375366210938,
+      "after": 605.5375366210938
+    },
+    {
+      "asset": "CommonTree_3",
+      "position": [
+        -2358.7,
+        3642.9
+      ],
+      "before": 403.9588928222656,
+      "after": 403.9588928222656
+    },
+    {
+      "asset": "CommonTree_3",
+      "position": [
+        -1944.8,
+        3974.6
+      ],
+      "before": 435.681640625,
+      "after": 435.681640625
+    },
+    {
+      "asset": "CommonTree_5",
+      "position": [
+        1767.7,
+        8186.5
+      ],
+      "before": 581.32763671875,
+      "after": 581.32763671875
+    },
+    {
+      "asset": "CommonTree_5",
+      "position": [
+        -2450.9,
+        6624.7
+      ],
+      "before": 508.94732666015625,
+      "after": 508.94732666015625
+    },
+    {
+      "asset": "CommonTree_5",
+      "position": [
+        8470.0,
+        7303.2
+      ],
+      "before": 926.611083984375,
+      "after": 926.611083984375
+    },
+    {
+      "asset": "CommonTree_5",
+      "position": [
+        -1038.2,
+        6705.9
+      ],
+      "before": 658.3165283203125,
+      "after": 658.3165283203125
+    },
+    {
+      "asset": "CommonTree_5",
+      "position": [
+        7695.8,
+        9166.5
+      ],
+      "before": 976.7413940429688,
+      "after": 976.7413940429688
+    },
+    {
+      "asset": "CommonTree_5",
+      "position": [
+        4131.2,
+        9727.5
+      ],
+      "before": 780.4253540039062,
+      "after": 780.4253540039062
+    },
+    {
+      "asset": "CommonTree_5",
+      "position": [
+        -104.1,
+        8857.3
+      ],
+      "before": 679.2264404296875,
+      "after": 679.2264404296875
+    },
+    {
+      "asset": "CommonTree_3",
+      "position": [
+        -1805.8,
+        7955.7
+      ],
+      "before": 784.301513671875,
+      "after": 784.301513671875
+    },
+    {
+      "asset": "CommonTree_5",
+      "position": [
+        3704.2,
+        11968.7
+      ],
+      "before": 959.3672485351562,
+      "after": 959.3672485351562
+    },
+    {
+      "asset": "CommonTree_5",
+      "position": [
+        9414.5,
+        11894.3
+      ],
+      "before": -937.8489379882812,
+      "after": -937.8489379882812
+    },
+    {
+      "asset": "CommonTree_5",
+      "position": [
+        9713.8,
+        12737.0
+      ],
+      "before": -869.44873046875,
+      "after": -869.44873046875
+    },
+    {
+      "asset": "DeadTree_1",
+      "position": [
+        4882.3,
+        11804.4
+      ],
+      "before": -841.0238037109375,
+      "after": -841.0238037109375
+    },
+    {
+      "asset": "CommonTree_3",
+      "position": [
+        7736.2,
+        11128.7
+      ],
+      "before": -1027.8968505859375,
+      "after": -1027.8968505859375
+    },
+    {
+      "asset": "DeadTree_1",
+      "position": [
+        5000.9,
+        12226.2
+      ],
+      "before": 148.83013916015625,
+      "after": 148.83013916015625
+    },
+    {
+      "asset": "DeadTree_1",
+      "position": [
+        4366.7,
+        12039.8
+      ],
+      "before": -1037.2647705078125,
+      "after": -1037.2647705078125
+    },
+    {
+      "asset": "CommonTree_5",
+      "position": [
+        11637.4,
+        12223.7
+      ],
+      "before": 509.86004638671875,
+      "after": 509.86004638671875
+    },
+    {
+      "asset": "CommonTree_5",
+      "position": [
+        7356.5,
+        17405.7
+      ],
+      "before": 420.0,
+      "after": 420.0
+    },
+    {
+      "asset": "CommonTree_5",
+      "position": [
+        8894.4,
+        14334.5
+      ],
+      "before": 1015.2493286132812,
+      "after": 1015.2493286132812
+    },
+    {
+      "asset": "CommonTree_5",
+      "position": [
+        4590.9,
+        13760.2
+      ],
+      "before": 1241.508544921875,
+      "after": 1241.508544921875
+    },
+    {
+      "asset": "CommonTree_3",
+      "position": [
+        5673.0,
+        14955.8
+      ],
+      "before": 1319.48828125,
+      "after": 1319.48828125
+    },
+    {
+      "asset": "CommonTree_3",
+      "position": [
+        11455.2,
+        13256.2
+      ],
+      "before": 1090.2474365234375,
+      "after": 1090.2474365234375
+    },
+    {
+      "asset": "CommonTree_3",
+      "position": [
+        9291.1,
+        15350.9
+      ],
+      "before": 930.1031494140625,
+      "after": 930.1031494140625
+    },
+    {
+      "asset": "CommonTree_5",
+      "position": [
+        9185.2,
+        14187.1
+      ],
+      "before": 946.553466796875,
+      "after": 946.553466796875
+    },
+    {
+      "asset": "CommonTree_3",
+      "position": [
+        6289.6,
+        14947.9
+      ],
+      "before": 1268.1646728515625,
+      "after": 1268.1646728515625
+    },
+    {
+      "asset": "TwistedTree_1",
+      "position": [
+        8300,
+        17900
+      ],
+      "before": 98.95231628417969,
+      "after": 98.95231628417969
+    },
+    {
+      "asset": "CommonTree_1",
+      "position": [
+        11400,
+        19700
+      ],
+      "before": 173.19036865234375,
+      "after": 173.19036865234375
+    },
+    {
+      "asset": "Grass_Common_Tall",
+      "position": [
+        11404.6,
+        20460.5
+      ],
+      "before": 101.66260528564453,
+      "after": 101.66260528564453
+    },
+    {
+      "asset": "Grass_Common_Tall",
+      "position": [
+        9298.8,
+        20333.8
+      ],
+      "before": -350.3209228515625,
+      "after": -350.3209228515625
+    },
+    {
+      "asset": "Grass_Common_Tall",
+      "position": [
+        8325.3,
+        20109.5
+      ],
+      "before": 93.84049224853516,
+      "after": 93.84049224853516
+    },
+    {
+      "asset": "Rock_Medium_2",
+      "position": [
+        7318.8,
+        18256.6
+      ],
+      "before": 338.88555908203125,
+      "after": 338.88555908203125
+    },
+    {
+      "asset": "Grass_Common_Tall",
+      "position": [
+        12275.8,
+        18795.2
+      ],
+      "before": 116.75323486328125,
+      "after": 116.75323486328125
+    },
+    {
+      "asset": "Rock_Medium_3",
+      "position": [
+        10921.1,
+        20382.0
+      ],
+      "before": -113.8442611694336,
+      "after": -113.8442611694336
+    },
+    {
+      "asset": "CommonTree_3",
+      "position": [
+        11794.3,
+        21159.9
+      ],
+      "before": 696.6473388671875,
+      "after": 696.6473388671875
+    },
+    {
+      "asset": "CommonTree_5",
+      "position": [
+        12326.5,
+        20864.8
+      ],
+      "before": 930.1431884765625,
+      "after": 930.1431884765625
+    },
+    {
+      "asset": "CommonTree_5",
+      "position": [
+        12242.2,
+        22179.1
+      ],
+      "before": 329.16998291015625,
+      "after": 329.16998291015625
+    },
+    {
+      "asset": "CommonTree_5",
+      "position": [
+        12333.2,
+        22280.8
+      ],
+      "before": 337.63623046875,
+      "after": 337.63623046875
+    },
+    {
+      "asset": "CommonTree_3",
+      "position": [
+        7577.4,
+        21988.9
+      ],
+      "before": 381.9942626953125,
+      "after": 381.9942626953125
+    },
+    {
+      "asset": "CommonTree_3",
+      "position": [
+        8209.9,
+        21818.2
+      ],
+      "before": 411.64569091796875,
+      "after": 411.64569091796875
+    },
+    {
+      "asset": "CommonTree_5",
+      "position": [
+        7527.9,
+        23508.1
+      ],
+      "before": 429.9914855957031,
+      "after": 429.9914855957031
+    },
+    {
+      "asset": "CommonTree_3",
+      "position": [
+        7339.8,
+        23792.0
+      ],
+      "before": 430.14154052734375,
+      "after": 430.14154052734375
+    },
+    {
+      "asset": "CommonTree_5",
+      "position": [
+        8126.2,
+        26718.8
+      ],
+      "before": 318.010498046875,
+      "after": 318.010498046875
+    },
+    {
+      "asset": "CommonTree_5",
+      "position": [
+        7556.2,
+        25943.9
+      ],
+      "before": 371.6841735839844,
+      "after": 371.6841735839844
+    },
+    {
+      "asset": "CommonTree_5",
+      "position": [
+        9357.3,
+        27275.0
+      ],
+      "before": 374.4506530761719,
+      "after": 374.4506530761719
+    },
+    {
+      "asset": "CommonTree_5",
+      "position": [
+        7236.9,
+        26056.6
+      ],
+      "before": 383.249267578125,
+      "after": 383.249267578125
+    },
+    {
+      "asset": "CommonTree_3",
+      "position": [
+        12005.9,
+        27204.4
+      ],
+      "before": 388.2175598144531,
+      "after": 388.2175598144531
+    },
+    {
+      "asset": "CommonTree_5",
+      "position": [
+        9601.7,
+        27362.7
+      ],
+      "before": 393.3057861328125,
+      "after": 393.3057861328125
+    },
+    {
+      "asset": "CommonTree_3",
+      "position": [
+        12749.9,
+        25687.0
+      ],
+      "before": 408.6421813964844,
+      "after": 408.6421813964844
+    },
+    {
+      "asset": "CommonTree_5",
+      "position": [
+        7622.2,
+        24898.2
+      ],
+      "before": 415.7437744140625,
+      "after": 415.7437744140625
+    }
+  ],
+  "path_samples": [
+    [
+      0,
+      -300,
+      0.0,
+      0.0
+    ],
+    [
+      0,
+      2700,
+      -210.0,
+      -210.0
+    ],
+    [
+      0,
+      4700,
+      -210.0,
+      -210.0
+    ],
+    [
+      0,
+      6300,
+      0.0,
+      0.0
+    ],
+    [
+      900,
+      6900,
+      0.0,
+      0.0
+    ],
+    [
+      4100,
+      6900,
+      0.0,
+      0.0
+    ],
+    [
+      5700,
+      8500,
+      420.0,
+      420.0
+    ],
+    [
+      5700,
+      10600,
+      420.0,
+      420.0
+    ],
+    [
+      5700,
+      13000,
+      420.0,
+      420.0
+    ],
+    [
+      7300,
+      13600,
+      420.0,
+      420.0
+    ],
+    [
+      8800,
+      13620,
+      420.0,
+      420.0
+    ],
+    [
+      10000,
+      14100,
+      420.0,
+      420.0
+    ],
+    [
+      10000,
+      18800,
+      420.0,
+      420.0
+    ],
+    [
+      10000,
+      21250,
+      1020.0,
+      1020.0
+    ],
+    [
+      10450,
+      22000,
+      1020.0,
+      1020.0
+    ],
+    [
+      9900,
+      22750,
+      1020.0,
+      1020.0
+    ],
+    [
+      10250,
+      23500,
+      1020.0,
+      1020.0
+    ],
+    [
+      10000,
+      24300,
+      1020.0,
+      1020.0
+    ]
+  ],
+  "unchanged_asset_sha256": {
+    "Game/Assets/modelData/Floor/SkyHillStage/DiscoveryStage.tkm": "264673b76ea1470283ec310cee2330bb52ca9199cd3dd7bbca0a9a5d36b2447f",
+    "Game/Assets/modelData/Floor/Canyon/CanyonTerrain.tkm": "63a5344baee754e7a82957d9960a263886c51a0086ec971009ce3e3049fd79a2",
+    "Game/Assets/modelData/Floor/Canyon/CanyonBlocks.tkm": "c90523417690966d6410e23ff428a5f03c4fd51aaf03de5c459f244c65fd07e5",
+    "Game/Assets/modelData/Floor/Canyon/CanyonCollision.tkm": "4a2bf496a23d64b8876bbcb5354d70259aaca772caf4a27c99dcd55e0e277c29",
+    "Game/Assets/modelData/Floor/GiantForest/GiantForest_Area1.tkm": "a19fdc128c3a825a1aa8638e2462861f652a6058881b986decda537ddeb5994f",
+    "Game/Assets/modelData/Floor/GiantForest/GiantForest_Area2.tkm": "d0333e75d60167e507bfa7fd5927adb4026bf410b5db90eb4f226ec1edcb580e",
+    "Game/Assets/modelData/Floor/GiantForest/GiantForest_Area3.tkm": "122d6159685b93373a0ed9e1333e5b0bd496029be2549867e3b756d81b949b3e",
+    "Game/Assets/modelData/Floor/GiantForest/GiantForest_Area4.tkm": "9446f3170178e73d0f6404e048e0d270604240c9a1311691a6891d71472dda84",
+    "Game/Assets/modelData/Floor/GiantForest/GiantForest_Area5.tkm": "6e63f747aeafd64943e2bcb1a7952fa7e6333ecbc53ab36c263afc6ec2665191",
+    "Game/Assets/modelData/Floor/GiantForest/GiantForest_Area6.tkm": "11bb78cd3c35800f1f4608fec8923a191a7e0042473855720a1631aacfc55244",
+    "Game/Assets/modelData/Floor/GiantForest/GiantForest_Area7.tkm": "3db43cd5df3cbab1f068434d92f30cb8f02d8003d55091afd750ba2551aa1cbf"
+  }
+}

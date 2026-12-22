@@ -1,0 +1,234 @@
+{
+  "source_models": [
+    "SkyHillStage/DiscoveryStage.tkm:wood_bridge",
+    "Canyon/CanyonTerrain.tkm:original_M5_column",
+    "Canyon/Tools/tent_3.obj",
+    "Canyon/Tools/branch_fence_1.obj"
+  ],
+  "placements": [
+    {
+      "model": "Canyon/CanyonTerrain.tkm:original_M5_column",
+      "center": [
+        4200,
+        -120,
+        6200
+      ],
+      "width": 1100,
+      "depth": 1100
+    },
+    {
+      "model": "Canyon/CanyonTerrain.tkm:original_M5_column",
+      "center": [
+        5800,
+        -360,
+        6200
+      ],
+      "width": 1100,
+      "depth": 1100
+    },
+    {
+      "model": "Canyon/CanyonTerrain.tkm:original_M5_column",
+      "center": [
+        7600,
+        -360,
+        7400
+      ],
+      "width": 1100,
+      "depth": 1100
+    },
+    {
+      "model": "Canyon/CanyonTerrain.tkm:original_M5_column",
+      "center": [
+        7600,
+        -120,
+        9800
+      ],
+      "width": 1100,
+      "depth": 1100
+    },
+    {
+      "model": "Canyon/CanyonTerrain.tkm:original_M5_column",
+      "center": [
+        5600,
+        120,
+        9800
+      ],
+      "width": 1100,
+      "depth": 1100
+    },
+    {
+      "model": "Canyon/CanyonTerrain.tkm:original_M5_column",
+      "center": [
+        4300,
+        120,
+        8200
+      ],
+      "width": 1100,
+      "depth": 1100
+    },
+    {
+      "model": "SkyHillStage/DiscoveryStage.tkm:wood_bridge",
+      "from": [
+        2999.8334720937464,
+        -23.986677767499703,
+        6240.005550930208
+      ],
+      "to": [
+        3770.0,
+        -85.6,
+        6214.333333333333
+      ]
+    },
+    {
+      "model": "SkyHillStage/DiscoveryStage.tkm:wood_bridge",
+      "from": [
+        4630.0,
+        -184.5,
+        6200.0
+      ],
+      "to": [
+        5370.0,
+        -295.5,
+        6200.0
+      ]
+    },
+    {
+      "model": "SkyHillStage/DiscoveryStage.tkm:wood_bridge",
+      "from": [
+        6230.0,
+        -360.0,
+        6486.666666666667
+      ],
+      "to": [
+        7170.0,
+        -360.0,
+        7113.333333333333
+      ]
+    },
+    {
+      "model": "SkyHillStage/DiscoveryStage.tkm:wood_bridge",
+      "from": [
+        7600.0,
+        -317.0,
+        7830.0
+      ],
+      "to": [
+        7600.0,
+        -270.8,
+        8292.0
+      ]
+    },
+    {
+      "model": "SkyHillStage/DiscoveryStage.tkm:wood_bridge",
+      "from": [
+        7600.0,
+        -256.86947933706017,
+        8431.305206629399
+      ],
+      "to": [
+        7600.0,
+        -209.2,
+        8908.0
+      ]
+    },
+    {
+      "model": "SkyHillStage/DiscoveryStage.tkm:wood_bridge",
+      "from": [
+        7600.0,
+        -195.26947933706015,
+        9047.305206629399
+      ],
+      "to": [
+        7600.0,
+        -163.0,
+        9370.0
+      ]
+    },
+    {
+      "model": "SkyHillStage/DiscoveryStage.tkm:wood_bridge",
+      "from": [
+        7170.0,
+        -68.4,
+        9800.0
+      ],
+      "to": [
+        6030.0,
+        68.4,
+        9800.0
+      ]
+    },
+    {
+      "model": "SkyHillStage/DiscoveryStage.tkm:wood_bridge",
+      "from": [
+        5250.625,
+        120.0,
+        9370.0
+      ],
+      "to": [
+        4649.375,
+        120.0,
+        8630.0
+      ]
+    },
+    {
+      "model": "SkyHillStage/DiscoveryStage.tkm:wood_bridge",
+      "from": [
+        3870.0,
+        87.75,
+        8200.0
+      ],
+      "to": [
+        3000.0,
+        22.5,
+        8200.0
+      ]
+    },
+    {
+      "model": "Canyon/CanyonTerrain.tkm:original_M5_column",
+      "center": [
+        6200,
+        -180,
+        5800
+      ],
+      "width": 360,
+      "depth": 360
+    },
+    {
+      "model": "Canyon/CanyonTerrain.tkm:original_M5_column",
+      "center": [
+        5950,
+        -300,
+        6000
+      ],
+      "width": 200,
+      "depth": 260
+    },
+    {
+      "model": "Canyon/CanyonTerrain.tkm:original_M5_column",
+      "center": [
+        6035,
+        -240,
+        5920
+      ],
+      "width": 200,
+      "depth": 260
+    },
+    {
+      "model": "Canyon/CanyonTerrain.tkm:original_M5_column",
+      "center": [
+        6120,
+        -180,
+        5840
+      ],
+      "width": 200,
+      "depth": 260
+    }
+  ],
+  "report": {
+    "parts": 4,
+    "vertices": 93892,
+    "triangles": 83912,
+    "bytes": 5761658
+  },
+  "moving_platforms": 0
+}

@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 #include "camera/CameraCollisionSolver.h"
 #include "FixedCameraController.h"
 #include "CameraFocusController.h"
@@ -8,6 +8,8 @@ class BulletManager;
 class GameCamera : public IGameObject
 {
 public:
+    // ワープ先の位置から追従と固定カメラの設定をやり直す。
+    void SnapToPlayer();
 	GameCamera();
 	~GameCamera();
 
@@ -50,6 +52,8 @@ private:
 	BulletManager* m_bulletManager = nullptr;
 	float m_laserShakeElapsed = 0.0f;
 	float m_followY = 0.0f;
+	// 横方向（X・Z）に、少し遅れて追いかける位置。Yは使わない。
+	Vector3 m_followXZ = Vector3::Zero;
 	static constexpr float ShakeDuration = 0.15f;
 	float m_shakeTimeRemaining = 0.0f;
 
