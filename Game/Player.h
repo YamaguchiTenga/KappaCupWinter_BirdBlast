@@ -91,6 +91,12 @@ public:
 		return m_hp;
 	}
 
+	// 開始前に終了扱いしないよう、死亡姿勢に切り替わったことも確認する。
+	bool IsDeathAnimationFinished() const
+	{
+		return m_hp <= 0 && m_currentAnimation == DeathAnimation && !m_modelRender.IsPlayingAnimation();
+	}
+
 	int GetMaxHp() const
 	{
 		return m_maxHp;
@@ -100,6 +106,8 @@ public:
 private:
 	void UpdateInvincibility(float deltaTime);
 	void UpdateAnimation();
+	// 死亡中は入力を受けず、落下と死亡モーションだけを進める。
+	void UpdateDeath(float deltaTime);
 	// 進行方向はそのままに、風の発動中だけ回した描画用の向きを返す。
 	Quaternion UpdateWindVisualRotation(float deltaTime);
 	// 現在の移動速度を、目標の移動速度へ少しずつ近づける。
@@ -124,7 +132,8 @@ private:
 	static constexpr int SwordPowerAnimation = 9;
 	static constexpr int SwordReadyAnimation = 10;
 	static constexpr int HitAnimation = 11;
-	static constexpr int AnimationCount = 12;
+	static constexpr int DeathAnimation = 12;
+	static constexpr int AnimationCount = 13;
 	AnimationClip m_animationClips[AnimationCount];
 	float m_lastSwordAnimationTime = -1.0f; // 前回の攻撃秒数。連続攻撃を先頭から再生し直すために使う。
 	float m_windVisualAngle = 0.0f; // 見た目だけの回転角度。風の解除時に0へ戻す。

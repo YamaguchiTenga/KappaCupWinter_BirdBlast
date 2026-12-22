@@ -55,6 +55,9 @@ bool Player::Start()
 	// 付属の被弾モーションを、今の操作不能時間0.3秒に合わせて変換したもの。
 	m_animationClips[HitAnimation].Load("Assets/modelData/Player/Hit_Stowed_Player.tka");
 	m_animationClips[HitAnimation].SetLoopFlag(false);
+	// 付属の死亡モーション。銃を背中に収納し、元の約0.73秒で1回だけ再生する。
+	m_animationClips[DeathAnimation].Load("Assets/modelData/Player/Death_Stowed_Player.tka");
+	m_animationClips[DeathAnimation].SetLoopFlag(false);
 	m_modelRender.Init("Assets/modelData/Player/Player_WithGunMount.tkm", m_animationClips, AnimationCount);
 	m_heldBombRender.Init("Assets/modelData/Bullets/QuaterniusBomb/Bomb.tkm");
 	m_heldPowerBombRender.Init("Assets/modelData/Bullets/PowerBomb/PowerBomb.tkm");
@@ -73,6 +76,13 @@ bool Player::Start()
 void Player::Update()
 {
 	float deltaTime = g_gameTime->GetFrameDeltaTime();
+
+	// HPが0になったら、移動・攻撃などの入力処理へ進まない。
+	if (m_hp <= 0)
+	{
+		UpdateDeath(deltaTime);
+		return;
+	}
 
 	UpdateTakingDamage(deltaTime);
 
@@ -338,10 +348,59 @@ void Player::UpdateTakingDamage(float deltaTime)
 	}
 }
 
+void Player::UpdateDeath(float deltaTime)
+{
+    // 死亡モーションを始めるときだけ、構え・攻撃・移動・能力を解除する。
+    if (m_currentAnimation != DeathAnimation)
+    {
+        m_weaponController.AttackCansel();
+        m_isHoldingBomb = false;
+        m_isHoldingPowerBomb = false;
+        m_inputMoveSpeed = Vector3::Zero;
+        m_externalMoveSpeed = Vector3::Zero;
+        m_moveSpeed = Vector3::Zero;
+        m_verticalSpeed = 0.0f;
+        m_jumpVisualElapsed = -1.0f;
+        m_abilityController.StopSpeed();
+        m_abilityController.StopPower();
+    }
+
+    // 空中で倒れた場合は、入力による移動をせず重力だけで地面へ落ちる。
+    if (!m_characterController.IsOnGround())
+    {
+        m_verticalSpeed -= m_gravity * deltaTime;
+    }
+    else
+    {
+        m_verticalSpeed = 0.0f;
+    }
+    Vector3 fallVelocity(0.0f, m_verticalSpeed, 0.0f);
+    m_transform.m_position = m_characterController.Execute(fallVelocity, deltaTime);
+
+    UpdateAnimation();
+    Actor::Update();
+
+    // Gameが周囲を止めている間も、鳥の残像とオーラは消えるところまで更新する。
+    if (m_afterImage != nullptr) m_afterImage->Update();
+    if (m_powerAura != nullptr) m_powerAura->Update();
+}
+
 void Player::UpdateAnimation()
 {
     // 新しい攻撃の開始フレーム以外は、通常の速さで再生する。
     m_modelRender.SetAnimationSpeed(1.0f);
+
+    // 死亡は被弾よりも優先する。最後まで再生した後も、この姿勢を保つ。
+    if (m_hp <= 0)
+    {
+        if (m_currentAnimation != DeathAnimation)
+        {
+            m_modelRender.PlayAnimation(DeathAnimation, 0.04f);
+            m_currentAnimation = DeathAnimation;
+        }
+        m_lastSwordAnimationTime = -1.0f;
+        return;
+    }
 
     // 被弾中は、攻撃・構え・歩行より先に被弾姿勢を選ぶ。
     // 同じアニメーションを毎フレーム先頭から再生し直さない。
@@ -845,7 +904,8 @@ void Player::Render(RenderContext& rc)
 	//blinkは点滅
 	const float blinkInterval = 0.1f;
 	const int blinkStep = static_cast<int>(m_invincibleTimeRemaining / blinkInterval);//切り捨てさせて常に整数として扱う
-	if (blinkStep % 2 == 0)
+	// 死亡モーションは、無敵時間の点滅で見えなくならないよう常に描く。
+	if (m_hp <= 0 || blinkStep % 2 == 0)
 	{
 		Actor::Render(rc);
 		if (m_isHoldingBomb)

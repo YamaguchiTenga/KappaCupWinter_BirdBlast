@@ -60,12 +60,25 @@ void Game::Update()
 
 	if (m_player->GetHp() <= 0)
 	{
+		// Gameだけを更新対象にし、敵・弾・カメラなどを止める。
+		GameObjectManager::GetInstance()->SetPaused(this);
+		m_gameUI->SetWeaponWheelVisible(false, 0.0f, 0.0f);
+		m_wasSelectingWeapon = false;
+
+		// Playerも停止対象なので、Gameから1フレーム分だけ死亡処理を進める。
+		m_player->Update();
+		if (!m_player->IsDeathAnimationFinished())
+		{
+			return;
+		}
+
+		// 最後まで再生した姿勢と、現在のステージを背景として残す。
 		OpenResult(false);
 		return;
 	}
 
     // 演出中でなければ、Stageで発生した全滅演出の依頼を1件受け取る。
-    // プレイヤーが倒れた場合は、上のゲームオーバー判定へ進む。
+    // プレイヤーが倒れた場合は、上の死亡モーションの終了待ちへ進む。
     if (!m_gameCamera->IsFocusing() && m_player->GetHp() > 0)
     {
         CameraFocusRequest request;

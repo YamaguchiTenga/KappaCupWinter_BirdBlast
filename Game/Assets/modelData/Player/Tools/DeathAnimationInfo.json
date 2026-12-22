@@ -1,0 +1,12 @@
+{
+  "animation_source": "TinyBirdDuo/Animation/MISC/DieOneWeapon.fbx",
+  "original_motion_ai_created": false,
+  "conversion_ai_implemented": true,
+  "bones": 48,
+  "frames": 23,
+  "original_duration": 0.7333333333333333,
+  "playback_duration": 0.7333333333333333,
+  "gun_stays_on_back": true,
+  "max_gun_attachment_error": 3.814697265625e-05,
+  "preview_retarget_algorithm_preserved": true
+}
