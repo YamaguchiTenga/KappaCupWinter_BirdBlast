@@ -1,0 +1,122 @@
+{
+ "reason": "新しいカメラで、鳥や道を隠す木・茂み・草を外した（AI制作の整理）。木の幹の当たり判定も一緒に外した。",
+ "removed": [
+  {
+   "asset": "Bush_Common",
+   "role": "edge_bush",
+   "position": [
+    957.5,
+    -5.0,
+    11448.5
+   ]
+  },
+  {
+   "asset": "Grass_Wispy_Short",
+   "role": "edge_grass",
+   "position": [
+    -9.0,
+    90.2,
+    -1116.8
+   ]
+  },
+  {
+   "asset": "Grass_Wispy_Short",
+   "role": "edge_grass",
+   "position": [
+    1213.4,
+    187.0,
+    10640.5
+   ]
+  },
+  {
+   "asset": "Bush_Common",
+   "role": "edge_bush",
+   "position": [
+    -89.9,
+    71.6,
+    -1110.3
+   ]
+  },
+  {
+   "asset": "Bush_Common",
+   "role": "edge_bush",
+   "position": [
+    352.3,
+    -5.0,
+    3741.6
+   ]
+  },
+  {
+   "asset": "Bush_Common",
+   "role": "edge_bush",
+   "position": [
+    791.3,
+    -5.0,
+    13448.1
+   ]
+  },
+  {
+   "asset": "Fern_1",
+   "role": "edge_fern",
+   "position": [
+    951.3,
+    158.7,
+    10859.7
+   ]
+  },
+  {
+   "asset": "TwistedTree_1",
+   "role": "landmark_tree",
+   "position": [
+    -700,
+    -10.0,
+    2700
+   ]
+  },
+  {
+   "asset": "TwistedTree_1",
+   "role": "landmark_tree",
+   "position": [
+    1300,
+    -10.0,
+    10900
+   ]
+  },
+  {
+   "asset": "CommonTree_1",
+   "role": "landmark_tree",
+   "position": [
+    1400,
+    -10.0,
+    17900
+   ]
+  },
+  {
+   "asset": "TwistedTree_1",
+   "role": "landmark_tree",
+   "position": [
+    3400,
+    -10.0,
+    17900
+   ]
+  },
+  {
+   "asset": "TwistedTree_1",
+   "role": "landmark_tree",
+   "position": [
+    1300,
+    132.8,
+    21000
+   ]
+  },
+  {
+   "asset": "CommonTree_1",
+   "role": "landmark_tree",
+   "position": [
+    3500,
+    -10.0,
+    22300
+   ]
+  }
+ ]
+}
