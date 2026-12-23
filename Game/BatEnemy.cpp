@@ -78,7 +78,7 @@ void BatEnemy::Attack(float deltaTime)
 		Vector3 shotDirection = targetPosition - firePosition;
 
 		//距離のベクトルがほぼゼロだったらリターン
-		if (shotDirection.Length() <= 0.001f)
+		if (shotDirection.Length() <= 0.001f || shotDirection.Length() >= 1000.0f)
 		{
 			return;
 		}

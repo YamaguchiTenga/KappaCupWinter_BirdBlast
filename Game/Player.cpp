@@ -691,9 +691,9 @@ void Player::Move()
 	right.Normalize();
 
 	//通常時の移動速度
-	constexpr float normalMoveSpeed = 1000.0f;
+	constexpr float normalMoveSpeed = 750.0f;
 	//SPEED発動中の移動速度
-	constexpr float boostedMoveSpeed = 1500.0f;
+	constexpr float boostedMoveSpeed = 1125.0f;
 	//普段は移動速度を通常時のものを入れる
 	float moveSpeed = normalMoveSpeed;
 	//SPEEDが発動中なら
