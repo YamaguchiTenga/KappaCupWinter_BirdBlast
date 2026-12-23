@@ -28,20 +28,30 @@ void SoundManager::Initialize()
     g_soundEngine->ResistWaveFileBank(static_cast<int>(Effect::PlantSeedShot), "Assets/SE/PlantSeedShot.wav");
     g_soundEngine->ResistWaveFileBank(static_cast<int>(Effect::PlayerJump), "Assets/SE/PlayerJump.wav");
     g_soundEngine->ResistWaveFileBank(static_cast<int>(Effect::PlayerLand), "Assets/SE/PlayerLand.wav");
-    g_soundEngine->ResistWaveFileBank(StageBgmId, "Assets/BGM/BGM.wav");
+    g_soundEngine->ResistWaveFileBank(static_cast<int>(StageBgm::Forest), "Assets/BGM/BGM1.wav");
+    g_soundEngine->ResistWaveFileBank(static_cast<int>(StageBgm::Canyon), "Assets/BGM/BGM2.wav");
 }
 
-void SoundManager::PlayStageBGM()
+void SoundManager::PlayStageBGM(StageBgm bgm)
 {
-    if (m_bgm != nullptr || !g_soundEngine->GetWaveFileBank().FindWaveFile(StageBgmId))
+    const int bgmId = static_cast<int>(bgm);
+    // 同じBGMの指定は毎フレーム届く。再生成せず、現在の続きから流す。
+    if (m_bgm != nullptr && m_currentBgmId == bgmId)
+    {
+        return;
+    }
+    // 次の曲が登録されていないときは、現在の曲を止めずにそのままにする。
+    if (!g_soundEngine->GetWaveFileBank().FindWaveFile(bgmId))
     {
         return;
     }
 
+    StopBGM();
     m_bgm = NewGO<SoundSource>(0);
-    m_bgm->Init(StageBgmId);
+    m_bgm->Init(bgmId);
     m_bgm->SetVolume(0.35f);
     m_bgm->Play(true);
+    m_currentBgmId = bgmId;
 }
 
 void SoundManager::StopBGM()
@@ -54,6 +64,7 @@ void SoundManager::StopBGM()
     m_bgm->Stop();
     DeleteGO(m_bgm);
     m_bgm = nullptr;
+    m_currentBgmId = -1;
 }
 
 void SoundManager::PlaySE(Effect effect)

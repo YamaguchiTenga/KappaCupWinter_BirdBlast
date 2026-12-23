@@ -37,7 +37,7 @@ Game::~Game()
 bool Game::Start()
 {
 	m_soundManager.Initialize();
-	m_soundManager.PlayStageBGM();
+	// StageとPlayerの初期化後、UpdateStageBGMで開始エリアに合う曲を流す。
 	m_effectManager.Initialize();
 	// クリアタイムと倒した敵の数を0から数え直す（リザルトで表示する）。
 	ResetPlayRecord();
@@ -62,6 +62,8 @@ void Game::Update()
 {
 	// リザルトを表示している間は、ゲームの判定を進めない。
 	if (m_isLeaving) return;
+
+	UpdateStageBGM();
 
 	if (m_player->GetHp() <= 0)
 	{
@@ -165,6 +167,23 @@ void Game::OpenResult(bool isCleared)
     if (!isCleared) result->SetGameOver();
     // 更新はResultだけ続ける。停止したオブジェクトの描画は続く。
     GameObjectManager::GetInstance()->SetPaused(result);
+}
+
+void Game::UpdateStageBGM()
+{
+    // 開始位置が確定してから、流す曲を選ぶ。
+    if (!m_stage->IsStart() || !m_player->IsStart())
+    {
+        return;
+    }
+
+    SoundManager::StageBgm bgm = SoundManager::StageBgm::Forest;
+    // トンネルで暗転して谷へ移ったら、BGM2へ切り替える。森から丘へ歩く間はBGM1を続ける。
+    if (m_stage->IsCanyonStage())
+    {
+        bgm = SoundManager::StageBgm::Canyon;
+    }
+    m_soundManager.PlayStageBGM(bgm);
 }
 
 void Game::UpdateWeaponWheel()

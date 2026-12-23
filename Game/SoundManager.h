@@ -37,11 +37,19 @@ public:
         PlayerLand = 22
     };
 
+    // ステージ用BGMの登録番号。SEの番号とは重ならない番号を使う。
+    enum class StageBgm
+    {
+        Forest = 100,
+        Canyon = 101,
+    };
+
     void Initialize();
-    void PlayStageBGM();
+    // 同じ曲なら再生を続け、違う曲を指定したときだけ切り替える。
+    void PlayStageBGM(StageBgm bgm = StageBgm::Forest);
     void StopBGM();
     static void PlaySE(Effect effect);//staticなので他のクラスでincludeするだけで呼べる
 private:
-    static constexpr int StageBgmId = 100;
+    int m_currentBgmId = -1; // 再生中の曲の番号。-1は未再生。同じ曲の再開を防ぐために使う。
     nsK2EngineLow::SoundSource* m_bgm = nullptr;
 };

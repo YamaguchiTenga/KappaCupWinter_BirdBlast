@@ -26,6 +26,9 @@ public:
 
 	void UpdateWeaponWheel();
 private:
+    // 森と丘ではBGM1、トンネルで荒野へ移った後はBGM2を指定する。
+    void UpdateStageBGM();
+
 	// ステージを残して停止し、その上に結果画面を表示する。
 	void OpenResult(bool isCleared);
 
