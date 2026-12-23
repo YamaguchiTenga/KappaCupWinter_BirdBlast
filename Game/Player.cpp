@@ -335,7 +335,8 @@ void Player::UpdateFootsteps(float deltaTime)
 	inputMoveSpeed.y = 0.0f;
 	//空中にいるか、縦の速度が0以上か、ダメージを受けているか、XかZの移動がほぼ0だったら
 	if (!m_characterController.IsOnGround() || m_verticalSpeed > 0.0f ||
-		m_TakingDamage || inputMoveSpeed.Length() <= 0.001f)
+		m_TakingDamage || inputMoveSpeed.Length() <= 0.001f ||
+		m_weaponController.IsWindActive())
 	{
 		//足音を鳴らすためのタイマーを0にして
 		m_footstepTimer = 0.0f;
